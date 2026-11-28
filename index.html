@@ -850,10 +850,6 @@ html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-fam
 .lbl{display:flex;align-items:center;justify-content:center;pointer-events:none}
 .lbl-m{font-weight:800;font-size:13px;color:var(--gold-label-soft);background:rgba(0,0,0,.72);border:1px solid var(--gold-line-2);border-radius:5px;padding:1px 6px;white-space:nowrap}
 .lbl-corner{font-size:11px;padding:0 5px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
-/* Murabba-center label (v7.33): the BLOCK number — biggest/boldest of all labels (15px/900,
-   white on near-black pill, gold border) so it reads as "the murabba number", never as
-   another killa label. Phone-first: readable on satellite imagery at 375px width. */
-.lbl-mc{font-weight:900;font-size:15px;color:#fff;background:rgba(0,0,0,.85);border:1.5px solid var(--gold-label);border-radius:6px;padding:2px 8px;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.65)}
 /* ===== PIN gate (Zameen Records lock) ===== */
 #pinModal{display:none;position:fixed;inset:0;background:rgba(var(--deep-rgb),.72);z-index:var(--z-toast);align-items:center;justify-content:center;padding:18px}
 #pinModal.open{display:flex}
@@ -1830,7 +1826,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
     <div id="ownList"></div>
   </div>
 
-  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.33</span></div>
+  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.34</span></div>
 </aside>
 <div id="pmChip" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 128px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#facc15;text-align:center;max-width:76vw"><span id="pmChipTxt">Points: 0</span></div>
 <div id="tapCoord" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 232px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#e2e8f0;text-align:center;max-width:76vw;cursor:pointer" onclick="copyTapCoord()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyTapCoord()}" role="button" tabindex="0" title="Tap to copy"><span id="tapCoordTxt"></span><button id="tapCoordX" onclick="event.stopPropagation();hideTapCoord()" aria-label="Hide coordinates">&#10005;</button></div>
@@ -1948,7 +1944,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.33';
+var APP_VERSION='7.34';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -2486,28 +2482,6 @@ function addQLabels(m,vb,sel){
     L.marker([(qb.n+qb.s)/2,(qb.w+qb.e)/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl',html:'<span class="'+(sel?'lbl-q lbl-q-sel':'lbl-q')+'">'+q+'</span>',iconSize:[30,16],iconAnchor:[15,8]})}).addTo(labelLayer);
   }
 }
-/* Murabba-center label (v7.33, user 28 Nov 2026 — Chak 119 screenshot): the murabba
-   (block) number at the CENTER of each 4x4 block, so the M/K killa labels alone don't
-   have to say which murabba a killa belongs to. One label per BLOCK, not per cell:
-   refresh() iterates cells (each VMUR entry is ONE cell, 25 acres — see the multi-village
-   model comment), so the centre must come from the block grid, NOT from mCorners(m):
-   mCorners(m) is a single cell's corners, and its NW+SE average is that CELL's centre
-   (qila 13's centre in the 5x5 snake), which would stamp the same number 16x per block.
-   Killa K sits at east=(K-1)//4, south=(K-1)%4 inside its block, so the block's NW cell
-   is (gc-e, gr-s) and the block centre is vLL(gc-e+2, gr-s) — the intersection of the 4
-   central cells (6, 7, 10, 11); verified equal to the SE corner of cell 6, the NW corner
-   of cell 11, and the average of the block's extreme corners, and identical no matter
-   which cell of the block (even a partial block) triggers it. Same vLL + blockShift path
-   as vMCorners, so the Grid Adjust shift and the per-block CLUSTER/WESTERN shifts apply.
-   NOTE: the block centre is exactly killa 11's NW corner, where its M/K pill is anchored
-   — the centre labels are added AFTER the M/K labels (second pass in refresh()) so the
-   bigger block number reads cleanly on top there. Non-130 only; 130 is untouched. */
-function blockCenterLL(m){
-  var e=Math.floor((m.killa-1)/4), s=(m.killa-1)%4;
-  var c=vLL(m.gc-e+2, m.gr-s), sh=blockShift(m);
-  if(sh) c=[c[0]+sh.lat, c[1]+sh.lng];
-  return c;
-}
 function refresh(){
   var z=map.getZoom();
   if(qilaAll && z>=ZAMEEN_CONFIG.LABEL_DETAIL_ZOOM){ buildAllQila(); if(!map.hasLayer(qAllLayer)) map.addLayer(qAllLayer);} else if(map.hasLayer(qAllLayer)) map.removeLayer(qAllLayer);
@@ -2520,19 +2494,8 @@ function refresh(){
     if(!vb.intersects(toLB(b))) return;
     var isSel=target&&target.m===k;
     /* BUG FIX (v3.1): Mustatil ka label hamesha NW corner point par — center mein kabhi nahi.
-       Corner point se har qila number har zoom par door rehta hai, is liye koi number nahi dhakta.
-       v7.33: ye M/K label NW corner par hi rehta hai — block number ka alag centre label neeche
-       doosri pass mein lagta hai (blockCenterLL); is label ko move NAHI kiya gaya.
-       Killa-11 overlap fix: killa 11 ki M/K pill NAHI lagti jab gaon non-130 ho —
-       centre label bilkul killa 11 ke NW corner par baithta hai aur block number
-       usi jagah bara dikha raha hota hai, is liye pill neeche dab kar sirf
-       na-parhne-wala text aur kaale slivers chhorti. Killa 11 tappable rehta hai
-       (labels non-interactive hain) aur us ka number zoom 17 par qila numbers se
-       phir bhi dikhta hai. 130 untouched: us ki entries mein village property
-       hi nahi, is liye neeche wali shart un ke liye false hai. */
-    if(!(m.killa===11 && m.village && m.village!=='130')){
-      L.marker(mCorners(m)[0],{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl',html:'<span class="lbl-m lbl-corner"'+(isSel?' style="background:#b45309;color:#fff"':'')+'>'+mLabel(m)+'</span>',iconSize:[64,18],iconAnchor:[32,9]})}).addTo(labelLayer);
-    }
+       Corner point se har qila number har zoom par door rehta hai, is liye koi number nahi dhakta. */
+    L.marker(mCorners(m)[0],{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl',html:'<span class="lbl-m lbl-corner"'+(isSel?' style="background:#b45309;color:#fff"':'')+'>'+mLabel(m)+'</span>',iconSize:[64,18],iconAnchor:[32,9]})}).addTo(labelLayer);
     if(isSel){
       /* v5 (video rawaiya): selected mustatil ke 25 qila numbers FORAN — lekin clutter se bachne ke liye
          zoom number ki bajaye on-screen size shart hai: murabba screen par ~110px+ chorha ho (takreeban zoom 15.6+)
@@ -2542,24 +2505,6 @@ function refresh(){
       else if(qilaAll && z>=ZAMEEN_CONFIG.QILA_NUMBERS_ZOOM) addQLabels(m,vb);
     }
     else if(qilaAll && z>=ZAMEEN_CONFIG.QILA_NUMBERS_ZOOM) addQLabels(m,vb);
-  });
-  /* Murabba-center labels (v7.33): ONE per 4x4 block, inside the SAME gated block as the
-     M/K labels above (z>=LABEL_MIN_ZOOM and C130_LABELS!==false — the early return at the
-     top of refresh() already enforces it), so the two can never disagree. Deduped by block
-     number; the first in-viewport cell of a block triggers its label — the centre comes
-     from the block grid (blockCenterLL), so it is the true centre even for a partial block
-     or whichever cell triggers it. Added after the M/K pass so the block number sits on top
-     at the shared anchor with killa 11's M/K pill (see blockCenterLL note). 130 excluded. */
-  var seenBlocks={};
-  villageKeys().forEach(function(k){
-    var m=murByKey(k);
-    if(!m || !m.village || m.village==='130' || m.killa==null) return;
-    if(seenBlocks[m.murabba]) return;
-    var b=mBounds(m);
-    if(!vb.intersects(toLB(b))) return;
-    seenBlocks[m.murabba]=true;
-    var cen=blockCenterLL(m);
-    L.marker(cen,{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl',html:'<span class="lbl-mc">'+String(m.murabba)+'</span>',iconSize:[48,24],iconAnchor:[24,12]})}).addTo(labelLayer);
   });
   updateSelBanner();
 }
