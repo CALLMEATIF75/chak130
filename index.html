@@ -1443,6 +1443,12 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
 .empty-note{border:1px dashed rgba(var(--gold-rgb),.45);border-radius:var(--r-md);color:var(--muted-1);text-align:center;padding:12px;font-size:13px;line-height:1.6}
 .skip-link{position:fixed;top:-48px;left:12px;z-index:var(--z-loader);background:var(--gold);color:var(--ink-dark);font-weight:700;font-size:13px;padding:8px 14px;border-radius:8px;text-decoration:none;transition:top var(--dur-fast) ease}
 .skip-link:focus{top:12px}
+/* --- v7.36 Usage view (Tools tab, PIN-gated) --- */
+#usgBody select{flex:1;min-width:0;background:var(--surface-1);color:#fff;border:1px solid var(--surface-3);border-radius:11px;padding:11px 10px;font-size:13.5px;font-weight:600}
+.usg-row{padding:9px 2px;border-bottom:1px solid var(--surface-3);font-size:13px;line-height:1.5}
+.usg-row b{color:var(--gold-soft)}
+.usg-dev{color:#7dd3fc;cursor:pointer;text-decoration:underline dotted}
+.usg-meta{color:var(--muted-1);font-size:12px}
 
 </style>
 </head>
@@ -1497,6 +1503,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
       <div class="hstat"><span>Total qilas</span><b id="homeStatQilas">…</b></div>
       <div class="hstat"><span>Land records</span><b id="homeStatRecords">…</b></div>
     </div>
+    <p class="hint" id="homePickPrompt">👆 Select a village below to open its map — or tap a murabba on the map.</p>
     <div class="card" id="homeVillageList"></div>
     <h2>How to use</h2>
     <div class="card">
@@ -1524,6 +1531,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
     <h2>&#127968; About</h2>
     <p>Offline map of <span id="ovVillage">Chak 130/1-L</span> — <b id="ovMur">...</b> mustatil, <b id="ovQila">...</b> qilas. Each qila = <b>1 acre (160 Marla)</b>, 40 &times; 36 karam.</p>
     <div class="card"><b style="color:#facc15">Offline:</b> <span style="font-size:12.5px;color:#cbd5e1">Works without internet once the satellite is saved (Layers tab).</span></div>
+    <p class="hint" style="margin-top:8px">Usage of this map is logged for the Numberdar's record (village, murabba/qila, time). No name or phone number is recorded.</p>
     <h2>&#128506; Aks Shajra — Download</h2>
     <div class="card">
       <p style="margin:0 0 8px">Download the field map (Aks Shajra) of the current village — <b id="shajraVillage">Chak 130/1-L</b>. Built from the map itself, vector quality, never blurry. Works fully offline.</p>
@@ -1815,6 +1823,19 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
         <button onclick="shareLink()">Copy Link</button>
       </div>
     </details>
+    <h2>Usage &mdash; Who Uses This Map</h2>
+    <p class="hint">Only the Numberdar can see this (PIN). Latest first: which device opened the map, which village and murabba/qila it looked at, and what it did. No name or phone number is ever recorded.</p>
+    <div id="usgGate"><button class="big" onclick="usageUnlock()">&#128272; Unlock Usage (PIN)</button></div>
+    <div id="usgBody" style="display:none">
+      <div class="btnrow">
+        <select id="usgDev" onchange="usageRender()" aria-label="Filter by device"></select>
+        <select id="usgVil" onchange="usageRender()" aria-label="Filter by village"></select>
+        <button onclick="usageRefresh()">&#8635; Refresh</button>
+      </div>
+      <p class="hint" id="usgNote">Loading&hellip;</p>
+      <div id="usgList"></div>
+      <p class="hint">Events are queued on each phone when offline and sent when the net returns. Tap a device to give it a name (saved only on this phone).</p>
+    </div>
   </div>
   <div class="tabbody" id="tab-rc" style="display:none">
     <h2>Land Records — Owners</h2>
@@ -1826,7 +1847,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
     <div id="ownList"></div>
   </div>
 
-  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.34</span></div>
+  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.37</span></div>
 </aside>
 <div id="pmChip" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 128px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#facc15;text-align:center;max-width:76vw"><span id="pmChipTxt">Points: 0</span></div>
 <div id="tapCoord" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 232px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#e2e8f0;text-align:center;max-width:76vw;cursor:pointer" onclick="copyTapCoord()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyTapCoord()}" role="button" tabindex="0" title="Tap to copy"><span id="tapCoordTxt"></span><button id="tapCoordX" onclick="event.stopPropagation();hideTapCoord()" aria-label="Hide coordinates">&#10005;</button></div>
@@ -1944,7 +1965,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.34';
+var APP_VERSION='7.37';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -2182,15 +2203,32 @@ VILLAGE_ORDER.forEach(function(v){
     VMUR['V'+v+':'+a[0]] = {village:v, num:a[0], murabba:+p[0], killa:+p[1], gc:a[1], gr:a[2], key:'V'+v+':'+a[0]};
   });
 });
-var curVillage = '130';
-function villageLabel(v){ return v==='130' ? 'Chak 130/1-L' : (VILLAGES[v] ? VILLAGES[v].label : 'Chak '+v+'/1-L'); }
+var curVillage = null; /* v7.37: no village selected on open — the map opens on the whole region; setVillage() picks one */
+function villageLabel(v){ if(!v) return 'All villages'; return v==='130' ? 'Chak 130/1-L' : (VILLAGES[v] ? VILLAGES[v].label : 'Chak '+v+'/1-L'); }
+/* v7.37: the village PICKER button says "Select a village" when none is picked (villageLabel(null) = 'All villages' is for stats/titles). */
+function villagePickLabel(v){ return v ? villageLabel(v) : 'Select a village'; }
 function murByKey(k){ if(!k) return null; if(MUR[k]) return MUR[k]; if(VMUR[k]) return VMUR[k]; return null; }
-/* Murabba keys of the ACTIVE village (130: the original NAMES, in order). */
+/* Murabba keys of the ACTIVE village (130: the original NAMES, in order).
+   v7.37: with NO village selected, every key of all 36 villages (the wide-view grid). */
 function villageKeys(){
+  if(!curVillage) return allVillageKeys();
   if(curVillage==='130') return NAMES;
   return VILLAGES[curVillage].cells.map(function(a){ return 'V'+curVillage+':'+a[0]; });
 }
-function villageMurabbaCount(v){ return v==='130' ? NAMES.length : VILLAGES[v].cells.length; }
+/* v7.37: all 1,715 murabba keys (130 first, then in map order). */
+function allVillageKeys(){
+  /* v7.37: DISTINCT cells only — shared straddle cells (e.g. 276/1 in 115 and
+     107) must be counted/drawn once, never once per village (the v7.32 rule:
+     never present the 1,817 per-village sum as distinct cells). */
+  var out=NAMES.slice(), seen={};
+  NAMES.forEach(function(n){ seen[n]=1; });
+  VILLAGE_ORDER.forEach(function(v){
+    if(v==='130') return;
+    VILLAGES[v].cells.forEach(function(a){ if(!seen[a[0]]){ seen[a[0]]=1; out.push('V'+v+':'+a[0]); } });
+  });
+  return out;
+}
+function villageMurabbaCount(v){ if(!v) return allVillageKeys().length; return v==='130' ? NAMES.length : VILLAGES[v].cells.length; }
 /* Display label for a murabba key: 130 keeps its '447/11' key; villages show the number. */
 function mLabel(m){ return (m && m.village && m.village!=='130') ? String(m.num) : (m ? m.name : ''); }
 function keyDisplay(k){ var vm=VMUR[k]; return vm ? (vm.num+' \u00b7 '+villageLabel(vm.village)) : k; }
@@ -2250,7 +2288,7 @@ function resolveMurabbaNum(s){
   var t=String(s).trim().replace(/[\s\-]+/g,'/');
   var i, j, v, arr, hit;
   if(t.indexOf('/')>=0){
-    if(curVillage!=='130'){
+    if(curVillage && curVillage!=='130'){
       arr=VILLAGES[curVillage].cells;
       for(j=0;j<arr.length;j++){ if(arr[j][0]===t) return 'V'+curVillage+':'+t; }
     }
@@ -2272,7 +2310,7 @@ function resolveMurabbaNum(s){
   if(curVillage==='130'){
     for(j=0;j<NAMES.length;j++){ if(NAMES[j].split('/')[0]==String(n)) return NAMES[j]; }
   }
-  if(curVillage!=='130'){ hit=firstCellOfBlock(curVillage); if(hit) return hit; }
+  if(curVillage && curVillage!=='130'){ hit=firstCellOfBlock(curVillage); if(hit) return hit; }
   for(i=0;i<VILLAGE_ORDER.length;i++){
     v=VILLAGE_ORDER[i]; if(v==='130') continue;
     hit=firstCellOfBlock(v); if(hit) return hit;
@@ -2355,12 +2393,12 @@ function gridExtent(){
 
 function init(){
   var ext=gridExtent();
-  map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:13,maxZoom:21,preferCanvas:true,
+  map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:10,maxZoom:21,preferCanvas:true, /* v7.37: minZoom 10 — the wide region view needs it (was 13) */
     center:[(ext.n+ext.s)/2,(ext.w+ext.e)/2],zoom:15,zoomSnap:0.5,
     maxBounds:[[ext.s-0.02,ext.w-0.02],[ext.n+0.02,ext.e+0.02]],maxBoundsViscosity:0.9});
   map.attributionControl.setPrefix(false);
   L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
-  satLayer=new SatLayer({minZoom:13,maxZoom:21,maxNativeZoom:SAT_MAX,attribution:'Satellite &copy; Google'});
+  satLayer=new SatLayer({minZoom:10,maxZoom:21,maxNativeZoom:SAT_MAX,attribution:'Satellite &copy; Google'}); /* v7.37: minZoom 10 — satellite must load in the wide region view (was 13) */
   satLayer.on('tileunload',function(e){ if(e.tile&&e.tile._u) URL.revokeObjectURL(e.tile._u); });
   canvas=L.canvas({padding:0.5});
   mLayer=L.layerGroup().addTo(map); qAllLayer=L.layerGroup(); qSelLayer=L.layerGroup().addTo(map);
@@ -2373,7 +2411,7 @@ function init(){
   fillSelects();
   fillVillageSel();
   openDB().then(function(){ if(satOn) satLayer.addTo(map); setSatBtn(); satStatus(); });
-  refresh(); startGPS(); renderHome(); pinLayer=L.layerGroup().addTo(map); loadPins(); renderVdlList();
+  refresh(); startGPS(); renderHome(); if(window.renderVillageChip) renderVillageChip(); /* v7.37: chip shows the select prompt on open */ pinLayer=L.layerGroup().addTo(map); loadPins(); renderVdlList();
 }
 
 function buildGrid(){
@@ -2384,7 +2422,9 @@ function buildGrid(){
   refresh();
 }
 function buildAllQila(){
-  if(qAllBuilt) return; qAllBuilt=true;
+  if(qAllBuilt) return;
+  if(!curVillage) return; /* v7.37: "All Qilas" is per-village — 1,715 murabbas x 25 would freeze the phone */
+  qAllBuilt=true;
   villageKeys().forEach(function(k){ for(var q=1;q<=25;q++) L.polygon(qCorners(murByKey(k),q),{renderer:canvas,color:V6C.qila,weight:.9,dashArray:'4 3',fill:false,interactive:false}).addTo(qAllLayer); });
 }
 function drawSelQila(){
@@ -2489,7 +2529,8 @@ function refresh(){
   selLblShown=false;
   if(z<ZAMEEN_CONFIG.LABEL_MIN_ZOOM||window.C130_LABELS===false){ updateSelBanner(); return; }
   var vb=map.getBounds().pad(0.1);
-  villageKeys().forEach(function(k){
+  /* v7.37: wide view — only the villages on screen get labels (all 1,715 cells otherwise) */
+  (curVillage ? villageKeys() : visibleRegionKeys(vb)).forEach(function(k){
     var m=murByKey(k), b=mBounds(m);
     if(!vb.intersects(toLB(b))) return;
     var isSel=target&&target.m===k;
@@ -2528,8 +2569,10 @@ function onMapClick(e){
   }
   if(window.showTapCoord) showTapCoord(e.latlng.lat,e.latlng.lng);
   if(window.placeTapPin) placeTapPin(e.latlng);
-  var h=locate(e.latlng.lat,e.latlng.lng);
+  /* v7.37: no village selected — resolve the tap across all villages and select that village (no zoom change) */
+  var h=curVillage?locate(e.latlng.lat,e.latlng.lng):locateAnywhere(e.latlng.lat,e.latlng.lng);
   if(!h){ clearTarget(); clearDrill(); return; }
+  if(h.village!==curVillage) setVillage(h.village,false);
   var m=murByKey(h.name);
   if(!target || target.m!==h.name){
     /* Naya murabba — select karo (qila boxes), drill reset */
@@ -2657,12 +2700,16 @@ function fillSelects(){ /* v7.2: combobox lists render on demand — nothing to 
    dropdown; the keyboard appears only when he taps that box deliberately. */
 function villageLabelEl(){ return document.getElementById('villageSearchLabel'); }
 function fillVillageSel(){
-  var l=villageLabelEl(); if(l) l.textContent=villageLabel(curVillage);
+  var l=villageLabelEl(); if(l) l.textContent=villagePickLabel(curVillage);
   villageListRender('');
 }
 function villageListRender(q){
   var list=document.getElementById('villageListRows'); if(!list) return;
   var nq=comboNorm(q||''), rows='';
+  /* v7.37: "All villages" row — back to the wide region view (no village selected). */
+  if(!nq || comboNorm('all villages region view').indexOf(nq)>=0){
+    rows+='<button type="button" class="village-item'+(!curVillage?' sel':'')+'" data-v="" onpointerdown="villagePick(\'\')"><b>🌍 All villages — region view</b><span>Wide view</span></button>';
+  }
   VILLAGE_ORDER.forEach(function(v){
     var lbl=villageLabel(v);
     if(nq && comboNorm(v+' '+lbl).indexOf(nq)<0) return;
@@ -2682,10 +2729,10 @@ function villageListToggle(){
 }
 function villageListHide(){
   var list=document.getElementById('villageList'); if(list) list.hidden=true;
-  var l=villageLabelEl(); if(l) l.textContent=villageLabel(curVillage);
+  var l=villageLabelEl(); if(l) l.textContent=villagePickLabel(curVillage);
 }
 function villagePick(v){
-  setVillage(v,true);
+  setVillage(v||null,true); /* v7.37: '' (the "All villages" row) means no village */
   villageListHide();
 }
 function villagePickFirst(){
@@ -2702,9 +2749,10 @@ function updateVillageUI(){
   if(window.dzStats) dzStats();
 }
 function setVillage(v, fit){
-  if(v!=='130' && !VILLAGES[v]) return;
+  /* v7.37: v may be null — "no village" (the wide region view). Unknown ids are still rejected. */
+  if(v!==null && v!=='130' && !VILLAGES[v]) return;
   curVillage=v;
-  var l=villageLabelEl(); if(l) l.textContent=villageLabel(v);
+  var l=villageLabelEl(); if(l) l.textContent=villagePickLabel(v);
   if(v!=='130' && typeof abadiHide==='function') abadiHide(); /* Abadi is 130-only */
   if(v!=='130' && typeof streetHide==='function') streetHide(); /* Streets are 130-only */
   if(window.renderVillageChip) renderVillageChip(); /* the map screen itself shows the village name */
@@ -2796,6 +2844,21 @@ function villageExtent(v){
   keys.forEach(function(k){ var m=murByKey(k); if(!m) return; var b=mBounds(m); n=Math.max(n,b.n); s=Math.min(s,b.s); w=Math.min(w,b.w); e=Math.max(e,b.e); });
   return {n:n,s:s,w:w,e:e};
 }
+/* v7.37: per-village extents, cached — the wide view must skip whole villages
+   outside the screen instead of touching all 1,715 cells on every refresh. */
+var _vExtCache={};
+function villageExtentCached(v){ if(!_vExtCache[v]) _vExtCache[v]=villageExtent(v); return _vExtCache[v]; }
+/* v7.37: murabba keys of the villages actually on screen (wide view only). */
+function visibleRegionKeys(vb){
+  var out=[];
+  VILLAGE_ORDER.forEach(function(v){
+    var e=villageExtentCached(v);
+    if(!vb.intersects(L.latLngBounds([e.s,e.w],[e.n,e.e]))) return;
+    var ks = v==='130' ? NAMES : VILLAGES[v].cells.map(function(a){ return 'V'+v+':'+a[0]; });
+    ks.forEach(function(k){ out.push(k); });
+  });
+  return out;
+}
 function allTilesFor(v){
   var ext=villageExtent(v), pl=200/M_PER_DEG_LAT, pg=200/M_PER_DEG_LNG, list=[];
   for(var z=SAT_MIN;z<=SAT_MAX;z++){
@@ -2805,6 +2868,7 @@ function allTilesFor(v){
   return list;
 }
 function allTiles(){
+  if(!curVillage) return []; /* v7.37: no village selected — nothing to count/download */
   return allTilesFor(curVillage);
 }
 function satStatus(){
@@ -2812,6 +2876,7 @@ function satStatus(){
      comparing it with this village's total wrongly reported other villages
      as "saved" once 130's tiles were in the store. Count this village's own
      tiles instead (batched dbHas — async, the text updates when done). */
+  if(!curVillage){ var si=document.getElementById('satInfo'); if(si) si.textContent='Select a village to see its satellite tiles.'; var os0=document.getElementById('offStat'); if(os0){ os0.textContent='\u25CB Select a village first \u2014 Layers tab, Offline Satellite'; os0.style.color='#94a3b8'; } return; } /* v7.37 */
   var list=allTiles(), total=list.length, saved=0, i=0;
   function step(){
     var batch=[];
@@ -2828,6 +2893,7 @@ function downloadSat(){
   if(dlBusy) return;
   if(!idb){ alert('Offline storage is not available in this browser.'); return; }
   if(navigator.onLine===false){ alert('Turn on the internet first, then download.'); return; }
+  if(!curVillage){ alert('Select a village first, then download its satellite tiles.'); return; } /* v7.37 */
   dlBusy=true;
   var list=allTiles(), done=0, fail=0, i=0, btn=document.getElementById('satBtn'), bar=document.getElementById('satBar'), info=document.getElementById('satInfo');
   btn.textContent='Downloading...';
@@ -2971,8 +3037,9 @@ function onFix(p){
   lastAcc=acc; detect(lat,lng,acc);
   updateNav();
   var ext=gridExtent(), inside=lat<ext.n+0.004&&lat>ext.s-0.004&&lng>ext.w-0.004&&lng<ext.e+0.004;
-  if(firstFix){ firstFix=false; if(inside){ following=true; map.setView(userLL,Math.max(map.getZoom(),ZAMEEN_CONFIG.FOCUS_ZOOM)); } setFollowBtn(); }
-  else if(following) map.panTo(userLL,{animate:true,duration:.6});
+  /* v7.37: no auto-pan/zoom in the wide view — a GPS fix must never pick a village by itself */
+  if(firstFix){ firstFix=false; if(inside && curVillage){ following=true; map.setView(userLL,Math.max(map.getZoom(),ZAMEEN_CONFIG.FOCUS_ZOOM)); } setFollowBtn(); }
+  else if(following && curVillage) map.panTo(userLL,{animate:true,duration:.6});
 }
 function locateInVillage(lat,lng,v){
   /* Multi-village: outside the 130 grid — use the exact affine inverse
@@ -2997,7 +3064,8 @@ function locateInVillage(lat,lng,v){
   return {village:'130', name:nm, q:qNum(v2,u)};
 }
 function locate(lat,lng){
-  return locateInVillage(lat,lng,curVillage);
+  /* v7.37: no village selected — resolve across all villages, never assume 130 */
+  return curVillage ? locateInVillage(lat,lng,curVillage) : locateAnywhere(lat,lng);
 }
 function locateAnywhere(lat,lng){
   /* Current village first (a shared cell belongs to both neighbours), then the rest in map order. */
@@ -3022,17 +3090,34 @@ function gpsAccNote(acc){
   if(a<=ZAMEEN_CONFIG.GPS_MEDIUM_M) return ' &nbsp;·&nbsp; GPS ±'+a+' m';
   return ' &nbsp;·&nbsp; GPS ±'+a+' m — kamzor hai, qila ghalat bhi ho sakta hai. Khuli jagah par 1-2 minute rukain.';
 }
+/* v7.37: nearest murabba to a point outside the grid. With a village selected
+   it searches that village only (old behaviour); in the wide view it first
+   finds the nearest village by extent centre, then the nearest cell inside it —
+   searching all 1,715 cells on every GPS fix would be wasteful. */
+function nearestCell(lat,lng){
+  var here=L.latLng(lat,lng), best=null, bd=1e9, keys;
+  if(curVillage){ keys=villageKeys(); }
+  else {
+    var bv=null, bvd=1e9;
+    VILLAGE_ORDER.forEach(function(v){ var e=villageExtentCached(v); var c=L.latLng((e.n+e.s)/2,(e.w+e.e)/2); var d=dist(here,c); if(d<bvd){bvd=d;bv=v;} });
+    if(!bv) return null;
+    keys = bv==='130' ? NAMES : VILLAGES[bv].cells.map(function(a){ return 'V'+bv+':'+a[0]; });
+  }
+  keys.forEach(function(k){ var b=mBounds(murByKey(k)), c=L.latLng((b.n+b.s)/2,(b.w+b.e)/2), d=dist(here,c); if(d<bd){bd=d;best=k;} });
+  return best ? {key:best, d:bd} : null;
+}
 function detect(lat,lng,acc){
-  var h=locate(lat,lng), pos=document.getElementById('pos');
+  var h=curVillage?locate(lat,lng):locateAnywhere(lat,lng), pos=document.getElementById('pos');
   /* Weak GPS fix (>20 m) kabhi qila highlight na kare — qila 67x60 m ka hai,
      kamzor fix ghalat qila dikha de ga. Text mein best guess + warning rehta hai. */
   userHit = (acc!=null && acc>ZAMEEN_CONFIG.GPS_MEDIUM_M) ? null : h;
   if(h){
     pos.innerHTML='Mustatil <b>'+keyDisplay(h.name)+'</b> &nbsp;|&nbsp; Qila <i>'+h.q+'</i>';
   } else {
-    var here=L.latLng(lat,lng), best=null, bd=1e9;
-    villageKeys().forEach(function(k){var b=mBounds(murByKey(k)),c=L.latLng((b.n+b.s)/2,(b.w+b.e)/2),d=dist(here,c);if(d<bd){bd=d;best=k}});
-    pos.innerHTML='<span style="color:#94a3b8;font-weight:600">Outside '+villageLabel(curVillage)+' &middot; nearest: '+keyDisplay(best)+' ('+(bd>=1000?(bd/1000).toFixed(1)+' km':Math.round(bd)+' m')+')</span>';
+    var nb=nearestCell(lat,lng);
+    var outTxt = curVillage ? 'Outside '+villageLabel(curVillage) : 'Outside the mapped region';
+    pos.innerHTML = nb ? '<span style="color:#94a3b8;font-weight:600">'+outTxt+' &middot; nearest: '+keyDisplay(nb.key)+' ('+(nb.d>=1000?(nb.d/1000).toFixed(1)+' km':Math.round(nb.d)+' m')+')</span>'
+                       : '<span style="color:#94a3b8;font-weight:600">'+outTxt+'</span>';
   }
   var hl=document.getElementById('homeLoc');
   if(hl) hl.innerHTML = (h ? 'You are in: '+homeLocText(h) : pos.innerHTML) + gpsAccNote(acc);
@@ -3117,8 +3202,8 @@ window.mapVillageToggle=function(){
 /* Current-village chip (v7.18): shows the active village on the map screen. */
 window.renderVillageChip=function(){
   var c=document.getElementById('villageChip'); if(!c) return;
-  var old=c.textContent; c.textContent=villageLabel(curVillage);
-  if(old!==c.textContent){ c.classList.remove('shine'); void c.offsetWidth; c.classList.add('shine'); setTimeout(function(){ c.classList.remove('shine'); },1200); }
+  var old=c.textContent; c.textContent=curVillage ? villageLabel(curVillage) : '📍 Select village'; /* v7.37 */
+  if(curVillage && old!==c.textContent){ c.classList.remove('shine'); void c.offsetWidth; c.classList.add('shine'); setTimeout(function(){ c.classList.remove('shine'); },1200); }
 };
 
 /* Abadi layer (v7.19): plots + landmarks from the sketch. Only for village 130. */
@@ -3225,6 +3310,10 @@ window.mapVillageRender=function(q){
   var t=document.getElementById('mapVillageTitle'); if(t) t.textContent='All Villages ('+VILLAGE_ORDER.length+')';
   var nq=comboNorm(q||'');
   var html='';
+  /* v7.37: "All villages" row — back to the wide region view. */
+  if(!nq || comboNorm('all villages region view').indexOf(nq)>=0){
+    html+='<button type="button" class="vitem'+(!curVillage?' sel':'')+'" onclick="setVillage(null,true);mapVillageHide()"><span>🌍 All villages — region view</span><span>Wide view</span></button>';
+  }
   VILLAGE_ORDER.forEach(function(v){
     var label=villageLabel(v);
     if(nq && comboNorm(label).indexOf(nq)<0 && comboNorm(v).indexOf(nq)<0) return;
@@ -3245,9 +3334,9 @@ window.cycleTheme=function(){
 function renderHome(){
   var sv=document.getElementById('homeStatVillages'); if(!sv) return;
   var av=document.getElementById('appVer'); if(av) av.textContent='v'+APP_VERSION;
-  var sj=document.getElementById('shajraVillage'); if(sj) sj.textContent=villageLabel(curVillage);
-  var total=0;
-  VILLAGE_ORDER.forEach(function(v){ total+=villageMurabbaCount(v); });
+  var sj=document.getElementById('shajraVillage'); if(sj) sj.textContent=curVillage?villageLabel(curVillage):'Select a village first'; /* v7.37 */
+  var hp=document.getElementById('homePickPrompt'); if(hp) hp.style.display=curVillage?'none':''; /* v7.37: prompt only until a village is picked */
+  var total=allVillageKeys().length; /* v7.37: distinct cells only (see allVillageKeys) */
   sv.textContent=VILLAGE_ORDER.length;
   document.getElementById('homeStatMurabbas').textContent=total.toLocaleString('en-US');
   document.getElementById('homeStatQilas').textContent=(total*25).toLocaleString('en-US');
@@ -3264,6 +3353,7 @@ function renderHome(){
    Vector = never blurry; works fully offline (no file to fetch). */
 var KARAM_M = 1.6764; /* 1 karam = 5.5 ft */
 function shajraCells(){
+  if(!curVillage) return []; /* v7.37: Aks Shajra is per-village — never draw all 1,715 cells */
   return villageKeys().map(function(k){ var m=murByKey(k); return {key:mLabel(m), corners:mCorners(m)}; });
 }
 function shajraSVG(){
@@ -3332,6 +3422,7 @@ function saveBlob(blob, name){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 window.downloadShajra=function(fmt){
+  if(!curVillage){ if(window.showToast) showToast('Select a village first to download its Aks Shajra'); return; } /* v7.37 */
   var svg=shajraSVG();
   if(!svg){ if(window.showToast) showToast('No murabbas in this village yet'); return; }
   if(fmt==='svg'){ saveBlob(new Blob([svg],{type:'image/svg+xml'}), shajraFileName('svg')); return; }
@@ -3347,6 +3438,7 @@ window.downloadShajra=function(fmt){
 };
 window.previewShajra=function(){
   var el=document.getElementById('shajraPreview'); if(!el) return;
+  if(!curVillage){ el.innerHTML='Select a village first to preview its Aks Shajra.'; return; } /* v7.37 */
   var svg=shajraSVG();
   el.innerHTML = svg || 'No murabbas in this village yet';
 };
@@ -4522,6 +4614,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.dashSearchGo = function(){
     var inp=$('dashSearch'), q=(inp && inp.value || '').trim();
     var norm=q.replace(/[\s\-]+/g,'/');
+    /* v7.37: a murabba number is ambiguous across villages — with no village
+       selected, hint instead of silently searching one village. Names/khata
+       still search (they go through gSearch below). */
+    var murRef = MUR[norm] || resolveMurabbaNum(q);
+    if(murRef && !curVillage){ if(window.showToast) showToast('Select a village first — murabba '+q+' exists in several villages'); return; }
     if(MUR[norm]){ _dashGo(); return; } /* purana mustatil + qila flow bilkul waisa hi */
     /* Multi-village: bare murabba number (e.g. '449') — go to that village's murabba. */
     var vkey=resolveMurabbaNum(q);
@@ -4906,8 +5003,9 @@ window.v6RemoveLayers=function(){
   if(window.showToast) showToast('Layers removed');
 };
 window.v6ResetView=function(){
+  /* v7.37: "home" is the wide region view, not 130 — deselect the village and fit the whole region */
   if(window.clearTarget) clearTarget();
-  if(window.fitVillage) fitVillage();
+  if(window.setVillage) setVillage(null,true);
 };
 
 /* ---------- Qila info strip (dimensions + area on selection) ---------- */
@@ -5481,6 +5579,473 @@ document.addEventListener('keydown', function(e){
 
 
 
+
+<script>
+/* ===== v7.36 Usage tracking — who uses the map, what they view/do (1 Dec 2026) =====
+   APPROVED SETUP (user, 1 Dec 2026): the app logs anonymous usage events and
+   sends them to the Numberdar's own PRIVATE Google Sheet (Apps Script web app);
+   the owner reads them in the PIN-gated Usage section of the Tools tab.
+   WHAT IS LOGGED: device ID (random, per phone — NOT a name or phone number),
+   time, current village, murabba/qila viewed, and the action (open / village
+   change / qila tap / search / tool / Land Records opened). GPS coordinates
+   are attached ONLY when the app already has a granted fix (My Location) —
+   logging NEVER asks for location. The public IP is fetched best-effort once
+   per session (api.ipify.org); if it fails, events simply carry no IP.
+   WHAT IS NEVER LOGGED: names, phone numbers, CNIC, the PIN or PIN attempts.
+   PRIVACY: the token below is a CASUAL gate — anyone reading this public
+   source can find it (same level as the map PIN). The real protection is
+   that the log lives in the owner's private Sheet, never in this repo. A
+   truly locked-down log would need a proper authenticated backend.
+   OFFLINE: events queue in localStorage (cap 500, oldest dropped) and are
+   sent when the net returns. Logging NEVER blocks the map and NEVER shows
+   errors to the visitor — every step fails silently.
+   ENDPOINT: USAGE_ENDPOINT is a placeholder until the parent deploys the
+   Apps Script backend and swaps in the real /exec URL + token. With the
+   placeholder the app works fully — events just queue locally.
+   HOOKS: this block WRAPS existing window functions (setVillage, onMapClick,
+   onPickM/Q, toggleMeasure/PinAdd/MarkMode, v6GoToDD/DMS, toggleAbadi/
+   toggleStreets, switchDashTab, toggleDash) — it edits NO existing function,
+   so geometry, records, calculators and tools are untouched. The map's click
+   listener is re-bound to the wrapped onMapClick (Leaflet holds the original
+   function object, so a plain reassignment would never fire). */
+(function(){
+  'use strict';
+  var USAGE_ENDPOINT='https://script.google.com/macros/s/AKfycbyhJuthxvDXFhBwUuVGXVprvX6mXU2HcMFDVYvO6g9kirUgl8pqlSOfdF5eX1YTnmvI/exec';
+  var USAGE_TOKEN='499f8d6280e9b9b3aa5e57043d15db43';
+  var DEVICE_KEY='zameenmap_device_v1';
+  var QUEUE_KEY='zameenmap_usage_queue_v1';
+  var KNOWN_KEY='zameenmap_known_devices_v1';
+  var QUEUE_CAP=500;
+  var FLUSH_EVERY_MS=5*60*1000;
+  var deviceId='', sessionIp='', flushing=false, lastQilaKey='';
+  var lastEvents=[], lastFetchOk=false;
+
+  /* ---------- small safe helpers (everything try/catch — logging never breaks the map) ---------- */
+  function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ window.localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+  function nowISO(){ try{ return new Date().toISOString(); }catch(e){ return ''; } }
+  function shortUA(){ try{ return String((navigator&&navigator.userAgent)||'').slice(0,120); }catch(e){ return ''; } }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  /* v7.37: the map opens with NO village selected — report '' (not '130') so the log never fabricates a village */
+  function curVillage(){ try{ var v=window.curVillage; return (v===null||v===undefined)?'':String(v); }catch(e){ return ''; } }
+  function villageName(v){ try{ return (window.villageLabel?window.villageLabel(v):v)||v; }catch(e){ return v; } }
+  function murabbaName(k){ try{ return (window.keyDisplay?window.keyDisplay(k):k)||k; }catch(e){ return k; } }
+  /* Last-known GPS fix ONLY — userLL is set only by onFix, i.e. only after the
+     visitor granted location (My Location). This never requests location. */
+  function lastFix(){
+    try{
+      var u=window.userLL;
+      if(!u||typeof u.lat!=='number'||typeof u.lng!=='number') return null;
+      return {lat:+u.lat.toFixed(5), lng:+u.lng.toFixed(5)};
+    }catch(e){ return null; }
+  }
+
+  /* ---------- device ID: random once per phone, never a name/phone ---------- */
+  function getDevice(){
+    if(deviceId) return deviceId;
+    var d=lsGet(DEVICE_KEY);
+    if(!d){
+      var hex='';
+      try{
+        var b=new Uint8Array(4);
+        if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(b);
+        else for(var i=0;i<4;i++) b[i]=Math.floor(Math.random()*256);
+        for(var j=0;j<4;j++) hex+=('0'+b[j].toString(16)).slice(-2);
+      }catch(e){ hex=String(Math.floor(Math.random()*0xffffffff)).padStart(8,'0'); }
+      d='ZM-'+hex;
+      lsSet(DEVICE_KEY,d);
+    }
+    deviceId=d; return d;
+  }
+
+  /* ---------- queue (localStorage, cap 500, oldest dropped) ---------- */
+  function loadQueue(){
+    try{ var q=JSON.parse(lsGet(QUEUE_KEY)||'[]'); return Array.isArray(q)?q:[]; }catch(e){ return []; }
+  }
+  function saveQueue(q){ lsSet(QUEUE_KEY, JSON.stringify(q)); }
+
+  /* ---------- log one event (never throws, never shows anything) ---------- */
+  function logEvent(action, murabba, qila, detail){
+    try{
+      var fix=lastFix();
+      var ev={t:nowISO(), d:getDevice(), v:curVillage(), a:action,
+        m:murabba||'', q:(qila==null||qila==='')?'':String(qila),
+        detail:detail||'', lat:fix?fix.lat:null, lng:fix?fix.lng:null,
+        ip:sessionIp||'', ua:shortUA()};
+      var q=loadQueue(); q.push(ev);
+      while(q.length>QUEUE_CAP) q.shift();
+      saveQueue(q);
+    }catch(e){ /* logging never breaks the map */ }
+  }
+
+  /* ---------- flush: POST the batch; on failure keep the queue and retry later ----------
+     text/plain on purpose: a cross-origin JSON POST would trigger a CORS
+     preflight that Apps Script web apps do not answer; text/plain is a simple
+     request and e.postData.contents still carries the body. */
+  function endpointReady(){ return USAGE_ENDPOINT && USAGE_ENDPOINT.indexOf('http')===0; }
+  function flush(){
+    if(!endpointReady()||flushing) return;
+    var q=loadQueue(); if(!q.length) return;
+    flushing=true;
+    var body=JSON.stringify({token:USAGE_TOKEN, events:q});
+    var done=function(ok){
+      flushing=false;
+      if(ok){ var cur=loadQueue(); saveQueue(cur.slice(q.length)); } /* sent batch is the queue prefix; newer events stay */
+    };
+    try{
+      var ctl=null, timer=null;
+      if(window.AbortController){ ctl=new AbortController(); timer=setTimeout(function(){ try{ ctl.abort(); }catch(e){} },10000); }
+      var p=fetch(USAGE_ENDPOINT,{method:'POST', headers:{'Content-Type':'text/plain'}, body:body, signal:ctl?ctl.signal:undefined});
+      p.then(function(r){ if(timer) clearTimeout(timer); return r.json(); })
+       .then(function(j){ done(!!(j&&j.ok)); })
+       .catch(function(){ if(timer) clearTimeout(timer); done(false); });
+    }catch(e){ done(false); }
+  }
+
+  /* ---------- public IP, best-effort once per session (3 s timeout, silent) ---------- */
+  function fetchIp(){
+    try{
+      var ctl=null, timer=null;
+      if(window.AbortController){ ctl=new AbortController(); timer=setTimeout(function(){ try{ ctl.abort(); }catch(e){} },3000); }
+      fetch('https://api.ipify.org?format=json',{signal:ctl?ctl.signal:undefined})
+        .then(function(r){ if(timer) clearTimeout(timer); return r.json(); })
+        .then(function(j){ if(j&&j.ip) sessionIp=String(j.ip).slice(0,45); })
+        .catch(function(){ if(timer) clearTimeout(timer); });
+    }catch(e){ /* best-effort only */ }
+  }
+
+  /* ---------- hooks: wrap existing window functions (call original first, then log) ---------- */
+  function installWrappers(){
+    /* Village change (picker, map chip, GPS jump, record jump — all go through setVillage). */
+    try{
+      var _sv=window.setVillage;
+      if(typeof _sv==='function'){
+        window.setVillage=function(v,fit){
+          var before=curVillage();
+          var r=_sv.apply(this,arguments);
+          try{ var after=curVillage(); if(after!==before) logEvent('village','','',villageName(after)); }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+
+    /* Map tap: qila selection (log only when the selected qila CHANGES — drill-down
+       re-taps on the same qila are not new views) and Drop-a-Pin taps. */
+    try{
+      var _omc=window.onMapClick;
+      if(typeof _omc==='function'){
+        window.__usageOrigOnMapClick=_omc;
+        window.onMapClick=function(e){
+          var wasMark=false; try{ wasMark=!!window.markMode; }catch(err){}
+          var r=_omc.apply(this,arguments);
+          try{
+            if(wasMark){
+              var h=null;
+              try{ h=window.locateAnywhere?window.locateAnywhere(e.latlng.lat,e.latlng.lng):null; }catch(err2){}
+              logEvent('tool', h?murabbaName(h.name):'', h?h.q:'', 'pin drop');
+              return r;
+            }
+            var t=null; try{ t=window.target; }catch(err3){}
+            if(t&&t.q){
+              var key=t.m+'/'+t.q;
+              if(key!==lastQilaKey){ lastQilaKey=key; logEvent('qila', murabbaName(t.m), t.q, ''); }
+            }
+          }catch(err4){}
+          return r;
+        };
+      }
+    }catch(e){}
+
+    /* Search: murabba picked from the search box (also record-jump paths — they
+       all go through onPickM), and qila picked from the search box. */
+    try{
+      var _opm=window.onPickM;
+      if(typeof _opm==='function'){
+        window.onPickM=function(v){
+          var r=_opm.apply(this,arguments);
+          try{ if(v) logEvent('search', murabbaName(v), '', 'murabba'); }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+    try{
+      var _opq=window.onPickQ;
+      if(typeof _opq==='function'){
+        window.onPickQ=function(v){
+          var r=_opq.apply(this,arguments);
+          try{
+            var t=null; try{ t=window.target; }catch(e){}
+            if(v&&t) logEvent('search', murabbaName(t.m), parseInt(v,10)||'', 'qila');
+          }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+
+    /* Tools: measure on/off (button text), pin-add mode, mark-pin mode, Go To. */
+    try{
+      var _tm=window.toggleMeasure;
+      if(typeof _tm==='function'){
+        window.toggleMeasure=function(){
+          var r=_tm.apply(this,arguments);
+          try{
+            var b=document.getElementById('pmBtn');
+            var on=b&&b.textContent&&b.textContent.indexOf('Stop')===0;
+            logEvent('tool','','','measure '+(on?'on':'off'));
+          }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+    try{
+      var _tpa=window.togglePinAdd;
+      if(typeof _tpa==='function'){
+        window.togglePinAdd=function(){
+          var r=_tpa.apply(this,arguments);
+          try{ logEvent('tool','','','pin add '+((window.pinAddMode)?'on':'off')); }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+    try{
+      var _tmm=window.toggleMarkMode;
+      if(typeof _tmm==='function'){
+        window.toggleMarkMode=function(){
+          var r=_tmm.apply(this,arguments);
+          try{ logEvent('tool','','','mark pin '+((window.markMode)?'on':'off')); }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+    try{
+      var _gdd=window.v6GoToDD;
+      if(typeof _gdd==='function'){
+        window.v6GoToDD=function(){
+          var r=_gdd.apply(this,arguments);
+          try{
+            var la=document.getElementById('gtLat'), ln=document.getElementById('gtLng');
+            var a=la?parseFloat(la.value):NaN, b=ln?parseFloat(ln.value):NaN;
+            if(!isNaN(a)&&!isNaN(b)) logEvent('tool','','','goto '+a+', '+b);
+          }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+    try{
+      var _gdms=window.v6GoToDMS;
+      if(typeof _gdms==='function'){
+        window.v6GoToDMS=function(){
+          var r=_gdms.apply(this,arguments);
+          try{
+            var d=document.getElementById('gtLatD');
+            if(d&&!isNaN(parseFloat(d.value))) logEvent('tool','','','goto DMS');
+          }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+
+    /* Layers: Abadi / Street View on/off (log only on a real flip). */
+    try{
+      var _ta=window.toggleAbadi;
+      if(typeof _ta==='function'){
+        window.toggleAbadi=function(){
+          var before=false; try{ before=!!window.abadiOn; }catch(e){}
+          var r=_ta.apply(this,arguments);
+          try{ var after=!!window.abadiOn; if(after!==before) logEvent('tool','','','abadi '+(after?'on':'off')); }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+    try{
+      var _ts=window.toggleStreets;
+      if(typeof _ts==='function'){
+        window.toggleStreets=function(){
+          var before=false; try{ before=!!window.streetsOn; }catch(e){}
+          var r=_ts.apply(this,arguments);
+          try{ var after=!!window.streetsOn; if(after!==before) logEvent('tool','','','streets '+(after?'on':'off')); }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+
+    /* Tabs: Land Records actually opened (tab visible — a locked tab that only
+       shows the PIN prompt is NOT logged); Tools tab shown -> sync the Usage gate. */
+    try{
+      var _sdt=window.switchDashTab;
+      if(typeof _sdt==='function'){
+        window.switchDashTab=function(t){
+          var r=_sdt.apply(this,arguments);
+          try{
+            if(t==='rc'){
+              var el=document.getElementById('tab-rc');
+              if(el&&el.style.display!=='none') logEvent('record','','','land records');
+            }
+            if(t==='tl') usageSyncGate();
+          }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+    try{
+      var _td=window.toggleDash;
+      if(typeof _td==='function'){
+        window.toggleDash=function(force){
+          var r=_td.apply(this,arguments);
+          try{ usageSyncGate(); }catch(e){}
+          return r;
+        };
+      }
+    }catch(e){}
+  }
+
+  /* Leaflet holds the ORIGINAL onMapClick function object, so reassigning
+     window.onMapClick alone never fires the wrapper — re-bind the listener.
+     Idempotent (off both, on wrapper once); called at init and on window load. */
+  function rebindMapClick(){
+    try{
+      var m=window.map, o=window.__usageOrigOnMapClick, w=window.onMapClick;
+      if(!m||!m.off||!m.on||typeof o!=='function'||typeof w!=='function') return;
+      m.off('click', w); m.off('click', o); m.on('click', w);
+    }catch(e){}
+  }
+
+  /* ---------- admin Usage view (PIN-gated, Tools tab) ---------- */
+  function knownDevices(){ try{ var m=JSON.parse(lsGet(KNOWN_KEY)||'{}'); return (m&&typeof m==='object')?m:{}; }catch(e){ return {}; } }
+  function saveKnown(m){ lsSet(KNOWN_KEY, JSON.stringify(m)); }
+  function devName(id){ var m=knownDevices(); return m[id]||id; }
+  function fmtTime(t){
+    try{
+      var d=new Date(t); if(isNaN(d.getTime())) return String(t||'');
+      return d.toLocaleString([], {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+    }catch(e){ return String(t||''); }
+  }
+  window.usageUnlock=function(){
+    try{
+      if(window.pinIsUnlocked&&window.pinIsUnlocked()){ usageSyncGate(); renderUsage(); return; }
+      if(window.requirePin) window.requirePin(function(){ usageSyncGate(); renderUsage(); });
+    }catch(e){}
+  };
+  window.usageSyncGate=function(){
+    try{
+      var un=false; try{ un=!!(window.pinIsUnlocked&&window.pinIsUnlocked()); }catch(e){}
+      var g=document.getElementById('usgGate'), b=document.getElementById('usgBody');
+      if(g) g.style.display=un?'none':'';
+      if(b) b.style.display=un?'block':'none';
+    }catch(e){}
+  };
+  window.usageRefresh=function(){ renderUsage(); };
+  window.usageRender=function(){ renderList(); };
+  window.usageSetNick=function(id){
+    try{
+      var m=knownDevices();
+      var n=window.prompt('Name for this device (saved only on this phone):', m[id]||'');
+      if(n===null) return;
+      n=String(n).trim().slice(0,30);
+      if(n) m[id]=n; else delete m[id];
+      saveKnown(m); renderList();
+    }catch(e){}
+  };
+  function fetchEvents(cb){
+    if(!endpointReady()){ cb(null); return; }
+    var url=USAGE_ENDPOINT+'?token='+encodeURIComponent(USAGE_TOKEN)+'&limit=100';
+    try{
+      var ctl=null, timer=null;
+      if(window.AbortController){ ctl=new AbortController(); timer=setTimeout(function(){ try{ ctl.abort(); }catch(e){} },10000); }
+      fetch(url,{signal:ctl?ctl.signal:undefined})
+        .then(function(r){ if(timer) clearTimeout(timer); return r.json(); })
+        .then(function(j){ cb(j&&j.ok&&Array.isArray(j.events)?j.events:null); })
+        .catch(function(){ if(timer) clearTimeout(timer); cb(null); });
+    }catch(e){ cb(null); }
+  }
+  function fillFilters(){
+    try{
+      var devs={}, vils={};
+      lastEvents.forEach(function(ev){ if(ev.device) devs[ev.device]=1; if(ev.village) vils[ev.village]=1; });
+      var ds=document.getElementById('usgDev'), vs=document.getElementById('usgVil');
+      if(ds){
+        var cur=ds.value;
+        ds.innerHTML='<option value="">All devices</option>'+Object.keys(devs).sort().map(function(id){ return '<option value="'+esc(id)+'"'+(id===cur?' selected':'')+'>'+esc(devName(id))+'</option>'; }).join('');
+      }
+      if(vs){
+        var curv=vs.value;
+        vs.innerHTML='<option value="">All villages</option>'+Object.keys(vils).sort().map(function(v){ return '<option value="'+esc(v)+'"'+(v===curv?' selected':'')+'>'+esc(villageName(v))+'</option>'; }).join('');
+      }
+    }catch(e){}
+  }
+  function renderList(){
+    try{
+      var note=document.getElementById('usgNote'), list=document.getElementById('usgList');
+      if(!list) return;
+      var devF='', vilF='';
+      var ds=document.getElementById('usgDev'); if(ds) devF=ds.value||'';
+      var vs=document.getElementById('usgVil'); if(vs) vilF=vs.value||'';
+      var rows=lastEvents.filter(function(ev){
+        if(devF&&ev.device!==devF) return false;
+        if(vilF&&ev.village!==vilF) return false;
+        return true;
+      });
+      var qn=loadQueue().length;
+      if(note){
+        note.textContent=(lastFetchOk
+          ? 'Showing latest '+rows.length+' of '+lastEvents.length+' events from the log. '
+          : 'Backend not connected yet — showing this phone\u2019s queued events only ('+rows.length+'). ')
+          + 'Queued on this phone: '+qn+' event'+(qn===1?'':'s')+' (not sent yet).';
+      }
+      if(!rows.length){ list.innerHTML='<p class="hint">No events match this filter yet.</p>'; return; }
+      list.innerHTML=rows.map(function(ev){
+        var mq=[ev.murabba||'', (ev.qila==null||ev.qila==='')?'':'Qila '+ev.qila].filter(function(x){ return x; }).join(' · ');
+        var meta=[];
+        if(ev.lat!=null&&ev.lat!==''&&ev.lng!=null&&ev.lng!=='') meta.push('GPS '+ev.lat+', '+ev.lng);
+        if(ev.ip) meta.push('IP '+ev.ip);
+        return '<div class="usg-row"><div><b>'+esc(fmtTime(ev.time))+'</b> &middot; <span class="usg-dev" onclick="usageSetNick(\''+esc(ev.device)+'\')">'+esc(devName(ev.device))+'</span> &middot; '+esc(villageName(ev.village))+'</div>'
+          + '<div>'+esc(mq||'—')+' &middot; '+esc(ev.action||'')+(ev.detail?' &middot; '+esc(ev.detail):'')+'</div>'
+          + (meta.length?'<div class="usg-meta">'+esc(meta.join(' · '))+'</div>':'')
+          + '</div>';
+      }).join('');
+    }catch(e){}
+  }
+  function renderUsage(){
+    var note=document.getElementById('usgNote');
+    if(note) note.textContent='Loading…';
+    fetchEvents(function(evs){
+      if(evs){ lastEvents=evs; lastFetchOk=true; fillFilters(); renderList(); }
+      else{
+        lastFetchOk=false;
+        var q=loadQueue();
+        lastEvents=q.slice().reverse().map(function(ev){
+          return {time:ev.t, device:ev.d, village:ev.v, murabba:ev.m, qila:ev.q, action:ev.a, detail:ev.detail, lat:ev.lat, lng:ev.lng, ip:ev.ip, ua:ev.ua};
+        });
+        fillFilters(); renderList();
+      }
+    });
+  }
+
+  /* Test hook (same convention as __inhCalc): exposes the pure logging
+     internals for the Node harness. No PIN, token or secret is exposed. */
+  window.__usageTest={logEvent:logEvent, flush:flush, loadQueue:loadQueue, getDevice:getDevice, endpointReady:endpointReady, lastFix:lastFix};
+
+  /* ---------- init (all silent — never breaks the map) ---------- */
+  function init(){
+    try{ getDevice(); }catch(e){}
+    try{ logEvent('open','','','v'+(window.APP_VERSION||'')); }catch(e){}
+    try{ fetchIp(); }catch(e){}
+    try{ installWrappers(); }catch(e){}
+    try{ rebindMapClick(); }catch(e){}
+    try{ setTimeout(flush, 8000); }catch(e){}
+    try{ setInterval(flush, FLUSH_EVERY_MS); }catch(e){}
+    try{
+      document.addEventListener('visibilitychange', function(){ if(!document.hidden) flush(); });
+    }catch(e){}
+    try{
+      if(document.readyState==='complete') rebindMapClick();
+      else window.addEventListener('load', function(){ try{ rebindMapClick(); }catch(e){} });
+    }catch(e){}
+    try{ usageSyncGate(); }catch(e){}
+  }
+  try{ init(); }catch(e){ /* usage tracking must never break the map */ }
+})();
+</script>
 
 </body>
 </html>
