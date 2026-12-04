@@ -1847,7 +1847,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
     <div id="ownList"></div>
   </div>
 
-  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.46</span></div>
+  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.47</span></div>
 </aside>
 <div id="pmChip" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 128px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#facc15;text-align:center;max-width:76vw"><span id="pmChipTxt">Points: 0</span></div>
 <div id="tapCoord" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 232px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#e2e8f0;text-align:center;max-width:76vw;cursor:pointer" onclick="copyTapCoord()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyTapCoord()}" role="button" tabindex="0" title="Tap to copy"><span id="tapCoordTxt"></span><button id="tapCoordX" onclick="event.stopPropagation();hideTapCoord()" aria-label="Hide coordinates">&#10005;</button></div>
@@ -1965,7 +1965,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.46';
+var APP_VERSION='7.47';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -3954,7 +3954,13 @@ function buildPendingLayer(){
 }
 function syncPendingLayer(){
   if(!map || !pendingLayer) return;
-  if(pendingVisible()){
+  /* v7.47: a NAMED village selected hides the pending layer at ANY zoom —
+     selecting 131 filled the whole map with red pending boxes (user's
+     screenshots, 4 Dec 10:11 PKT). No village selected, or a pending
+     pseudo-village selected: unchanged — pending shows at zoom >=
+     LABEL_MIN_ZOOM. Tap lookup is unaffected: it is geometry
+     (locateAnywhere), not layers. */
+  if(pendingVisible() && !(curVillage && !isPendingVillage(curVillage))){
     if(!pendingBuilt) buildPendingLayer();
     if(!map.hasLayer(pendingLayer)) map.addLayer(pendingLayer);
   } else if(map.hasLayer(pendingLayer)){
