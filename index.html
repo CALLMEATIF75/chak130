@@ -1337,7 +1337,7 @@ body{background:var(--em-950)}
 .village-pick{position:relative;flex:1;min-width:0}
 .dash-head #villageSearch{width:100%;box-sizing:border-box;padding:5px 26px 5px 7px;font-size:12.5px;font-weight:700;color:#fff;background:var(--em-900);border:1px solid rgba(var(--gold-rgb),.45);border-radius:8px;text-align:left;cursor:pointer}
 .village-pick::after{content:'⌄';position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--gold-deep);font-size:14px;pointer-events:none}
-.village-list{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:260px;overflow-y:auto;background:var(--em-900);border:1px solid rgba(var(--gold-rgb),.55);border-radius:9px;z-index:80;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.village-list{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:260px;overflow-y:auto;touch-action:pan-y;background:var(--em-900);border:1px solid rgba(var(--gold-rgb),.55);border-radius:9px;z-index:80;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .village-filter{width:100%;box-sizing:border-box;padding:8px 10px;font-size:13px;font-weight:600;color:#fff;background:var(--em-880);border:0;border-bottom:1px solid rgba(var(--gold-rgb),.45);border-radius:9px 9px 0 0}
 .village-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:9px 10px;background:none;border:0;border-bottom:1px solid rgba(var(--gold-rgb),.15);color:#fff;font-size:13px;text-align:left;cursor:pointer}
 .village-item:last-child{border-bottom:0}
@@ -1368,7 +1368,7 @@ body{background:var(--em-950)}
 .combo input{width:100%;background:var(--em-900);color:#fff;border:1px solid rgba(var(--gold-rgb),.3);border-radius:9px;padding:7px 8px;font-size:13px;font-weight:600}
 .combo input:disabled{opacity:.5}
 .combo input:focus{border-color:var(--gold-deep)}
-.combo-list{position:absolute;left:0;right:0;bottom:calc(100% + 6px);max-height:46vh;overflow-y:auto;background:rgba(var(--em-880-rgb),.97);border:1px solid rgba(var(--gold-rgb),.45);border-radius:12px;box-shadow:0 -8px 28px rgba(0,0,0,.5);z-index:var(--z-bar-pop);padding:4px}
+.combo-list{position:absolute;left:0;right:0;bottom:calc(100% + 6px);max-height:46vh;overflow-y:auto;touch-action:pan-y;background:rgba(var(--em-880-rgb),.97);border:1px solid rgba(var(--gold-rgb),.45);border-radius:12px;box-shadow:0 -8px 28px rgba(0,0,0,.5);z-index:var(--z-bar-pop);padding:4px}
 .combo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:8px 10px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--ink-bright);font-size:14px;cursor:pointer;text-align:left}
 .combo-row:last-child{border-bottom:0}
 .combo-row b{color:#fff;font-size:14.5px}
@@ -1496,11 +1496,11 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
       <button onclick="homeGoto()">Go</button>
     </div>
     <div class="homeloc" id="homeLoc">Tap <b>My Location</b> to see which murabba and qila you are standing in.</div>
-    <h2>All Villages</h2>
+    <h2 id="homeStatsTitle">All Villages</h2>
     <div class="card hstats">
-      <div class="hstat"><span>Villages on map</span><b id="homeStatVillages">…</b></div>
-      <div class="hstat"><span>Total murabbas</span><b id="homeStatMurabbas">…</b></div>
-      <div class="hstat"><span>Total qilas</span><b id="homeStatQilas">…</b></div>
+      <div class="hstat"><span id="homeStatLbl1">Villages on map</span><b id="homeStatVillages">…</b></div>
+      <div class="hstat"><span id="homeStatLbl2">Total murabbas</span><b id="homeStatMurabbas">…</b></div>
+      <div class="hstat"><span id="homeStatLbl3">Total qilas</span><b id="homeStatQilas">…</b></div>
       <div class="hstat"><span>Land records</span><b id="homeStatRecords">…</b></div>
     </div>
     <p class="hint" id="homePickPrompt">👆 Select a village below to open its map — or tap a murabba on the map.</p>
@@ -1847,7 +1847,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
     <div id="ownList"></div>
   </div>
 
-  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.43</span></div>
+  <div class="dash-foot"><span class="owner-name">Muhammad Atif</span><span class="owner-dot">&middot;</span><span class="owner-role">Numberdar, Chak 130/1-L</span><span class="owner-ver" id="appVer">v7.45</span></div>
 </aside>
 <div id="pmChip" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 128px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#facc15;text-align:center;max-width:76vw"><span id="pmChipTxt">Points: 0</span></div>
 <div id="tapCoord" class="glass" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 232px);z-index:1200;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:800;color:#e2e8f0;text-align:center;max-width:76vw;cursor:pointer" onclick="copyTapCoord()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyTapCoord()}" role="button" tabindex="0" title="Tap to copy"><span id="tapCoordTxt"></span><button id="tapCoordX" onclick="event.stopPropagation();hideTapCoord()" aria-label="Hide coordinates">&#10005;</button></div>
@@ -1965,7 +1965,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.43';
+var APP_VERSION='7.45';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -2248,6 +2248,21 @@ function allVillageKeys(){
   return out;
 }
 function villageMurabbaCount(v){ if(!v) return allVillageKeys().length; return v==='130' ? NAMES.length : VILLAGES[v].cells.length; }
+/* v7.45: how many OWNERS land-record entries sit in one village (per-village
+   home stats). An owner belongs to the village whose murabba set holds his
+   muraba — 130's set is NAMES, any other village's is its cells. Every owner
+   murabba in the current data sits in exactly one village (verified 3 Dec),
+   so the count is exact; a murabba shared by two villages would count in
+   both, which the data does not do today. */
+function villageOwnerCount(v){
+  if(!v || typeof OWNERS==='undefined' || !OWNERS.length) return 0;
+  var set={};
+  if(v==='130'){ NAMES.forEach(function(n){ set[n]=1; }); }
+  else if(VILLAGES[v]){ VILLAGES[v].cells.forEach(function(a){ set[a[0]]=1; }); }
+  else return 0;
+  var n=0; OWNERS.forEach(function(o){ if(set[o.muraba]) n++; });
+  return n;
+}
 /* Display label for a murabba key: 130 keeps its '447/11' key; villages show the number. */
 function mLabel(m){ return (m && m.village && m.village!=='130') ? String(m.num) : (m ? m.name : ''); }
 function keyDisplay(k){ var vm=VMUR[k]; if(!vm) return k; var s=vm.num+' \u00b7 '+villageLabel(vm.village); if(isPendingVillage(vm.village)){ var bk=pendingBlockKey(vm.gc,vm.gr); if(bk) s+=' \u00b7 KML block '+bk; } return s; }
@@ -3913,14 +3928,18 @@ function init(){
    redraw ~916 ms, vs ~70 ms to build the 1,971 named cells alone — and the
    phone also pays real canvas rasterisation per path). Pending cells are
    therefore drawn only when zoom >= LABEL_MIN_ZOOM (the same gate as the
-   murabba labels) or when a pending village is selected. The cells stay
-   live in VILLAGES/VMUR and tap lookup is geometry (locateAnywhere), not
-   layers — so nothing is removed, only the drawing is deferred. Once built,
+   murabba labels). v7.43 ALSO showed them whenever a pending village was
+   selected — that was a mistake: selecting "Name Pending (KML)" at the wide
+   tehsil view drew all 10,062 red 2.2px borders at once and they merged
+   into one solid red slab hiding the satellite (user's screenshots, 3 Dec
+   20:38 PKT). v7.45: selection no longer forces the layer — the chip still
+   shows the name and tap lookup is geometry (locateAnywhere), not layers —
+   so nothing is removed, only the drawing is deferred. Once built,
    the pending polygons stay cached in pendingLayer; only the layer is
    added/removed from the map. */
 var pendingLayer=null, pendingBuilt=false;
 function pendingVisible(){
-  return !!(map && (map.getZoom() >= ZAMEEN_CONFIG.LABEL_MIN_ZOOM || isPendingVillage(curVillage)));
+  return !!(map && map.getZoom() >= ZAMEEN_CONFIG.LABEL_MIN_ZOOM);
 }
 function buildPendingLayer(){
   if(pendingBuilt) return;
@@ -4169,7 +4188,7 @@ function comboRender(which){
     var showAll = !q || (target&&(raw===target.m||raw===keyDisplay(target.m)));
     NAMES.forEach(function(nm){
       if(!showAll && comboNorm(nm).indexOf(q)<0) return;
-      rows+='<button type="button" class="combo-row'+((target&&target.m===nm)?' sel':'')+'" data-m="'+nm+'" onpointerdown="comboPickM(\''+nm+'\')"><b>'+nm+'</b><span>'+murabbaAreaTxt(nm)+'</span></button>';
+      rows+='<button type="button" class="combo-row'+((target&&target.m===nm)?' sel':'')+'" data-m="'+nm+'" onclick="comboPickM(\''+nm+'\')"><b>'+nm+'</b><span>'+murabbaAreaTxt(nm)+'</span></button>';
     });
     /* Multi-village: murabbas of the other 12 villages (number + village). */
     VILLAGE_ORDER.forEach(function(v){
@@ -4177,7 +4196,7 @@ function comboRender(which){
       VILLAGES[v].cells.forEach(function(a){
         var key='V'+v+':'+a[0], txt=String(a[0]);
         if(!showAll && comboNorm(txt+' '+villageLabel(v)).indexOf(q)<0 && comboNorm(txt).indexOf(q)<0) return;
-        rows+='<button type="button" class="combo-row'+((target&&target.m===key)?' sel':'')+'" data-m="'+key+'" onpointerdown="comboPickM(\''+key+'\')"><b>'+txt+' \u00b7 '+villageLabel(v)+'</b><span>'+(isPendingVillage(v) ? 'KML block '+pendingBlockKey(a[1],a[2])+' \u00b7 ' : '')+villageLabel(v)+' \u00b7 '+murabbaAreaTxt(key)+'</span></button>';
+        rows+='<button type="button" class="combo-row'+((target&&target.m===key)?' sel':'')+'" data-m="'+key+'" onclick="comboPickM(\''+key+'\')"><b>'+txt+' \u00b7 '+villageLabel(v)+'</b><span>'+(isPendingVillage(v) ? 'KML block '+pendingBlockKey(a[1],a[2])+' \u00b7 ' : '')+villageLabel(v)+' \u00b7 '+murabbaAreaTxt(key)+'</span></button>';
       });
     });
   } else {
@@ -4185,7 +4204,7 @@ function comboRender(which){
     var showAllQ = !raw || (target.q && (raw===String(target.q) || raw==='Qila '+target.q));
     for(var n=1;n<=25;n++){
       if(!showAllQ && String(n).indexOf(raw.replace(/\D/g,''))<0) continue;
-      rows+='<button type="button" class="combo-row'+((target.q===n)?' sel':'')+'" data-q="'+n+'" onpointerdown="comboPickQ('+n+')"><b>Qila '+n+'</b><span>'+qilaAreaTxt(target.m,n)+'</span></button>';
+      rows+='<button type="button" class="combo-row'+((target.q===n)?' sel':'')+'" data-q="'+n+'" onclick="comboPickQ('+n+')"><b>Qila '+n+'</b><span>'+qilaAreaTxt(target.m,n)+'</span></button>';
     }
   }
   list.innerHTML = rows || '<div class="combo-empty">No match</div>';
@@ -4241,12 +4260,12 @@ function villageListRender(q){
   var nq=comboNorm(q||''), rows='';
   /* v7.37: "All villages" row — back to the wide region view (no village selected). */
   if(!nq || comboNorm('all villages region view').indexOf(nq)>=0){
-    rows+='<button type="button" class="village-item'+(!curVillage?' sel':'')+'" data-v="" onpointerdown="villagePick(\'\')"><b>🌍 All villages — region view</b><span>Wide view</span></button>';
+    rows+='<button type="button" class="village-item'+(!curVillage?' sel':'')+'" data-v="" onclick="villagePick(\'\')"><b>🌍 All villages</b><span>Wide view</span></button>';
   }
   VILLAGE_ORDER.forEach(function(v){
     var lbl=villageLabel(v);
     if(nq && comboNorm(v+' '+lbl).indexOf(nq)<0) return;
-    rows+='<button type="button" class="village-item'+(v===curVillage?' sel':'')+'" data-v="'+v+'" onpointerdown="villagePick(\''+v+'\')"><b>'+lbl+'</b><span>'+villageMurabbaCount(v)+' cells</span></button>';
+    rows+='<button type="button" class="village-item'+(v===curVillage?' sel':'')+'" data-v="'+v+'" onclick="villagePick(\''+v+'\')"><b>'+lbl+'</b><span>'+villageMurabbaCount(v)+' cells</span></button>';
   });
   list.innerHTML=rows||'<div class="village-empty">No village found</div>';
 }
@@ -4873,11 +4892,35 @@ function renderHome(){
   var av=document.getElementById('appVer'); if(av) av.textContent='v'+APP_VERSION;
   var sj=document.getElementById('shajraVillage'); if(sj) sj.textContent=curVillage?villageLabel(curVillage):'Select a village first'; /* v7.37 */
   var hp=document.getElementById('homePickPrompt'); if(hp) hp.style.display=curVillage?'none':''; /* v7.37: prompt only until a village is picked */
-  var total=allVillageKeys().length; /* v7.37: distinct cells only (see allVillageKeys) */
-  sv.textContent=VILLAGE_ORDER.length;
-  document.getElementById('homeStatMurabbas').textContent=total.toLocaleString('en-US');
-  document.getElementById('homeStatQilas').textContent=(total*25).toLocaleString('en-US');
-  document.getElementById('homeStatRecords').textContent=(typeof OWNERS!=='undefined'?OWNERS.length:0);
+  /* v7.45 (user, 3 Dec 20:45): a selected village swaps the stats block to
+     THAT village's data — heading = village name; Murabbas = its cells;
+     Qilas = cells x 25; Area = the same qilas counted in acres (1 qila =
+     1 acre, the same convention as the all-villages totals); Land records =
+     that village's owners. With NO village selected the block is exactly the
+     all-villages view (47 / 12,033 / 300,825 / 7) — nothing there changes.
+     The four <b> ids keep their all-villages meaning; in per-village mode the
+     first three cells are re-purposed and their labels swap with them. */
+  var ht=document.getElementById('homeStatsTitle'); if(ht) ht.textContent=curVillage?villageLabel(curVillage):'All Villages';
+  var l1=document.getElementById('homeStatLbl1'), l2=document.getElementById('homeStatLbl2'), l3=document.getElementById('homeStatLbl3');
+  if(curVillage){
+    if(l1) l1.textContent='Murabbas';
+    if(l2) l2.textContent='Total qilas';
+    if(l3) l3.textContent='Area (acres)';
+    var vc=villageMurabbaCount(curVillage);
+    sv.textContent=vc.toLocaleString('en-US');
+    document.getElementById('homeStatMurabbas').textContent=(vc*25).toLocaleString('en-US');
+    document.getElementById('homeStatQilas').textContent=(vc*25).toLocaleString('en-US');
+    document.getElementById('homeStatRecords').textContent=villageOwnerCount(curVillage);
+  } else {
+    if(l1) l1.textContent='Villages on map';
+    if(l2) l2.textContent='Total murabbas';
+    if(l3) l3.textContent='Total qilas';
+    var total=allVillageKeys().length; /* v7.37: distinct cells only (see allVillageKeys) */
+    sv.textContent=VILLAGE_ORDER.length;
+    document.getElementById('homeStatMurabbas').textContent=total.toLocaleString('en-US');
+    document.getElementById('homeStatQilas').textContent=(total*25).toLocaleString('en-US');
+    document.getElementById('homeStatRecords').textContent=(typeof OWNERS!=='undefined'?OWNERS.length:0);
+  }
   var list=document.getElementById('homeVillageList'); if(!list) return;
   var html='';
   VILLAGE_ORDER.forEach(function(v){
