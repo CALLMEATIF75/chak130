@@ -2,11 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A2E23">
 
-<title>ZameenMap — Chak 130/1-L</title>
-<meta name="description" content="ZameenMap — offline land map of Chak 130/1-L (Khanpur, Rahim Yar Khan, Punjab): mustatil/qila grid, live GPS location, offline satellite and a measurement tool — measure land area in Marla, Kanal, Acre and Square Feet.">
+<title>ZameenMap — Zameen Ka Naqsha, Murabba Qila Land Map Pakistan</title>
+<meta name="description" content="ZameenMap — Pakistan ke gaon ka digital zameen ka naqsha: murabba qila grid, land records, live GPS location, satellite view, zameen ki pemaish (marla, kanal, acre), kanal marla calculator, warasat calculator aur shajra nasab tools.">
+<meta name="keywords" content="ZameenMap, zameen map, zameen ka naqsha, murabba qila, mustatil, land map Pakistan, land record Pakistan, fard, fard malkiat, zameen ka record online, zameen ki pemaish, kanal marla calculator, acre calculator, warasat calculator, shajra nasab, Pakistan villages land map, zameen ka record">
+<meta name="author" content="ZameenMap">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zameenmap.dpdns.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZameenMap">
+<meta property="og:title" content="ZameenMap — Zameen Ka Naqsha, Murabba Qila Land Map Pakistan">
+<meta property="og:description" content="Pakistan ke gaon ka digital zameen ka naqsha: murabba qila grid, land records, GPS location, satellite, zameen ki pemaish (marla, kanal, acre), warasat aur shajra nasab tools.">
+<meta property="og:url" content="https://zameenmap.dpdns.org/">
+<meta property="og:image" content="https://zameenmap.dpdns.org/icon-512.png">
+<meta property="og:locale" content="en_PK">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ZameenMap — Zameen Ka Naqsha Pakistan">
+<meta name="twitter:description" content="Digital land map for Pakistan villages: murabba qila, land records, GPS, zameen ki pemaish, kanal marla calculator, warasat aur shajra nasab.">
+<meta name="twitter:image" content="https://zameenmap.dpdns.org/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ZameenMap","url":"https://zameenmap.dpdns.org/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","ur"],"description":"ZameenMap — digital land map for Pakistan villages: murabba qila grid, land records, GPS location, satellite view, zameen ki pemaish in marla, kanal and acre, kanal marla calculator, inheritance (warasat) calculator and shajra nasab tools.","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"}}</script>
 <meta name="apple-mobile-web-app-title" content="ZameenMap">
 <meta name="application-name" content="ZameenMap">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1453,6 +1469,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
 </style>
 </head>
 <body>
+<noscript><h1>ZameenMap — Zameen Ka Naqsha Pakistan</h1><p>ZameenMap Pakistan ke gaon ka digital zameen ka naqsha hai: murabba qila grid, land records, GPS location, satellite view, zameen ki pemaish marla, kanal aur acre mein, kanal marla calculator, warasat calculator aur shajra nasab tools. App chalane ke liye JavaScript on karein.</p></noscript>
 <a class="skip-link" href="#dash">Skip to dashboard</a>
 <div id="map"></div>
 <div id="loader"><div class="spin"></div><div>Loading map...</div></div>
@@ -2290,7 +2307,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.52';
+var APP_VERSION='7.53';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
