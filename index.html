@@ -2307,7 +2307,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.54.3';
+var APP_VERSION='7.54.4';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -8122,7 +8122,7 @@ function villages(){
   }catch(e){}
   return out;
 }
-function price(n){return n>3?350*n:500*n;}
+function price(n){return n<=0?0:n===1?500:n===2?900:n===3?1200:350*n;}
 var auth=null,db=null,user=null,userDoc=null,sel={};
 function fb(){
   if(auth)return true;
@@ -8152,7 +8152,7 @@ function gateHTML(step){
       return '<label class="zm-vrow'+(sel[v.key]?' sel':'')+'"><input type="checkbox" data-k="'+v.key+'" data-l="'+v.label+'"'+(sel[v.key]?' checked':'')+'><span>'+v.label+'</span></label>';
     }).join('');
     body='<div class="zm-card"><h2>Select your villages</h2>'
-    +'<p>1 village <b style="color:#e8c85a">Rs 500/month</b> · More than 3 villages: <b style="color:#e8c85a">Rs 350 per village/month</b></p>'
+    +'<p>1 village <b style="color:#e8c85a">Rs 500/month</b> · 2 villages <b style="color:#e8c85a">Rs 900/month</b> · 3 villages <b style="color:#e8c85a">Rs 1,200/month</b> · 4 or more: <b style="color:#e8c85a">Rs 350 per village/month</b></p>'
     +'<input type="text" id="zmSearch" placeholder="Search villages…">'
     +'<div class="zm-vlist" id="zmVlist">'+rows+'</div>'
     +'<div class="zm-total"><span id="zmCount">0 villages selected</span><b id="zmTotal">Rs 0/month</b></div>'
