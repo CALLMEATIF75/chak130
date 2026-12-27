@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A2E23">
+<meta name="robots" content="noindex,nofollow">
+<title>ZameenMap — Admin Panel</title>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#f7f1de;background:radial-gradient(900px 480px at 50% -120px,rgba(232,200,90,.16),transparent 60%),linear-gradient(180deg,#08241b,#05150f 340px);min-height:100dvh;padding:26px 16px 60px}
+.wrap{max-width:640px;margin:0 auto}.logo{width:62px;height:62px;margin:0 auto 10px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#11402f,#08241b);border:1px solid #2a7055;font-size:30px}
+h1{text-align:center;margin:0;font-size:28px}h1 .g{color:#e8c85a}.sub{text-align:center;color:#a9c6b8;margin:6px 0 14px}
+.card{background:linear-gradient(180deg,#0e3d2f,#0c3327);border:1px solid #1e5a44;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+h2{margin:0 0 10px;font-size:20px}label{display:block;font-size:13px;font-weight:700;color:#e8c85a;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a7055;background:#07271c;color:#f7f1de;font-size:16px;outline:none}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d678,#c9a227);color:#231a02;font-size:16px;font-weight:800;cursor:pointer}
+.btn2{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;background:transparent;border:1px solid #2a7055;color:#f7f1de;font-weight:700;cursor:pointer}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.5);color:#fca5a5;border-radius:12px;padding:11px 13px;margin-top:12px;display:none;font-size:14px}
+.user{border:1px solid #1e5a44;border-radius:14px;padding:14px;margin:10px 0;background:#07271c}
+.user b{font-size:16px}.meta{color:#a9c6b8;font-size:14px;line-height:1.6;margin-top:4px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.p-pending{background:rgba(232,200,90,.18);color:#e8c85a}.p-approved{background:rgba(34,197,94,.18);color:#4ade80}.p-rejected{background:rgba(248,113,113,.18);color:#fca5a5}
+.row{display:flex;gap:10px;margin-top:12px}.row button{flex:1;padding:12px;border-radius:12px;border:0;font-weight:800;cursor:pointer;font-size:15px}
+.approve{background:linear-gradient(180deg,#2ee06f,#16a34a);color:#04150a}.reject{background:rgba(248,113,113,.15);color:#fca5a5;border:1px solid rgba(248,113,113,.5)!important}
+.stats{display:flex;gap:10px}.stat{flex:1;text-align:center;background:#07271c;border:1px solid #1e5a44;border-radius:14px;padding:14px 6px}.stat b{display:block;font-size:22px;color:#e8c85a}.stat span{font-size:12.5px;color:#a9c6b8}
+.hide{display:none!important}
+</style></head><body>
+<div class="wrap">
+<div class="logo">🗺️</div><h1>Zameen<span class="g">Map</span> Admin</h1>
+<p class="sub">Payment approval panel — sirf Atif ke liye</p>
+
+<div class="card" id="loginCard">
+<h2>Admin Login</h2>
+<label>EMAIL</label><input type="email" id="email" value="ateef130@gmail.com" autocomplete="email">
+<label>PASSWORD</label><input type="password" id="pass" autocomplete="current-password" placeholder="Apna password">
+<div class="err" id="err"></div>
+<button class="btn" id="loginBtn">Login Karein</button>
+<p style="color:#a9c6b8;font-size:14px">Pehli dafa hai aur password nahi banaya? Neeche button se account bana lein — yehi email admin hai.</p>
+<button class="btn2" id="signupBtn">Admin Account Banayein</button>
+</div>
+
+<div id="panel" class="hide">
+<div class="card"><div class="stats">
+<div class="stat"><b id="stPending">0</b><span>Pending</span></div>
+<div class="stat"><b id="stApproved">0</b><span>Approved</span></div>
+<div class="stat"><b id="stIncome">Rs 0</b><span>Monthly aamdani</span></div>
+</div>
+<button class="btn2" id="refreshBtn">↻ Refresh</button>
+<button class="btn2" id="logoutBtn">Logout</button></div>
+<div class="card"><h2>⏳ Pending Requests</h2><div id="pendingList"><p style="color:#a9c6b8">Load ho raha hai…</p></div></div>
+<div class="card"><h2>✅ Approved Users</h2><div id="approvedList"></div></div>
+<div class="card"><h2>❌ Rejected</h2><div id="rejectedList"></div></div>
+</div>
+</div>
+<script>
+var cfg={apiKey:"AIzaSyAy0S02ncyfq8eaO_vOG7pVWTbgPQRS1Nw",authDomain:"zameenmap-88900.firebaseapp.com",projectId:"zameenmap-88900",storageBucket:"zameenmap-88900.firebasestorage.app",messagingSenderId:"3318827810",appId:"1:3318827810:web:85766e17e7669b6071737b"};
+firebase.initializeApp(cfg);
+var auth=firebase.auth(),db=firebase.firestore();
+var ADMIN='ateef130@gmail.com';
+function $(id){return document.getElementById(id);}
+function err(m){var e=$('err');e.textContent=m;e.style.display='block';}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+$('loginBtn').onclick=function(){
+  auth.signInWithEmailAndPassword($('email').value.trim(),$('pass').value).catch(function(e){err('Login nahi hua: '+e.message);});
+};
+$('signupBtn').onclick=function(){
+  if($('email').value.trim()!==ADMIN)return err('Admin account sirf '+ADMIN+' se bane ga.');
+  auth.createUserWithEmailAndPassword(ADMIN,$('pass').value).catch(function(e){err('Account nahi bana: '+e.message);});
+};
+$('logoutBtn').onclick=function(){auth.signOut();};
+$('refreshBtn').onclick=load;
+auth.onAuthStateChanged(function(u){
+  if(u&&u.email===ADMIN){$('loginCard').classList.add('hide');$('panel').classList.remove('hide');load();}
+  else if(u){auth.signOut();err('Ye email admin nahi hai.');}
+  else{$('loginCard').classList.remove('hide');$('panel').classList.add('hide');}
+});
+function fmtDate(ts){if(!ts)return '—';var d=new Date(ts);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();}
+function userHTML(id,u){
+  var exp=u.expiry?(' · Expiry: '+fmtDate(u.expiry)+(u.expiry>Date.now()?'':' (khatam)')):'';
+  var h='<div class="user"><b>'+esc(u.name||'Naam nahi')+'</b> <span class="pill p-'+esc(u.status||'pending')+'">'+esc(u.status||'pending')+'</span>'
+  +'<div class="meta">📧 '+esc(u.email)+'<br>🏘️ Gaon: '+esc((u.villageLabels||[]).join(', ')||'select nahi kiya')
+  +'<br>💰 Rs '+Number(u.amount||0).toLocaleString('en-US')+'/mahina'+exp+'</div>';
+  if(u.status!=='approved')h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">✅ Approve (30 din)</button><button class="reject" onclick="reject(\''+id+'\')">Reject</button></div>';
+  else h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">↻ 30 din aur barhayein</button><button class="reject" onclick="reject(\''+id+'\')">Band karein</button></div>';
+  return h+'</div>';
+}
+function load(){
+  db.collection('users').get().then(function(snap){
+    var p=[],a=[],r=[],income=0;
+    snap.forEach(function(doc){
+      var u=doc.data();if(u.email===ADMIN)return;
+      if(u.status==='approved'){a.push(userHTML(doc.id,u));if(u.expiry&&u.expiry>Date.now())income+=Number(u.amount||0);}
+      else if(u.status==='rejected')r.push(userHTML(doc.id,u));
+      else p.push(userHTML(doc.id,u));
+    });
+    $('stPending').textContent=p.length;$('stApproved').textContent=a.length;
+    $('stIncome').textContent='Rs '+income.toLocaleString('en-US');
+    $('pendingList').innerHTML=p.join('')||'<p style="color:#a9c6b8">Koi pending request nahi hai.</p>';
+    $('approvedList').innerHTML=a.join('')||'<p style="color:#a9c6b8">Abhi koi approved user nahi.</p>';
+    $('rejectedList').innerHTML=r.join('')||'<p style="color:#a9c6b8">Koi rejected nahi.</p>';
+  }).catch(function(e){
+    $('pendingList').innerHTML='<p style="color:#fca5a5">Data load nahi hua: '+esc(e.message)+'<br>Firestore rules lagay hain ya nahi, check karein.</p>';
+  });
+}
+window.approve=function(id){
+  db.collection('users').doc(id).update({status:'approved',expiry:Date.now()+30*86400000,approvedAt:Date.now()})
+  .then(load).catch(function(e){alert('Approve nahi hua: '+e.message);});
+};
+window.reject=function(id){
+  if(!confirm('Is user ko reject/band kar dein?'))return;
+  db.collection('users').doc(id).update({status:'rejected',expiry:0}).then(load).catch(function(e){alert('Nahi hua: '+e.message);});
+};
+</script>
+</body></html>
