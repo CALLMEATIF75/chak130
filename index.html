@@ -2307,7 +2307,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.54.2';
+var APP_VERSION='7.54.3';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -8095,7 +8095,7 @@ function wrapSetVillage(){
   var orig=window.setVillage;window.__zmWrapped=true;
   window.setVillage=function(v,fit){
     if(approvedVillages&&v&&approvedVillages.indexOf(v)<0){
-      toast('🔒 Ye gaon aap ke package mein nahi hai. Package barhane ke liye WhatsApp karein: 0325-3256763');
+      toast('This village is not included in your package. WhatsApp 0325-3256763 to upgrade.');
       return;
     }
     return orig(v,fit);
@@ -8108,7 +8108,7 @@ function trialBar(){
   if(document.getElementById('zmTrialBar'))return;
   var left=Math.max(1,Math.ceil((trialEnd-Date.now())/DAY));
   var d=document.createElement('div');d.id='zmTrialBar';
-  d.innerHTML='🎁 Free trial — <b>'+left+' din</b> baqi';
+  d.innerHTML='Free trial — <b>'+left+(left===1?' day':' days')+'</b> left';
   document.body.appendChild(d);
 }
 function villages(){
@@ -8135,62 +8135,62 @@ function gateHTML(step){
   var bars=steps.map(function(s,i){return '<i class="'+(i<=idx?'on':'')+'"></i>';}).join('');
   var body='';
   if(step==='account'){
-    body='<div class="zm-card"><h2>Free trial khatam ho gaya</h2>'
-    +'<p>ZameenMap use karne ke liye account chahiye. Naye hain to <b style="color:#f7f1de">Signup</b> karein, account hai to <b style="color:#f7f1de">Login</b> karein.</p>'
-    +'<div class="zm-tabs"><button id="zmTabSignup" class="on">Signup</button><button id="zmTabLogin">Login</button></div>'
-    +'<div id="zmSignupForm"><label>NAAM</label><input type="text" id="zmName" autocomplete="name" placeholder="Apna naam">'
-    +'<label>EMAIL</label><input type="email" id="zmEmail" autocomplete="email" placeholder="name@example.com">'
-    +'<label>PASSWORD</label><input type="password" id="zmPass" autocomplete="new-password" placeholder="Kam az kam 6 harf/number">'
-    +'<button class="zm-btn" id="zmSignup">Account Banayein</button></div>'
-    +'<div id="zmLoginForm" style="display:none"><label>EMAIL</label><input type="email" id="zmEmailL" autocomplete="email" placeholder="name@example.com">'
-    +'<label>PASSWORD</label><input type="password" id="zmPassL" autocomplete="current-password" placeholder="Apna password">'
-    +'<button class="zm-btn" id="zmLogin">Login Karein</button>'
-    +'<button class="zm-link" id="zmReset">Password bhool gaye? Reset email bhejein</button></div>'
+    body='<div class="zm-card"><h2>Your free trial has ended</h2>'
+    +'<p>Create an account to continue using ZameenMap. New here? <b style="color:#f7f1de">Sign up</b>. Already have an account? <b style="color:#f7f1de">Sign in</b>.</p>'
+    +'<div class="zm-tabs"><button id="zmTabSignup">Sign Up</button><button id="zmTabLogin" class="on">Sign In</button></div>'
+    +'<div id="zmSignupForm" style="display:none"><label>FULL NAME</label><input type="text" id="zmName" autocomplete="name" placeholder="Your full name">'
+    +'<label>EMAIL</label><input type="email" id="zmEmail" autocomplete="email" placeholder="Email address">'
+    +'<label>PASSWORD</label><input type="password" id="zmPass" autocomplete="new-password" placeholder="At least 6 characters">'
+    +'<button class="zm-btn" id="zmSignup">Create Account</button></div>'
+    +'<div id="zmLoginForm"><label>EMAIL</label><input type="email" id="zmEmailL" autocomplete="email" placeholder="Email address">'
+    +'<label>PASSWORD</label><input type="password" id="zmPassL" autocomplete="current-password" placeholder="Enter your password">'
+    +'<button class="zm-btn" id="zmLogin">Sign In</button>'
+    +'<button class="zm-link" id="zmReset">Forgot password? Send reset email</button></div>'
     +'<div class="zm-err" id="zmErr"></div><div class="zm-ok" id="zmOk"></div></div>';
   }else if(step==='villages'){
     var rows=villages().map(function(v){
       return '<label class="zm-vrow'+(sel[v.key]?' sel':'')+'"><input type="checkbox" data-k="'+v.key+'" data-l="'+v.label+'"'+(sel[v.key]?' checked':'')+'><span>'+v.label+'</span></label>';
     }).join('');
-    body='<div class="zm-card"><h2>Apna gaon select karein</h2>'
-    +'<p>1 gaon <b style="color:#e8c85a">Rs 500/mahina</b> · 3 se zyada gaon hon to <b style="color:#e8c85a">Rs 350 per gaon/mahina</b></p>'
-    +'<input type="text" id="zmSearch" placeholder="🔍 Gaon talash karein…">'
+    body='<div class="zm-card"><h2>Select your villages</h2>'
+    +'<p>1 village <b style="color:#e8c85a">Rs 500/month</b> · More than 3 villages: <b style="color:#e8c85a">Rs 350 per village/month</b></p>'
+    +'<input type="text" id="zmSearch" placeholder="Search villages…">'
     +'<div class="zm-vlist" id="zmVlist">'+rows+'</div>'
-    +'<div class="zm-total"><span id="zmCount">0 gaon select</span><b id="zmTotal">Rs 0/mahina</b></div>'
+    +'<div class="zm-total"><span id="zmCount">0 villages selected</span><b id="zmTotal">Rs 0/month</b></div>'
     +'<div class="zm-err" id="zmErr"></div>'
-    +'<button class="zm-btn" id="zmToPay">Aage Barhein — Payment</button>'
-    +'<button class="zm-btn2" id="zmLogout">Logout</button></div>';
+    +'<button class="zm-btn" id="zmToPay">Continue to Payment</button>'
+    +'<button class="zm-btn2" id="zmLogout">Log Out</button></div>';
   }else if(step==='payment'){
     var keys=Object.keys(sel),labels=keys.map(function(k){return sel[k];});
     var amt=price(keys.length);
-    var msg='Assalam-o-Alaikum, main ZameenMap ke liye payment kar raha hoon.%0ANaam: '+encodeURIComponent((userDoc&&userDoc.name)||'')+'%0AEmail: '+encodeURIComponent(user?user.email:'')+'%0AGaon: '+encodeURIComponent(labels.join(', '))+'%0AAmount: Rs '+amt+'%0AJazzCash screenshot bhej raha hoon.';
-    body='<div class="zm-card"><h2>Payment karein</h2>'
-    +'<p>Select kiye hue gaon: <b style="color:#f7f1de">'+labels.join(', ')+'</b></p>'
+    var msg='Hello, I am paying for ZameenMap.%0AName: '+encodeURIComponent((userDoc&&userDoc.name)||'')+'%0AEmail: '+encodeURIComponent(user?user.email:'')+'%0AVillages: '+encodeURIComponent(labels.join(', '))+'%0AAmount: Rs '+amt+'%0AI am sending the JazzCash payment screenshot.';
+    body='<div class="zm-card"><h2>Make payment</h2>'
+    +'<p>Selected villages: <b style="color:#f7f1de">'+labels.join(', ')+'</b></p>'
     +'<div class="zm-total"><span>Monthly total</span><b>Rs '+amt.toLocaleString('en-US')+'</b></div>'
-    +'<p style="margin-top:16px">JazzCash par is number par <b style="color:#f7f1de">Rs '+amt.toLocaleString('en-US')+'</b> bhejein:</p>'
+    +'<p style="margin-top:16px">Send <b style="color:#f7f1de">Rs '+amt.toLocaleString('en-US')+'</b> via JazzCash to this number:</p>'
     +'<div class="zm-paynum">0325-3256763</div>'
-    +'<p>Phir neeche button se WhatsApp par payment ka screenshot bhej dein. Payment confirm honay par aap ka access approve kar diya jayega.</p>'
+    +'<p>Then send the payment screenshot on WhatsApp using the button below. Your access will be approved once the payment is confirmed.</p>'
     +'<div class="zm-err" id="zmErr"></div>'
-    +'<a class="zm-btn zm-wa" style="text-align:center;text-decoration:none;box-sizing:border-box" target="_blank" href="https://wa.me/923253256763?text='+msg+'">💬 WhatsApp par Screenshot Bhejein</a>'
-    +'<button class="zm-btn2" id="zmPaid">Payment kar di hai</button>'
-    +'<button class="zm-btn2" id="zmBack">← Gaon badlein</button></div>';
+    +'<a class="zm-btn zm-wa" style="text-align:center;text-decoration:none;box-sizing:border-box" target="_blank" href="https://wa.me/923253256763?text='+msg+'">Send Screenshot on WhatsApp</a>'
+    +'<button class="zm-btn2" id="zmPaid">I Have Paid</button>'
+    +'<button class="zm-btn2" id="zmBack">← Change Villages</button></div>';
   }else if(step==='pending'){
     body='<div class="zm-card" style="text-align:center"><div style="font-size:52px">⏳</div>'
-    +'<h2>Approval ka intezar hai</h2>'
-    +'<p>Aap ki request mil gayi hai. JazzCash payment ka screenshot WhatsApp <b style="color:#f7f1de">0325-3256763</b> par bhejein — payment confirm hotay hi aap ka access khul jayega.</p>'
-    +'<button class="zm-btn" id="zmCheck">Status Check Karein</button>'
-    +'<button class="zm-btn2" id="zmLogout">Logout</button></div>';
+    +'<h2>Waiting for approval</h2>'
+    +'<p>We have received your request. Send your JazzCash payment screenshot on WhatsApp to <b style="color:#f7f1de">0325-3256763</b>. Your access will open as soon as the payment is confirmed.</p>'
+    +'<button class="zm-btn" id="zmCheck">Check Status</button>'
+    +'<button class="zm-btn2" id="zmLogout">Log Out</button></div>';
   }else if(step==='expired'){
     body='<div class="zm-card" style="text-align:center"><div style="font-size:52px">🔒</div>'
-    +'<h2>Package khatam ho gaya</h2>'
-    +'<p>Aap ka monthly package khatam ho gaya hai. Dobara payment kar ke screenshot WhatsApp <b style="color:#f7f1de">0325-3256763</b> par bhejein, access dobara khul jayega.</p>'
+    +'<h2>Your package has expired</h2>'
+    +'<p>Your monthly package has expired. Pay again and send the screenshot on WhatsApp to <b style="color:#f7f1de">0325-3256763</b> to restore access.</p>'
     +'<div class="zm-paynum">0325-3256763</div>'
-    +'<a class="zm-btn zm-wa" style="text-align:center;text-decoration:none;box-sizing:border-box" target="_blank" href="https://wa.me/923253256763?text='+encodeURIComponent('Assalam-o-Alaikum, ZameenMap package renew karna hai. Email: '+(user?user.email:''))+'">💬 WhatsApp par Screenshot Bhejein</a>'
-    +'<button class="zm-btn2" id="zmCheck">Status Check Karein</button>'
-    +'<button class="zm-btn2" id="zmLogout">Logout</button></div>';
+    +'<a class="zm-btn zm-wa" style="text-align:center;text-decoration:none;box-sizing:border-box" target="_blank" href="https://wa.me/923253256763?text='+encodeURIComponent('Hello, I want to renew my ZameenMap package. Email: '+(user?user.email:''))+'">Send Screenshot on WhatsApp</a>'
+    +'<button class="zm-btn2" id="zmCheck">Check Status</button>'
+    +'<button class="zm-btn2" id="zmLogout">Log Out</button></div>';
   }
-  var labels=['1. Account','2. Gaon','3. Payment','4. Approval'].map(function(t,i){return '<span class="'+(i===idx?'on':'')+'">'+t+'</span>';}).join('');
+  var labels=['1. Account','2. Villages','3. Payment','4. Approval'].map(function(t,i){return '<span class="'+(i===idx?'on':'')+'">'+t+'</span>';}).join('');
   return '<div class="zm-wrap"><div class="zm-logo">🗺️</div><h1>Zameen<span class="g">Map</span></h1>'
-  +'<p class="zm-sub">Zameen ka digital naqsha — murabba, qila, records</p>'
+  +'<p class="zm-sub">Digital land map — murabba, qila and land records</p>'
   +'<div class="zm-steps">'+bars+'</div><div class="zm-steplabels">'+labels+'</div>'+body+'</div>';
 }
 function showGate(step){
@@ -8204,14 +8204,14 @@ function err(m){var e=document.getElementById('zmErr');if(e){e.textContent=m;e.s
 function busy(id,on){var b=document.getElementById(id);if(b){b.disabled=on;b.style.opacity=on?.6:1;}}
 function friendly(e){
   var c=(e&&e.code)||'';
-  if(c==='auth/email-already-in-use')return 'Ye email pehle se registered hai — upar Login tab par ja kar login karein.';
-  if(c==='auth/invalid-email')return 'Email theek likhein.';
-  if(c==='auth/weak-password')return 'Password kam az kam 6 haroof ka rakhein.';
-  if(c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Email ya password ghalat hai.';
-  if(c==='auth/user-not-found')return 'Is email ka account nahi hai — upar Signup tab par ja kar account banayein.';
-  if(c==='auth/network-request-failed')return 'Internet check karein aur dobara koshish karein.';
-  if(c==='permission-denied')return 'Server permission ka masla hai — thodi der baad koshish karein ya WhatsApp karein 0325-3256763.';
-  return 'Masla aa gaya hai. Dobara koshish karein.';
+  if(c==='auth/email-already-in-use')return 'Account already exists. Please sign in.';
+  if(c==='auth/invalid-email')return 'Please enter a valid email address.';
+  if(c==='auth/weak-password')return 'Password must be at least 6 characters.';
+  if(c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Incorrect email or password.';
+  if(c==='auth/user-not-found')return 'No account found for this email. Please sign up first.';
+  if(c==='auth/network-request-failed')return 'Check your internet connection and try again.';
+  if(c==='permission-denied')return 'Server permission error. Please try again later or WhatsApp 0325-3256763.';
+  return 'Something went wrong. Please try again.';
 }
 function saveDoc(extra){
   var keys=Object.keys(sel);
@@ -8225,8 +8225,8 @@ function bind(step){
     var name=document.getElementById('zmName').value.trim();
     var email=document.getElementById('zmEmail').value.trim();
     var pass=document.getElementById('zmPass').value;
-    if(!name)return err('Apna naam likhein.');
-    if(!email||!pass)return err('Email aur password likhein.');
+    if(!name)return err('Please enter your full name.');
+    if(!email||!pass)return err('Please enter your email and password.');
     busy('zmSignup',true);
     auth.createUserWithEmailAndPassword(email,pass).then(function(cred){
       user=cred.user;userDoc={name:name};
@@ -8245,15 +8245,15 @@ function bind(step){
   on('zmTabLogin',function(){showAuth('login');});
   on('zmReset',function(){
     var email=document.getElementById('zmEmailL').value.trim();
-    if(!email)return err('Pehle apni email likhein, phir reset dabayein.');
+    if(!email)return err('Enter your email address first, then tap reset.');
     auth.sendPasswordResetEmail(email).then(function(){
-      var o=document.getElementById('zmOk');o.textContent='Password reset email bhej di hai. Email khol kar naya password bana lein, phir yahan login karein.';o.style.display='block';
+      var o=document.getElementById('zmOk');o.textContent='Password reset email sent. Open the email, set a new password, then sign in here.';o.style.display='block';
     }).catch(function(e){err(friendly(e));});
   });
   on('zmLogin',function(){
     var email=document.getElementById('zmEmailL').value.trim();
     var pass=document.getElementById('zmPassL').value;
-    if(!email||!pass)return err('Email aur password likhein.');
+    if(!email||!pass)return err('Please enter your email and password.');
     busy('zmLogin',true);
     auth.signInWithEmailAndPassword(email,pass).catch(function(e){busy('zmLogin',false);err(friendly(e));});
   });
@@ -8265,7 +8265,7 @@ function bind(step){
     saveDoc({}).then(function(){showGate('pending');}).catch(function(e){busy('zmPaid',false);err(friendly(e));});
   });
   on('zmToPay',function(){
-    if(!Object.keys(sel).length)return err('Kam az kam aik gaon select karein.');
+    if(!Object.keys(sel).length)return err('Select at least one village.');
     busy('zmToPay',true);
     saveDoc({}).then(function(){showGate('payment');}).catch(function(e){busy('zmToPay',false);err(friendly(e));});
   });
@@ -8273,8 +8273,8 @@ function bind(step){
   if(list){
     function upd(){
       var n=Object.keys(sel).length;
-      document.getElementById('zmCount').textContent=n+' gaon select';
-      document.getElementById('zmTotal').textContent='Rs '+price(n).toLocaleString('en-US')+'/mahina';
+      document.getElementById('zmCount').textContent=n+(n===1?' village selected':' villages selected');
+      document.getElementById('zmTotal').textContent='Rs '+price(n).toLocaleString('en-US')+'/month';
     }
     list.addEventListener('change',function(ev){
       var cb=ev.target;if(cb.type!=='checkbox')return;
@@ -8306,7 +8306,7 @@ function decide(manual){
     approvedVillages=userDoc.villages||[];
     hideGate();wrapSetVillage();
     var left=Math.ceil((userDoc.expiry-Date.now())/DAY);
-    toast('✅ Package active hai — '+left+' din baqi');
+    toast('Package active — '+left+(left===1?' day':' days')+' left');
     return;
   }
   if(userDoc&&userDoc.status==='approved'){showGate('expired');return;}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur"><head><meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A2E23">
 <meta name="robots" content="noindex,nofollow">
@@ -36,61 +36,61 @@ input:focus{border-color:#e8c85a}
 </style></head><body>
 <div class="wrap">
 <div class="logo">🗺️</div><h1>Zameen<span class="g">Map</span> Admin</h1>
-<p class="sub">Payment approval panel — sirf Atif ke liye</p>
+<p class="sub">Payment approval panel</p>
 
-<!-- AUTH: Signup aur Login bilkul alag tabs -->
+<!-- AUTH: Sign In and Sign Up in separate tabs -->
 <div class="card" id="authCard">
 <div class="tabs">
-<button id="tabSignup" class="on">Signup</button>
-<button id="tabLogin">Login</button>
+<button id="tabSignup">Sign Up</button>
+<button id="tabLogin" class="on">Sign In</button>
 </div>
 
-<div id="signupForm">
-<h2>Admin Account Banayein</h2>
-<p class="hint">Ye sirf <b>pehli dafa</b> karna hai. Password tay kar ke account bana lein, phir yahin se sab manage hoga.</p>
-<label>EMAIL (admin)</label><input type="email" value="ateef130@gmail.com" readonly>
-<label>NAYA PASSWORD</label><input type="password" id="signupPass" autocomplete="new-password" placeholder="Kam az kam 6 harf/number">
-<button class="btn" id="signupBtn">Account Banayein</button>
+<div id="signupForm" class="hide">
+<h2>Create Admin Account</h2>
+<p class="hint">First time here? Create the admin account once, then manage everything from this panel.</p>
+<label>EMAIL ADDRESS</label><input type="email" id="signupEmail" autocomplete="email" placeholder="Email address">
+<label>NEW PASSWORD</label><input type="password" id="signupPass" autocomplete="new-password" placeholder="At least 6 characters">
+<button class="btn" id="signupBtn">Create Account</button>
 </div>
 
-<div id="loginForm" class="hide">
-<h2>Admin Login</h2>
-<p class="hint">Account ban chuka hai to wohi password likh kar login karein. Login yaad rehta hai, is liye panel khud khul jata hai.</p>
-<label>EMAIL (admin)</label><input type="email" value="ateef130@gmail.com" readonly>
-<label>PASSWORD</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="Apna password likhein">
-<button class="btn" id="loginBtn">Login Karein</button>
-<button class="linkbtn" id="resetBtn">Password bhool gaye? Reset email bhejein</button>
+<div id="loginForm">
+<h2>Admin Sign In</h2>
+<p class="hint">Enter your email and password to open the approval panel.</p>
+<label>EMAIL ADDRESS</label><input type="email" id="loginEmail" autocomplete="email" placeholder="Email address">
+<label>PASSWORD</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="Enter your password">
+<button class="btn" id="loginBtn">Sign In</button>
+<button class="linkbtn" id="resetBtn">Forgot password? Send reset email</button>
 </div>
 
 <div class="err" id="err"></div>
 <div class="ok" id="ok"></div>
 </div>
 
-<!-- PANEL: har section alag tab -->
+<!-- PANEL: separate section tabs -->
 <div id="panel" class="hide">
 <div class="card">
 <div class="stats">
 <div class="stat"><b id="stPending">0</b><span>Pending</span></div>
 <div class="stat"><b id="stApproved">0</b><span>Approved</span></div>
-<div class="stat"><b id="stIncome">Rs 0</b><span>Monthly aamdani</span></div>
+<div class="stat"><b id="stIncome">Rs 0</b><span>Monthly revenue</span></div>
 </div>
 <div class="topbar" style="margin-top:12px">
 <button class="btn2" id="refreshBtn" style="margin-top:0">↻ Refresh</button>
-<button class="btn2" id="logoutBtn" style="margin-top:0;border-color:rgba(248,113,113,.6);color:#fca5a5">🚪 Logout</button>
+<button class="btn2" id="logoutBtn" style="margin-top:0;border-color:rgba(248,113,113,.6);color:#fca5a5">Log Out</button>
 </div>
 </div>
 
 <div class="tabs" id="panelTabs">
-<button data-tab="pending" class="on">⏳ Pending</button>
-<button data-tab="approved">✅ Approved</button>
-<button data-tab="rejected">❌ Rejected</button>
-<button data-tab="income">💰 Aamdani</button>
+<button data-tab="pending" class="on">Pending</button>
+<button data-tab="approved">Approved</button>
+<button data-tab="rejected">Rejected</button>
+<button data-tab="income">Revenue</button>
 </div>
 
-<div class="card" id="sec-pending"><h2>Pending Requests</h2><div id="pendingList"><p class="hint">Load ho raha hai…</p></div></div>
+<div class="card" id="sec-pending"><h2>Pending Requests</h2><div id="pendingList"><p class="hint">Loading…</p></div></div>
 <div class="card hide" id="sec-approved"><h2>Approved Users</h2><div id="approvedList"></div></div>
 <div class="card hide" id="sec-rejected"><h2>Rejected Users</h2><div id="rejectedList"></div></div>
-<div class="card hide" id="sec-income"><h2>Monthly Aamdani</h2><div id="incomeList"></div></div>
+<div class="card hide" id="sec-income"><h2>Monthly Revenue</h2><div id="incomeList"></div></div>
 </div>
 </div>
 <script>
@@ -102,16 +102,16 @@ function $(id){return document.getElementById(id);}
 function err(m){var e=$('err');e.textContent=m;e.style.display='block';$('ok').style.display='none';}
 function ok(m){var e=$('ok');e.textContent=m;e.style.display='block';$('err').style.display='none';}
 function clearMsg(){$('err').style.display='none';$('ok').style.display='none';}
-function urduErr(e){
+function friendlyErr(e){
   var c=(e&&e.code)||'';
-  if(c==='auth/email-already-in-use')return 'Admin account pehle se bana hua hai. Upar "Login" tab par ja kar wohi password likh kar login karein.';
-  if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')return 'Password ghalat hai. Sahi password likhein, ya "Password reset email bhejein" dabayein.';
-  if(c==='auth/user-not-found')return 'Account abhi nahi bana. Upar "Signup" tab par ja kar pehle account banayein.';
-  if(c==='auth/weak-password')return 'Password kamzor hai — kam se kam 6 harf/number ka password rakhein.';
-  if(c==='auth/invalid-email')return 'Email sahi nahi hai.';
-  if(c==='auth/network-request-failed')return 'Internet ka masla hai. Net check kar ke dobara koshish karein.';
-  if(c==='auth/too-many-requests')return 'Bohat zyada koshishen ho gayi hain. Kuch dair ruk kar dobara koshish karein.';
-  return 'Masla aa gaya hai. Dobara koshish karein.';
+  if(c==='auth/email-already-in-use')return 'Account already exists. Please sign in.';
+  if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')return 'Incorrect email or password. Please try again or reset your password.';
+  if(c==='auth/user-not-found')return 'No account found for this email. Please sign up first.';
+  if(c==='auth/weak-password')return 'Password is too weak. Use at least 6 characters.';
+  if(c==='auth/invalid-email')return 'Please enter a valid email address.';
+  if(c==='auth/network-request-failed')return 'Network error. Check your internet connection and try again.';
+  if(c==='auth/too-many-requests')return 'Too many attempts. Please wait a while and try again.';
+  return 'Something went wrong. Please try again.';
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 /* Auth tabs */
@@ -125,26 +125,31 @@ function showAuth(which){
 $('tabSignup').onclick=function(){showAuth('signup');};
 $('tabLogin').onclick=function(){showAuth('login');};
 $('signupBtn').onclick=function(){
-  var p=$('signupPass').value;
-  if(!p)return err('Pehle naya password likhein.');
-  if(p.length<6)return err('Password kam se kam 6 harf/number ka rakhein.');
-  auth.createUserWithEmailAndPassword(ADMIN,p)
-    .then(function(){ok('Mubarak! Admin account ban gaya hai, panel khul raha hai. Ye password yaad rakhein.');})
-    .catch(function(e){err(urduErr(e));if(e.code==='auth/email-already-in-use')showAuth('login');});
+  var em=$('signupEmail').value.trim(),p=$('signupPass').value;
+  if(!em)return err('Please enter your email address.');
+  if(em.toLowerCase()!==ADMIN)return err('This panel is for the administrator only. Use the admin email address.');
+  if(!p)return err('Please enter a new password.');
+  if(p.length<6)return err('Password must be at least 6 characters.');
+  auth.createUserWithEmailAndPassword(em,p)
+    .then(function(){ok('Admin account created. Opening the panel…');})
+    .catch(function(e){err(friendlyErr(e));if(e.code==='auth/email-already-in-use')showAuth('login');});
 };
 $('loginBtn').onclick=function(){
-  var p=$('loginPass').value;
-  if(!p)return err('Pehle password likhein.');
-  auth.signInWithEmailAndPassword(ADMIN,p)
-    .then(function(){ok('Login ho gaya hai, panel khul raha hai…');})
-    .catch(function(e){err(urduErr(e));if(e.code==='auth/user-not-found')showAuth('signup');});
+  var em=$('loginEmail').value.trim(),p=$('loginPass').value;
+  if(!em)return err('Please enter your email address.');
+  if(!p)return err('Please enter your password.');
+  auth.signInWithEmailAndPassword(em,p)
+    .then(function(){ok('Signed in. Opening the panel…');})
+    .catch(function(e){err(friendlyErr(e));if(e.code==='auth/user-not-found')showAuth('signup');});
 };
 $('resetBtn').onclick=function(){
-  auth.sendPasswordResetEmail(ADMIN)
-    .then(function(){ok('Password reset email '+ADMIN+' par bhej di hai. Email khol kar naya password bana lein, phir yahan login karein.');})
-    .catch(function(e){err(urduErr(e));});
+  var em=$('loginEmail').value.trim();
+  if(!em)return err('Enter your email address first, then tap reset.');
+  auth.sendPasswordResetEmail(em)
+    .then(function(){ok('Password reset email sent to '+em+'. Open the email, set a new password, then sign in here.');})
+    .catch(function(e){err(friendlyErr(e));});
 };
-$('logoutBtn').onclick=function(){auth.signOut().then(function(){showAuth('login');ok('Logout ho gaya hai. Dobara aanay par Login tab se password likh kar login karein.');});};
+$('logoutBtn').onclick=function(){auth.signOut().then(function(){showAuth('login');ok('You have been signed out.');});};
 $('refreshBtn').onclick=load;
 /* Panel tabs */
 $('panelTabs').addEventListener('click',function(ev){
@@ -157,17 +162,17 @@ $('panelTabs').addEventListener('click',function(ev){
 });
 auth.onAuthStateChanged(function(u){
   if(u&&u.email===ADMIN){$('authCard').classList.add('hide');$('panel').classList.remove('hide');load();}
-  else if(u){auth.signOut();err('Ye email admin nahi hai. Sirf admin email se login karein.');}
+  else if(u){auth.signOut();err('This panel is for the administrator only.');}
   else{$('authCard').classList.remove('hide');$('panel').classList.add('hide');}
 });
 function fmtDate(ts){if(!ts)return '—';var d=new Date(ts);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();}
 function userHTML(id,u){
-  var exp=u.expiry?(' · Expiry: '+fmtDate(u.expiry)+(u.expiry>Date.now()?'':' (khatam)')):'';
-  var h='<div class="user"><b>'+esc(u.name||'Naam nahi')+'</b> <span class="pill p-'+esc(u.status||'pending')+'">'+esc(u.status||'pending')+'</span>'
-  +'<div class="meta">📧 '+esc(u.email)+'<br>🏘️ Gaon: '+esc((u.villageLabels||[]).join(', ')||'select nahi kiya')
-  +'<br>💰 Rs '+Number(u.amount||0).toLocaleString('en-US')+'/mahina'+exp+'</div>';
-  if(u.status!=='approved')h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">✅ Approve (30 din)</button><button class="reject" onclick="reject(\''+id+'\')">Reject</button></div>';
-  else h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">↻ 30 din aur barhayein</button><button class="reject" onclick="reject(\''+id+'\')">Band karein</button></div>';
+  var exp=u.expiry?(' · Expiry: '+fmtDate(u.expiry)+(u.expiry>Date.now()?'':' (expired)')):'';
+  var h='<div class="user"><b>'+esc(u.name||'No name')+'</b> <span class="pill p-'+esc(u.status||'pending')+'">'+esc(u.status||'pending')+'</span>'
+  +'<div class="meta">📧 '+esc(u.email)+'<br>🏘️ Villages: '+esc((u.villageLabels||[]).join(', ')||'not selected')
+  +'<br>💰 Rs '+Number(u.amount||0).toLocaleString('en-US')+'/month'+exp+'</div>';
+  if(u.status!=='approved')h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">Approve (30 days)</button><button class="reject" onclick="reject(\''+id+'\')">Reject</button></div>';
+  else h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">Extend 30 days</button><button class="reject" onclick="reject(\''+id+'\')">Disable</button></div>';
   return h+'</div>';
 }
 function load(){
@@ -178,30 +183,30 @@ function load(){
       if(u.status==='approved'){
         a.push(userHTML(doc.id,u));
         if(u.expiry&&u.expiry>Date.now()){income+=Number(u.amount||0);
-          inc.push('<div class="user"><b>'+esc(u.name||'Naam nahi')+'</b><div class="meta">🏘️ '+esc((u.villageLabels||[]).join(', '))+'<br>💰 Rs '+Number(u.amount||0).toLocaleString('en-US')+'/mahina · Expiry: '+fmtDate(u.expiry)+'</div></div>');}
+          inc.push('<div class="user"><b>'+esc(u.name||'No name')+'</b><div class="meta">🏘️ '+esc((u.villageLabels||[]).join(', '))+'<br>💰 Rs '+Number(u.amount||0).toLocaleString('en-US')+'/month · Expiry: '+fmtDate(u.expiry)+'</div></div>');}
       }
       else if(u.status==='rejected')r.push(userHTML(doc.id,u));
       else p.push(userHTML(doc.id,u));
     });
     $('stPending').textContent=p.length;$('stApproved').textContent=a.length;
     $('stIncome').textContent='Rs '+income.toLocaleString('en-US');
-    $('pendingList').innerHTML=p.join('')||'<p class="hint">Koi pending request nahi hai.</p>';
-    $('approvedList').innerHTML=a.join('')||'<p class="hint">Abhi koi approved user nahi.</p>';
-    $('rejectedList').innerHTML=r.join('')||'<p class="hint">Koi rejected user nahi.</p>';
-    $('incomeList').innerHTML='<div class="stats" style="margin-bottom:12px"><div class="stat"><b>Rs '+income.toLocaleString('en-US')+'</b><span>Har mahina kul aamdani</span></div><div class="stat"><b>'+inc.length+'</b><span>Active paid users</span></div></div>'
-      +(inc.join('')||'<p class="hint">Abhi koi active paid user nahi hai.</p>');
+    $('pendingList').innerHTML=p.join('')||'<p class="hint">No pending requests.</p>';
+    $('approvedList').innerHTML=a.join('')||'<p class="hint">No approved users yet.</p>';
+    $('rejectedList').innerHTML=r.join('')||'<p class="hint">No rejected users.</p>';
+    $('incomeList').innerHTML='<div class="stats" style="margin-bottom:12px"><div class="stat"><b>Rs '+income.toLocaleString('en-US')+'</b><span>Total monthly revenue</span></div><div class="stat"><b>'+inc.length+'</b><span>Active paid users</span></div></div>'
+      +(inc.join('')||'<p class="hint">No active paid users yet.</p>');
   }).catch(function(e){
-    $('pendingList').innerHTML='<p style="color:#fca5a5">Data load nahi hua. Internet check kar ke Refresh dabayein.</p>';
+    $('pendingList').innerHTML='<p style="color:#fca5a5">Could not load data. Check your internet connection and tap Refresh.</p>';
   });
 }
 window.approve=function(id){
   db.collection('users').doc(id).update({status:'approved',expiry:Date.now()+30*86400000,approvedAt:Date.now()})
-  .then(load).catch(function(e){alert('Approve nahi hua. Internet check kar ke dobara koshish karein.');});
+  .then(load).catch(function(e){alert('Approval failed. Check your internet connection and try again.');});
 };
 window.reject=function(id){
-  if(!confirm('Is user ko reject/band kar dein?'))return;
+  if(!confirm('Reject or disable this user?'))return;
   db.collection('users').doc(id).update({status:'rejected',expiry:0}).then(load)
-  .catch(function(e){alert('Nahi hua. Internet check kar ke dobara koshish karein.');});
+  .catch(function(e){alert('Action failed. Check your internet connection and try again.');});
 };
 </script>
 </body></html>

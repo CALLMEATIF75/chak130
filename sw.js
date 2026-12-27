@@ -1,6 +1,6 @@
 /* ZameenMap service worker — caches the app shell for instant offline open.
    Satellite tiles are NOT handled here; they live in the app's IndexedDB cache. */
-var CACHE = 'zameenmap-shell-v7.54.2';
+var CACHE = 'zameenmap-shell-v7.54.3';
 /* Only files that actually exist in the repo: the five icon PNGs used to be
    listed here but were never shipped, and one missing file made c.addAll()
    fail the whole install — so offline never worked. Each file is cached
@@ -32,10 +32,19 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(e.request.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return; /* cross-origin (tiles): untouched */
   if (e.request.mode === 'navigate') {
+    /* admin.html: network-first, NEVER cached — the admin panel must always
+       show the latest version, never a stale cached screen. */
+    if (/\/admin\.html$/.test(url.pathname)) {
+      e.respondWith(fetch(new Request(e.request, { cache: 'no-store' })));
+      return;
+    }
+    var isIndex = url.pathname === '/' || /\/index\.html$/.test(url.pathname);
     e.respondWith(
       fetch(e.request).then(function (r) {
-        var cp = r.clone();
-        caches.open(CACHE).then(function (c) { c.put('./index.html', cp); }).catch(function () {});
+        if (isIndex) {
+          var cp = r.clone();
+          caches.open(CACHE).then(function (c) { c.put('./index.html', cp); }).catch(function () {});
+        }
         return r;
       }).catch(function () { return caches.match('./index.html'); })
     );
