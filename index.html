@@ -2307,7 +2307,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.53.1';
+var APP_VERSION='7.53.2';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -7978,5 +7978,57 @@ document.addEventListener('keydown', function(e){
 })();
 </script>
 
+
+<!-- ZameenMap install banner v7.53.2 -->
+<script>
+(function(){
+  try{
+    if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+    if(window.navigator && window.navigator.standalone) return;
+  }catch(e){}
+  var KEY='zmInstallDismissed', deferred=null, shown=false;
+  function dismissedRecently(){
+    try{ var t=parseInt(localStorage.getItem(KEY)||'0',10); return t && (Date.now()-t) < 7*24*60*60*1000; }catch(e){ return false; }
+  }
+  function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent||''); }
+  function isAndroid(){ return /android/i.test(navigator.userAgent||''); }
+  function show(){
+    if(shown || dismissedRecently()) return;
+    if(!deferred && !isIOS() && !isAndroid()) return;
+    shown=true;
+    var d=document.createElement('div');
+    d.id='zmInstallBanner';
+    d.setAttribute('role','dialog');
+    d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 152px);max-width:430px;margin:0 auto;z-index:99999;background:linear-gradient(135deg,#0A2E23,#11402F);color:#F5EFE0;border:1px solid rgba(212,175,55,.55);border-radius:16px;padding:14px 40px 14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:system-ui,-apple-system,sans-serif;';
+    d.innerHTML='<div style="font-size:16px;font-weight:700;line-height:1.25">\uD83D\uDCF1 ZameenMap App Install Karein</div>'
+      +'<div id="zmInstallSub" style="font-size:13px;opacity:.88;margin:5px 0 11px;line-height:1.4">Home screen par lagayein \u2014 baghair browser seedha khulegi, offline bhi chalegi.</div>'
+      +'<button id="zmInstallGo" style="background:#D4AF37;color:#0A2E23;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer">Install Karein</button>'
+      +'<button id="zmInstallX" aria-label="Band karein" style="position:absolute;top:8px;right:10px;background:transparent;border:0;color:#F5EFE0;font-size:18px;line-height:1;cursor:pointer;padding:6px">\u2715</button>';
+    document.body.appendChild(d);
+    document.getElementById('zmInstallX').onclick=function(){
+      try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){}
+      d.remove();
+    };
+    document.getElementById('zmInstallGo').onclick=function(){
+      if(deferred){
+        deferred.prompt();
+        deferred.userChoice.then(function(c){
+          if(c && c.outcome==='accepted'){ d.remove(); }
+          else { try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){} d.remove(); }
+          deferred=null;
+        }).catch(function(){ deferred=null; });
+      }else{
+        var sub=document.getElementById('zmInstallSub');
+        if(isIOS()) sub.textContent='iPhone par: neeche Share (\u2B06) dabayein, phir "Add to Home Screen" chunein.';
+        else sub.textContent='Browser ke menu (\u22EE) se "Install app" ya "Add to Home screen" chunein.';
+        document.getElementById('zmInstallGo').style.display='none';
+      }
+    };
+  }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; setTimeout(show,1200); });
+  window.addEventListener('appinstalled',function(){ var d=document.getElementById('zmInstallBanner'); if(d) d.remove(); });
+  setTimeout(show,3000);
+})();
+</script>
 </body>
 </html>
