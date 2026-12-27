@@ -12,11 +12,18 @@
 .wrap{max-width:640px;margin:0 auto}.logo{width:62px;height:62px;margin:0 auto 10px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#11402f,#08241b);border:1px solid #2a7055;font-size:30px}
 h1{text-align:center;margin:0;font-size:28px}h1 .g{color:#e8c85a}.sub{text-align:center;color:#a9c6b8;margin:6px 0 14px}
 .card{background:linear-gradient(180deg,#0e3d2f,#0c3327);border:1px solid #1e5a44;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-h2{margin:0 0 10px;font-size:20px}label{display:block;font-size:13px;font-weight:700;color:#e8c85a;margin:14px 0 6px}
+h2{margin:0 0 10px;font-size:20px}label{display:block;font-size:13px;font-weight:700;color:#e8c85a;margin:14px 0 6px;letter-spacing:.4px}
 input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a7055;background:#07271c;color:#f7f1de;font-size:16px;outline:none}
-.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d678,#c9a227);color:#231a02;font-size:16px;font-weight:800;cursor:pointer}
+input:focus{border-color:#e8c85a}
+.tabs{display:flex;gap:6px;background:#07271c;border:1px solid #1e5a44;border-radius:14px;padding:5px;margin-bottom:8px}
+.tabs button{flex:1;padding:12px 6px;border:0;border-radius:10px;background:transparent;color:#a9c6b8;font-size:15px;font-weight:800;cursor:pointer}
+.tabs button.on{background:linear-gradient(180deg,#f0d678,#c9a227);color:#231a02}
+.btn{display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#f0d678,#c9a227);color:#231a02;font-size:16px;font-weight:800;cursor:pointer}
 .btn2{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;background:transparent;border:1px solid #2a7055;color:#f7f1de;font-weight:700;cursor:pointer}
-.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.5);color:#fca5a5;border-radius:12px;padding:11px 13px;margin-top:12px;display:none;font-size:14px}
+.linkbtn{display:block;width:100%;margin-top:14px;background:none;border:0;color:#e8c85a;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
+.hint{color:#a9c6b8;font-size:14px;line-height:1.6;margin:8px 0 0}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.5);color:#fca5a5;border-radius:12px;padding:11px 13px;margin-top:12px;display:none;font-size:14px;line-height:1.5}
+.ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.5);color:#4ade80;border-radius:12px;padding:11px 13px;margin-top:12px;display:none;font-size:14px;line-height:1.5}
 .user{border:1px solid #1e5a44;border-radius:14px;padding:14px;margin:10px 0;background:#07271c}
 .user b{font-size:16px}.meta{color:#a9c6b8;font-size:14px;line-height:1.6;margin-top:4px}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800}
@@ -24,33 +31,66 @@ input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a7055;b
 .row{display:flex;gap:10px;margin-top:12px}.row button{flex:1;padding:12px;border-radius:12px;border:0;font-weight:800;cursor:pointer;font-size:15px}
 .approve{background:linear-gradient(180deg,#2ee06f,#16a34a);color:#04150a}.reject{background:rgba(248,113,113,.15);color:#fca5a5;border:1px solid rgba(248,113,113,.5)!important}
 .stats{display:flex;gap:10px}.stat{flex:1;text-align:center;background:#07271c;border:1px solid #1e5a44;border-radius:14px;padding:14px 6px}.stat b{display:block;font-size:22px;color:#e8c85a}.stat span{font-size:12.5px;color:#a9c6b8}
+.topbar{display:flex;gap:10px}.topbar button{flex:1}
 .hide{display:none!important}
 </style></head><body>
 <div class="wrap">
 <div class="logo">🗺️</div><h1>Zameen<span class="g">Map</span> Admin</h1>
 <p class="sub">Payment approval panel — sirf Atif ke liye</p>
 
-<div class="card" id="loginCard">
-<h2>Admin Login</h2>
-<label>EMAIL</label><input type="email" id="email" value="ateef130@gmail.com" autocomplete="email">
-<label>PASSWORD</label><input type="password" id="pass" autocomplete="current-password" placeholder="Apna password">
-<div class="err" id="err"></div>
-<button class="btn" id="loginBtn">Login Karein</button>
-<p style="color:#a9c6b8;font-size:14px">Pehli dafa hai aur password nahi banaya? Neeche button se account bana lein — yehi email admin hai.</p>
-<button class="btn2" id="signupBtn">Admin Account Banayein</button>
+<!-- AUTH: Signup aur Login bilkul alag tabs -->
+<div class="card" id="authCard">
+<div class="tabs">
+<button id="tabSignup" class="on">Signup</button>
+<button id="tabLogin">Login</button>
 </div>
 
+<div id="signupForm">
+<h2>Admin Account Banayein</h2>
+<p class="hint">Ye sirf <b>pehli dafa</b> karna hai. Password tay kar ke account bana lein, phir yahin se sab manage hoga.</p>
+<label>EMAIL (admin)</label><input type="email" value="ateef130@gmail.com" readonly>
+<label>NAYA PASSWORD</label><input type="password" id="signupPass" autocomplete="new-password" placeholder="Kam az kam 6 harf/number">
+<button class="btn" id="signupBtn">Account Banayein</button>
+</div>
+
+<div id="loginForm" class="hide">
+<h2>Admin Login</h2>
+<p class="hint">Account ban chuka hai to wohi password likh kar login karein. Login yaad rehta hai, is liye panel khud khul jata hai.</p>
+<label>EMAIL (admin)</label><input type="email" value="ateef130@gmail.com" readonly>
+<label>PASSWORD</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="Apna password likhein">
+<button class="btn" id="loginBtn">Login Karein</button>
+<button class="linkbtn" id="resetBtn">Password bhool gaye? Reset email bhejein</button>
+</div>
+
+<div class="err" id="err"></div>
+<div class="ok" id="ok"></div>
+</div>
+
+<!-- PANEL: har section alag tab -->
 <div id="panel" class="hide">
-<div class="card"><div class="stats">
+<div class="card">
+<div class="stats">
 <div class="stat"><b id="stPending">0</b><span>Pending</span></div>
 <div class="stat"><b id="stApproved">0</b><span>Approved</span></div>
 <div class="stat"><b id="stIncome">Rs 0</b><span>Monthly aamdani</span></div>
 </div>
-<button class="btn2" id="refreshBtn">↻ Refresh</button>
-<button class="btn2" id="logoutBtn">Logout</button></div>
-<div class="card"><h2>⏳ Pending Requests</h2><div id="pendingList"><p style="color:#a9c6b8">Load ho raha hai…</p></div></div>
-<div class="card"><h2>✅ Approved Users</h2><div id="approvedList"></div></div>
-<div class="card"><h2>❌ Rejected</h2><div id="rejectedList"></div></div>
+<div class="topbar" style="margin-top:12px">
+<button class="btn2" id="refreshBtn" style="margin-top:0">↻ Refresh</button>
+<button class="btn2" id="logoutBtn" style="margin-top:0;border-color:rgba(248,113,113,.6);color:#fca5a5">🚪 Logout</button>
+</div>
+</div>
+
+<div class="tabs" id="panelTabs">
+<button data-tab="pending" class="on">⏳ Pending</button>
+<button data-tab="approved">✅ Approved</button>
+<button data-tab="rejected">❌ Rejected</button>
+<button data-tab="income">💰 Aamdani</button>
+</div>
+
+<div class="card" id="sec-pending"><h2>Pending Requests</h2><div id="pendingList"><p class="hint">Load ho raha hai…</p></div></div>
+<div class="card hide" id="sec-approved"><h2>Approved Users</h2><div id="approvedList"></div></div>
+<div class="card hide" id="sec-rejected"><h2>Rejected Users</h2><div id="rejectedList"></div></div>
+<div class="card hide" id="sec-income"><h2>Monthly Aamdani</h2><div id="incomeList"></div></div>
 </div>
 </div>
 <script>
@@ -59,21 +99,66 @@ firebase.initializeApp(cfg);
 var auth=firebase.auth(),db=firebase.firestore();
 var ADMIN='ateef130@gmail.com';
 function $(id){return document.getElementById(id);}
-function err(m){var e=$('err');e.textContent=m;e.style.display='block';}
+function err(m){var e=$('err');e.textContent=m;e.style.display='block';$('ok').style.display='none';}
+function ok(m){var e=$('ok');e.textContent=m;e.style.display='block';$('err').style.display='none';}
+function clearMsg(){$('err').style.display='none';$('ok').style.display='none';}
+function urduErr(e){
+  var c=(e&&e.code)||'';
+  if(c==='auth/email-already-in-use')return 'Admin account pehle se bana hua hai. Upar "Login" tab par ja kar wohi password likh kar login karein.';
+  if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')return 'Password ghalat hai. Sahi password likhein, ya "Password reset email bhejein" dabayein.';
+  if(c==='auth/user-not-found')return 'Account abhi nahi bana. Upar "Signup" tab par ja kar pehle account banayein.';
+  if(c==='auth/weak-password')return 'Password kamzor hai — kam se kam 6 harf/number ka password rakhein.';
+  if(c==='auth/invalid-email')return 'Email sahi nahi hai.';
+  if(c==='auth/network-request-failed')return 'Internet ka masla hai. Net check kar ke dobara koshish karein.';
+  if(c==='auth/too-many-requests')return 'Bohat zyada koshishen ho gayi hain. Kuch dair ruk kar dobara koshish karein.';
+  return 'Masla aa gaya hai. Dobara koshish karein.';
+}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-$('loginBtn').onclick=function(){
-  auth.signInWithEmailAndPassword($('email').value.trim(),$('pass').value).catch(function(e){err('Login nahi hua: '+e.message);});
-};
+/* Auth tabs */
+function showAuth(which){
+  clearMsg();
+  $('tabSignup').classList.toggle('on',which==='signup');
+  $('tabLogin').classList.toggle('on',which==='login');
+  $('signupForm').classList.toggle('hide',which!=='signup');
+  $('loginForm').classList.toggle('hide',which!=='login');
+}
+$('tabSignup').onclick=function(){showAuth('signup');};
+$('tabLogin').onclick=function(){showAuth('login');};
 $('signupBtn').onclick=function(){
-  if($('email').value.trim()!==ADMIN)return err('Admin account sirf '+ADMIN+' se bane ga.');
-  auth.createUserWithEmailAndPassword(ADMIN,$('pass').value).catch(function(e){err('Account nahi bana: '+e.message);});
+  var p=$('signupPass').value;
+  if(!p)return err('Pehle naya password likhein.');
+  if(p.length<6)return err('Password kam se kam 6 harf/number ka rakhein.');
+  auth.createUserWithEmailAndPassword(ADMIN,p)
+    .then(function(){ok('Mubarak! Admin account ban gaya hai, panel khul raha hai. Ye password yaad rakhein.');})
+    .catch(function(e){err(urduErr(e));if(e.code==='auth/email-already-in-use')showAuth('login');});
 };
-$('logoutBtn').onclick=function(){auth.signOut();};
+$('loginBtn').onclick=function(){
+  var p=$('loginPass').value;
+  if(!p)return err('Pehle password likhein.');
+  auth.signInWithEmailAndPassword(ADMIN,p)
+    .then(function(){ok('Login ho gaya hai, panel khul raha hai…');})
+    .catch(function(e){err(urduErr(e));if(e.code==='auth/user-not-found')showAuth('signup');});
+};
+$('resetBtn').onclick=function(){
+  auth.sendPasswordResetEmail(ADMIN)
+    .then(function(){ok('Password reset email '+ADMIN+' par bhej di hai. Email khol kar naya password bana lein, phir yahan login karein.');})
+    .catch(function(e){err(urduErr(e));});
+};
+$('logoutBtn').onclick=function(){auth.signOut().then(function(){showAuth('login');ok('Logout ho gaya hai. Dobara aanay par Login tab se password likh kar login karein.');});};
 $('refreshBtn').onclick=load;
+/* Panel tabs */
+$('panelTabs').addEventListener('click',function(ev){
+  var b=ev.target.closest('button[data-tab]');if(!b)return;
+  var t=b.getAttribute('data-tab');
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+  ['pending','approved','rejected','income'].forEach(function(s){
+    $('sec-'+s).classList.toggle('hide',s!==t);
+  });
+});
 auth.onAuthStateChanged(function(u){
-  if(u&&u.email===ADMIN){$('loginCard').classList.add('hide');$('panel').classList.remove('hide');load();}
-  else if(u){auth.signOut();err('Ye email admin nahi hai.');}
-  else{$('loginCard').classList.remove('hide');$('panel').classList.add('hide');}
+  if(u&&u.email===ADMIN){$('authCard').classList.add('hide');$('panel').classList.remove('hide');load();}
+  else if(u){auth.signOut();err('Ye email admin nahi hai. Sirf admin email se login karein.');}
+  else{$('authCard').classList.remove('hide');$('panel').classList.add('hide');}
 });
 function fmtDate(ts){if(!ts)return '—';var d=new Date(ts);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();}
 function userHTML(id,u){
@@ -87,29 +172,36 @@ function userHTML(id,u){
 }
 function load(){
   db.collection('users').get().then(function(snap){
-    var p=[],a=[],r=[],income=0;
+    var p=[],a=[],r=[],inc=[],income=0;
     snap.forEach(function(doc){
       var u=doc.data();if(u.email===ADMIN)return;
-      if(u.status==='approved'){a.push(userHTML(doc.id,u));if(u.expiry&&u.expiry>Date.now())income+=Number(u.amount||0);}
+      if(u.status==='approved'){
+        a.push(userHTML(doc.id,u));
+        if(u.expiry&&u.expiry>Date.now()){income+=Number(u.amount||0);
+          inc.push('<div class="user"><b>'+esc(u.name||'Naam nahi')+'</b><div class="meta">🏘️ '+esc((u.villageLabels||[]).join(', '))+'<br>💰 Rs '+Number(u.amount||0).toLocaleString('en-US')+'/mahina · Expiry: '+fmtDate(u.expiry)+'</div></div>');}
+      }
       else if(u.status==='rejected')r.push(userHTML(doc.id,u));
       else p.push(userHTML(doc.id,u));
     });
     $('stPending').textContent=p.length;$('stApproved').textContent=a.length;
     $('stIncome').textContent='Rs '+income.toLocaleString('en-US');
-    $('pendingList').innerHTML=p.join('')||'<p style="color:#a9c6b8">Koi pending request nahi hai.</p>';
-    $('approvedList').innerHTML=a.join('')||'<p style="color:#a9c6b8">Abhi koi approved user nahi.</p>';
-    $('rejectedList').innerHTML=r.join('')||'<p style="color:#a9c6b8">Koi rejected nahi.</p>';
+    $('pendingList').innerHTML=p.join('')||'<p class="hint">Koi pending request nahi hai.</p>';
+    $('approvedList').innerHTML=a.join('')||'<p class="hint">Abhi koi approved user nahi.</p>';
+    $('rejectedList').innerHTML=r.join('')||'<p class="hint">Koi rejected user nahi.</p>';
+    $('incomeList').innerHTML='<div class="stats" style="margin-bottom:12px"><div class="stat"><b>Rs '+income.toLocaleString('en-US')+'</b><span>Har mahina kul aamdani</span></div><div class="stat"><b>'+inc.length+'</b><span>Active paid users</span></div></div>'
+      +(inc.join('')||'<p class="hint">Abhi koi active paid user nahi hai.</p>');
   }).catch(function(e){
-    $('pendingList').innerHTML='<p style="color:#fca5a5">Data load nahi hua: '+esc(e.message)+'<br>Firestore rules lagay hain ya nahi, check karein.</p>';
+    $('pendingList').innerHTML='<p style="color:#fca5a5">Data load nahi hua. Internet check kar ke Refresh dabayein.</p>';
   });
 }
 window.approve=function(id){
   db.collection('users').doc(id).update({status:'approved',expiry:Date.now()+30*86400000,approvedAt:Date.now()})
-  .then(load).catch(function(e){alert('Approve nahi hua: '+e.message);});
+  .then(load).catch(function(e){alert('Approve nahi hua. Internet check kar ke dobara koshish karein.');});
 };
 window.reject=function(id){
   if(!confirm('Is user ko reject/band kar dein?'))return;
-  db.collection('users').doc(id).update({status:'rejected',expiry:0}).then(load).catch(function(e){alert('Nahi hua: '+e.message);});
+  db.collection('users').doc(id).update({status:'rejected',expiry:0}).then(load)
+  .catch(function(e){alert('Nahi hua. Internet check kar ke dobara koshish karein.');});
 };
 </script>
 </body></html>

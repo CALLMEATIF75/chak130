@@ -2307,7 +2307,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.54';
+var APP_VERSION='7.54.2';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -8059,6 +8059,14 @@ document.addEventListener('keydown', function(e){
 #zmGate .zm-total{display:flex;justify-content:space-between;align-items:center;background:#07271c;border:1px dashed #c9a227;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px}
 #zmGate .zm-total b{font-size:21px;color:#e8c85a}
 #zmGate .zm-paynum{font-size:26px;font-weight:800;letter-spacing:1px;color:#e8c85a;text-align:center;background:#07271c;border:1px solid #2a7055;border-radius:14px;padding:16px;margin:12px 0}
+#zmGate .zm-tabs{display:flex;gap:6px;background:#07271c;border:1px solid #1e5a44;border-radius:14px;padding:5px;margin-bottom:8px}
+#zmGate .zm-tabs button{flex:1;padding:12px 6px;border:0;border-radius:10px;background:transparent;color:#a9c6b8;font-size:15px;font-weight:800;cursor:pointer}
+#zmGate .zm-tabs button.on{background:linear-gradient(180deg,#f0d678,#c9a227);color:#231a02}
+#zmGate .zm-steplabels{display:flex;gap:6px;margin:6px 2px 2px}
+#zmGate .zm-steplabels span{flex:1;text-align:center;font-size:12px;font-weight:700;color:#7fa392}
+#zmGate .zm-steplabels span.on{color:#e8c85a}
+#zmGate .zm-link{display:block;width:100%;margin-top:14px;background:none;border:0;color:#e8c85a;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
+#zmGate .zm-ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.5);color:#4ade80;border-radius:12px;padding:11px 13px;font-size:14px;margin-top:12px;display:none}
 #zmGate .zm-steps{display:flex;gap:6px;margin:14px 2px 2px}
 #zmGate .zm-steps i{flex:1;height:5px;border-radius:99px;background:#174636}
 #zmGate .zm-steps i.on{background:linear-gradient(90deg,#c9a227,#e8c85a)}
@@ -8128,13 +8136,17 @@ function gateHTML(step){
   var body='';
   if(step==='account'){
     body='<div class="zm-card"><h2>Free trial khatam ho gaya</h2>'
-    +'<p>ZameenMap use karne ke liye account banayein. Account ke baad apna gaon select karein, payment karein — approval milte hi access khul jayega.</p>'
-    +'<label>NAAM</label><input type="text" id="zmName" autocomplete="name" placeholder="Apna naam">'
+    +'<p>ZameenMap use karne ke liye account chahiye. Naye hain to <b style="color:#f7f1de">Signup</b> karein, account hai to <b style="color:#f7f1de">Login</b> karein.</p>'
+    +'<div class="zm-tabs"><button id="zmTabSignup" class="on">Signup</button><button id="zmTabLogin">Login</button></div>'
+    +'<div id="zmSignupForm"><label>NAAM</label><input type="text" id="zmName" autocomplete="name" placeholder="Apna naam">'
     +'<label>EMAIL</label><input type="email" id="zmEmail" autocomplete="email" placeholder="name@example.com">'
-    +'<label>PASSWORD</label><input type="password" id="zmPass" autocomplete="new-password" placeholder="Kam az kam 6 haroof">'
-    +'<div class="zm-err" id="zmErr"></div>'
-    +'<button class="zm-btn" id="zmSignup">Account Banayein</button>'
-    +'<button class="zm-btn2" id="zmLogin">Pehle se account hai — Login karein</button></div>';
+    +'<label>PASSWORD</label><input type="password" id="zmPass" autocomplete="new-password" placeholder="Kam az kam 6 harf/number">'
+    +'<button class="zm-btn" id="zmSignup">Account Banayein</button></div>'
+    +'<div id="zmLoginForm" style="display:none"><label>EMAIL</label><input type="email" id="zmEmailL" autocomplete="email" placeholder="name@example.com">'
+    +'<label>PASSWORD</label><input type="password" id="zmPassL" autocomplete="current-password" placeholder="Apna password">'
+    +'<button class="zm-btn" id="zmLogin">Login Karein</button>'
+    +'<button class="zm-link" id="zmReset">Password bhool gaye? Reset email bhejein</button></div>'
+    +'<div class="zm-err" id="zmErr"></div><div class="zm-ok" id="zmOk"></div></div>';
   }else if(step==='villages'){
     var rows=villages().map(function(v){
       return '<label class="zm-vrow'+(sel[v.key]?' sel':'')+'"><input type="checkbox" data-k="'+v.key+'" data-l="'+v.label+'"'+(sel[v.key]?' checked':'')+'><span>'+v.label+'</span></label>';
@@ -8176,9 +8188,10 @@ function gateHTML(step){
     +'<button class="zm-btn2" id="zmCheck">Status Check Karein</button>'
     +'<button class="zm-btn2" id="zmLogout">Logout</button></div>';
   }
+  var labels=['1. Account','2. Gaon','3. Payment','4. Approval'].map(function(t,i){return '<span class="'+(i===idx?'on':'')+'">'+t+'</span>';}).join('');
   return '<div class="zm-wrap"><div class="zm-logo">🗺️</div><h1>Zameen<span class="g">Map</span></h1>'
   +'<p class="zm-sub">Zameen ka digital naqsha — murabba, qila, records</p>'
-  +'<div class="zm-steps">'+bars+'</div>'+body+'</div>';
+  +'<div class="zm-steps">'+bars+'</div><div class="zm-steplabels">'+labels+'</div>'+body+'</div>';
 }
 function showGate(step){
   var g=document.getElementById('zmGate');
@@ -8191,14 +8204,14 @@ function err(m){var e=document.getElementById('zmErr');if(e){e.textContent=m;e.s
 function busy(id,on){var b=document.getElementById(id);if(b){b.disabled=on;b.style.opacity=on?.6:1;}}
 function friendly(e){
   var c=(e&&e.code)||'';
-  if(c==='auth/email-already-in-use')return 'Ye email pehle se registered hai — Login karein.';
+  if(c==='auth/email-already-in-use')return 'Ye email pehle se registered hai — upar Login tab par ja kar login karein.';
   if(c==='auth/invalid-email')return 'Email theek likhein.';
   if(c==='auth/weak-password')return 'Password kam az kam 6 haroof ka rakhein.';
   if(c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Email ya password ghalat hai.';
-  if(c==='auth/user-not-found')return 'Is email ka account nahi hai — pehle account banayein.';
+  if(c==='auth/user-not-found')return 'Is email ka account nahi hai — upar Signup tab par ja kar account banayein.';
   if(c==='auth/network-request-failed')return 'Internet check karein aur dobara koshish karein.';
   if(c==='permission-denied')return 'Server permission ka masla hai — thodi der baad koshish karein ya WhatsApp karein 0325-3256763.';
-  return 'Masla aa gaya: '+((e&&e.message)||e);
+  return 'Masla aa gaya hai. Dobara koshish karein.';
 }
 function saveDoc(extra){
   var keys=Object.keys(sel);
@@ -8220,9 +8233,26 @@ function bind(step){
       return db.collection('users').doc(user.uid).set({name:name,email:email,villages:[],villageLabels:[],amount:0,status:'pending',createdAt:Date.now(),updatedAt:Date.now()});
     }).then(function(){showGate('villages');}).catch(function(e){busy('zmSignup',false);err(friendly(e));});
   });
+  function showAuth(which){
+    var a=document.getElementById('zmTabSignup'),b=document.getElementById('zmTabLogin');
+    if(!a||!b)return;
+    a.classList.toggle('on',which==='signup');b.classList.toggle('on',which==='login');
+    document.getElementById('zmSignupForm').style.display=which==='signup'?'block':'none';
+    document.getElementById('zmLoginForm').style.display=which==='login'?'block':'none';
+    var e=document.getElementById('zmErr');if(e)e.style.display='none';
+  }
+  on('zmTabSignup',function(){showAuth('signup');});
+  on('zmTabLogin',function(){showAuth('login');});
+  on('zmReset',function(){
+    var email=document.getElementById('zmEmailL').value.trim();
+    if(!email)return err('Pehle apni email likhein, phir reset dabayein.');
+    auth.sendPasswordResetEmail(email).then(function(){
+      var o=document.getElementById('zmOk');o.textContent='Password reset email bhej di hai. Email khol kar naya password bana lein, phir yahan login karein.';o.style.display='block';
+    }).catch(function(e){err(friendly(e));});
+  });
   on('zmLogin',function(){
-    var email=document.getElementById('zmEmail').value.trim();
-    var pass=document.getElementById('zmPass').value;
+    var email=document.getElementById('zmEmailL').value.trim();
+    var pass=document.getElementById('zmPassL').value;
     if(!email||!pass)return err('Email aur password likhein.');
     busy('zmLogin',true);
     auth.signInWithEmailAndPassword(email,pass).catch(function(e){busy('zmLogin',false);err(friendly(e));});
