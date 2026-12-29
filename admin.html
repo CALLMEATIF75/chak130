@@ -169,7 +169,7 @@ function fmtDate(ts){if(!ts)return '—';var d=new Date(ts);return d.getDate()+'
 function userHTML(id,u){
   var exp=u.expiry?(' · Expiry: '+fmtDate(u.expiry)+(u.expiry>Date.now()?'':' (expired)')):'';
   var h='<div class="user"><b>'+esc(u.name||'No name')+'</b> <span class="pill p-'+esc(u.status||'pending')+'">'+esc(u.status||'pending')+'</span>'
-  +'<div class="meta">📧 '+esc(u.email)+'<br>🏘️ Villages: '+esc((u.villageLabels||[]).join(', ')||'not selected')
+  +'<div class="meta">📱 '+esc(u.phone||'—')+' · ' +esc(u.role||'Citizen')+(u.email?'<br>📧 '+esc(u.email):'')+'<br>🏘️ Villages: '+esc((u.villageLabels||[]).join(', ')||'not selected')
   +'<br>💰 Rs '+Number(u.amount||0).toLocaleString('en-US')+'/month'+exp+'</div>';
   if(u.status!=='approved')h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">Approve (30 days)</button><button class="reject" onclick="reject(\''+id+'\')">Reject</button></div>';
   else h+='<div class="row"><button class="approve" onclick="approve(\''+id+'\')">Extend 30 days</button><button class="reject" onclick="reject(\''+id+'\')">Disable</button></div>';
