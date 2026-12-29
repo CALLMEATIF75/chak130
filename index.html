@@ -2307,7 +2307,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.58.0';
+var APP_VERSION='7.54.5';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -5530,12 +5530,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var hadController = !!navigator.serviceWorker.controller;
       if(hadController){
         navigator.serviceWorker.addEventListener('controllerchange', function(){
-          try{ if(sessionStorage.getItem('zameenmap_sw_reloaded_'+APP_VERSION)) return; sessionStorage.setItem('zameenmap_sw_reloaded_'+APP_VERSION,'1'); }catch(e){}
+          try{ if(sessionStorage.getItem('zameenmap_sw_reloaded')) return; sessionStorage.setItem('zameenmap_sw_reloaded','1'); }catch(e){}
           if(window.showToast) window.showToast('New update installed — reloading…');
           setTimeout(function(){ location.reload(); }, 900);
         });
       }
-      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
         if(!reg || !reg.update) return;
         reg.update();
         window.addEventListener('online', function(){ reg.update(); });
@@ -8030,7 +8030,7 @@ document.addEventListener('keydown', function(e){
   setTimeout(show,3000);
 })();
 </script>
-<!-- ZameenMap account/trial/payment gate v7.56 enhanced -->
+<!-- ZameenMap account/trial/payment gate v7.54 -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -8072,36 +8072,7 @@ document.addEventListener('keydown', function(e){
 #zmGate .zm-steps i.on{background:linear-gradient(90deg,#c9a227,#e8c85a)}
 #zmTrialBar{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:99980;background:linear-gradient(180deg,#0e3d2f,#0a2e23);color:#f7f1de;border:1px solid #c9a227;border-radius:99px;padding:8px 16px;font-size:13.5px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.45);font-family:system-ui,sans-serif;white-space:nowrap}
 #zmTrialBar b{color:#e8c85a}
-#zmGate .zm-pw{position:relative}#zmGate .zm-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#e8c85a;font-weight:800;padding:10px;cursor:pointer}
-#zmGate .zm-roles{display:flex;gap:8px}#zmGate .zm-roles button{flex:1;padding:13px 4px;border-radius:12px;border:1px solid #2a7055;background:#07271c;color:#f7f1de;font-weight:800;cursor:pointer;min-height:48px}#zmGate .zm-roles button.on{background:linear-gradient(180deg,#f0d678,#c9a227);color:#231a02}
-#zmGate .zm-soon{opacity:.65;cursor:not-allowed}#zmGate .zm-soonTag{margin-left:auto;font-size:11px;font-weight:800;color:#231a02;background:#f0d678;padding:3px 8px;border-radius:12px}
-#zmGate .zm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#zmGate .zm-chip{background:#e8c85a;color:#231a02;padding:7px 8px 7px 12px;border-radius:20px;font-size:13px;font-weight:700;display:inline-flex;gap:6px;align-items:center}#zmGate .zm-chip button{border:0;background:rgba(0,0,0,.18);color:#231a02;border-radius:50%;width:22px;height:22px;cursor:pointer;font-weight:900}
-#zmGate .zm-card{animation:zmFade .28s ease both}@keyframes zmFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#zmGate .zm-card{animation:none}}
 #zmToast{position:fixed;left:50%;transform:translateX(-50%);bottom:140px;z-index:99995;background:#0a2e23;color:#f7f1de;border:1px solid #c9a227;border-radius:14px;padding:12px 18px;font-size:14.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.5);display:none;max-width:90vw;text-align:center}
-</style>
-<style>
-/* v7.57 overall polish: colour grading, fonts, animation (light, slow-phone safe) */
-:root{--zm-font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;--zm-gold-grad:linear-gradient(180deg,#f6dc8a,#e8c85a 55%,#c9a227)}
-body{font-family:var(--zm-font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
-h1,h2,h3,.brand h1{font-family:var(--zm-font);letter-spacing:.2px}
-.brand h1{background:var(--zm-gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand .logo svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));transition:transform .25s ease}
-.brand:active .logo svg{transform:scale(.96)}
-button{font-family:var(--zm-font);transition:transform .15s ease,opacity .15s ease,box-shadow .15s ease}
-button:active{transform:scale(.97)}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #e8c85a;outline-offset:2px}
-::selection{background:rgba(232,200,90,.85);color:#231a02}
-#zmGate{font-family:var(--zm-font);background:radial-gradient(900px 480px at 50% -120px,rgba(232,200,90,.20),transparent 60%),radial-gradient(700px 420px at 90% 110%,rgba(20,104,74,.35),transparent 60%),linear-gradient(180deg,#0a2e23,#05150f 340px)}
-#zmGate h1 .g{background:var(--zm-gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-#zmGate .zm-logo{background:linear-gradient(145deg,#14684a,#08241b);border-color:#c9a227;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
-#zmGate .zm-card{background:linear-gradient(180deg,#11402f,#0c3327);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
-#zmGate .zm-btn{box-shadow:0 8px 20px rgba(201,162,39,.28)}
-#zmGate input{transition:border-color .15s ease,box-shadow .15s ease}
-#zmGate input:focus{box-shadow:0 0 0 3px rgba(232,200,90,.25)}
-#zmTrialBar{animation:zmFade .3s ease both}
-#zmToast{animation:zmFade .25s ease both}
-@media (prefers-reduced-motion:reduce){button,.brand .logo svg{transition:none}#zmTrialBar,#zmToast{animation:none}}
 </style>
 <div id="zmToast"></div>
 <script>
@@ -8140,23 +8111,17 @@ function trialBar(){
   d.innerHTML='Free trial — <b>'+left+(left===1?' day':' days')+'</b> left';
   document.body.appendChild(d);
 }
-var LIVE_KEYS={'94':1,'95':1,'96':1,'97':1,'98':1,'99':1,'100':1,'101':1,'102':1,'104':1,'105':1,'106':1,'107':1,'108':1,'110':1,'111':1,'112':1,'113':1,'114':1,'115':1,'116':1,'117':1,'118':1,'119':1,'120':1,'121':1,'122':1,'123':1,'124':1,'125':1,'126':1,'127':1,'128':1,'129':1,'130':1,'lanji-war':1};
-var COMING_SOON=['Chak 90/1-L','Chak 91/1-L','Chak 92/1-L','Chak 93/1-L','Chak 103/1-L','Chak 109/1-L','Chak 131/1-L','Chak 132/1-L','Chak 133/1-L','Chak 134/1-L','Chak 135/1-L','Chak 136/1-L','Chak 137/1-L','Chak 17/P','Chak 7/P','Chak 8/P','Ghunia','Hawali Lal Chand','Sehja'];
 function villages(){
   var out=[];
   try{
     var order=(typeof VILLAGE_ORDER!=='undefined')?VILLAGE_ORDER:Object.keys(VILLAGES);
     order.forEach(function(k){
-      if(!LIVE_KEYS[k])return;
+      if(k.indexOf('kml-pending')===0)return;
       out.push({key:k,label:(VILLAGES[k]&&VILLAGES[k].label)||k});
     });
   }catch(e){}
   return out;
 }
-function normPhone(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('92')===0)d='0'+d.slice(2);return d;}
-function authEmail(id){id=String(id||'').trim();if(id.indexOf('@')>=0)return id.toLowerCase();var p=normPhone(id);return /^03\d{9}$/.test(p)?p+'@zameenmap.local':'';}
-function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-var signupRole='Citizen';
 function price(n){return n<=0?0:n===1?500:n===2?900:n===3?1200:350*n;}
 var auth=null,db=null,user=null,userDoc=null,sel={};
 function fb(){
@@ -8174,27 +8139,22 @@ function gateHTML(step){
     +'<p>Create an account to continue using ZameenMap. New here? <b style="color:#f7f1de">Sign up</b>. Already have an account? <b style="color:#f7f1de">Sign in</b>.</p>'
     +'<div class="zm-tabs"><button id="zmTabSignup">Sign Up</button><button id="zmTabLogin" class="on">Sign In</button></div>'
     +'<div id="zmSignupForm" style="display:none"><label>FULL NAME</label><input type="text" id="zmName" autocomplete="name" placeholder="Your full name">'
-    +'<label>PHONE NUMBER</label><input type="text" id="zmPhone" inputmode="tel" autocomplete="tel" placeholder="03XX-XXXXXXX">'
-    +'<label>EMAIL ADDRESS (OPTIONAL)</label><input type="email" id="zmEmail" autocomplete="email" placeholder="you@example.com (optional)">'
-    +'<label>PASSWORD</label><div class="zm-pw"><input type="password" id="zmPass" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" data-pw="zmPass">Show</button></div>'
-    +'<label>YOUR ROLE</label><div class="zm-roles" id="zmRoles"><button type="button" data-r="Patwari">Patwari</button><button type="button" data-r="Numberdar">Numberdar</button><button type="button" data-r="Citizen" class="on">Citizen</button></div>'
+    +'<label>EMAIL</label><input type="email" id="zmEmail" autocomplete="email" placeholder="Email address">'
+    +'<label>PASSWORD</label><input type="password" id="zmPass" autocomplete="new-password" placeholder="At least 6 characters">'
     +'<button class="zm-btn" id="zmSignup">Create Account</button></div>'
-    +'<div id="zmLoginForm"><label>PHONE NUMBER OR EMAIL</label><input type="text" id="zmEmailL" autocomplete="username" placeholder="03XX-XXXXXXX or email">'
-    +'<label>PASSWORD</label><div class="zm-pw"><input type="password" id="zmPassL" autocomplete="current-password" placeholder="Enter your password"><button type="button" data-pw="zmPassL">Show</button></div>'
+    +'<div id="zmLoginForm"><label>EMAIL</label><input type="email" id="zmEmailL" autocomplete="email" placeholder="Email address">'
+    +'<label>PASSWORD</label><input type="password" id="zmPassL" autocomplete="current-password" placeholder="Enter your password">'
     +'<button class="zm-btn" id="zmLogin">Sign In</button>'
-    +'<button class="zm-link" id="zmReset">Forgot password? Send reset email (email accounts only)</button>'
-    +'<p style="text-align:center">Forgot password with a phone account? WhatsApp <b style="color:#f7f1de">0325-3256763</b> — we will help you.</p></div>'
+    +'<button class="zm-link" id="zmReset">Forgot password? Send reset email</button></div>'
     +'<div class="zm-err" id="zmErr"></div><div class="zm-ok" id="zmOk"></div></div>';
   }else if(step==='villages'){
     var rows=villages().map(function(v){
-      return '<label class="zm-vrow'+(sel[v.key]?' sel':'')+'"><input type="checkbox" data-k="'+v.key+'" data-l="'+esc(v.label)+'"'+(sel[v.key]?' checked':'')+'><span>'+esc(v.label)+'</span></label>';
-    }).join('')+COMING_SOON.map(function(v){
-      return '<div class="zm-vrow zm-soon"><span>'+esc(v)+'</span><span class="zm-soonTag">Coming soon</span></div>';
+      return '<label class="zm-vrow'+(sel[v.key]?' sel':'')+'"><input type="checkbox" data-k="'+v.key+'" data-l="'+v.label+'"'+(sel[v.key]?' checked':'')+'><span>'+v.label+'</span></label>';
     }).join('');
     body='<div class="zm-card"><h2>Select your villages</h2>'
     +'<p>1 village <b style="color:#e8c85a">Rs 500/month</b> · 2 villages <b style="color:#e8c85a">Rs 900/month</b> · 3 villages <b style="color:#e8c85a">Rs 1,200/month</b> · 4 or more: <b style="color:#e8c85a">Rs 350 per village/month</b></p>'
     +'<input type="text" id="zmSearch" placeholder="Search villages…">'
-    +'<div class="zm-vlist" id="zmVlist">'+rows+'</div><div class="zm-chips" id="zmChips"></div>'
+    +'<div class="zm-vlist" id="zmVlist">'+rows+'</div>'
     +'<div class="zm-total"><span id="zmCount">0 villages selected</span><b id="zmTotal">Rs 0/month</b></div>'
     +'<div class="zm-err" id="zmErr"></div>'
     +'<button class="zm-btn" id="zmToPay">Continue to Payment</button>'
@@ -8202,9 +8162,9 @@ function gateHTML(step){
   }else if(step==='payment'){
     var keys=Object.keys(sel),labels=keys.map(function(k){return sel[k];});
     var amt=price(keys.length);
-    var msg='Hello, I am paying for ZameenMap.%0AName: '+encodeURIComponent((userDoc&&userDoc.name)||'')+'%0APhone: '+encodeURIComponent((userDoc&&userDoc.phone)||'')+'%0ARole: '+encodeURIComponent((userDoc&&userDoc.role)||'')+'%0AVillages: '+encodeURIComponent(labels.join(', '))+'%0AAmount: Rs '+amt+'%0AI am sending the JazzCash payment screenshot.';
+    var msg='Hello, I am paying for ZameenMap.%0AName: '+encodeURIComponent((userDoc&&userDoc.name)||'')+'%0AEmail: '+encodeURIComponent(user?user.email:'')+'%0AVillages: '+encodeURIComponent(labels.join(', '))+'%0AAmount: Rs '+amt+'%0AI am sending the JazzCash payment screenshot.';
     body='<div class="zm-card"><h2>Make payment</h2>'
-    +'<p>Selected villages: <b style="color:#f7f1de">'+esc(labels.join(', '))+'</b></p>'
+    +'<p>Selected villages: <b style="color:#f7f1de">'+labels.join(', ')+'</b></p>'
     +'<div class="zm-total"><span>Monthly total</span><b>Rs '+amt.toLocaleString('en-US')+'</b></div>'
     +'<p style="margin-top:16px">Send <b style="color:#f7f1de">Rs '+amt.toLocaleString('en-US')+'</b> via JazzCash to this number:</p>'
     +'<div class="zm-paynum">0325-3256763</div>'
@@ -8245,39 +8205,32 @@ function busy(id,on){var b=document.getElementById(id);if(b){b.disabled=on;b.sty
 function friendly(e){
   var c=(e&&e.code)||'';
   if(c==='auth/email-already-in-use')return 'Account already exists. Please sign in.';
-  if(c==='auth/invalid-email')return 'Please enter a valid phone number or email address.';
+  if(c==='auth/invalid-email')return 'Please enter a valid email address.';
   if(c==='auth/weak-password')return 'Password must be at least 6 characters.';
-  if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')return 'Incorrect phone/email or password.';
-  if(c==='auth/user-not-found')return 'No account found. Please sign up first.';
+  if(c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Incorrect email or password.';
+  if(c==='auth/user-not-found')return 'No account found for this email. Please sign up first.';
   if(c==='auth/network-request-failed')return 'Check your internet connection and try again.';
   if(c==='permission-denied')return 'Server permission error. Please try again later or WhatsApp 0325-3256763.';
   return 'Something went wrong. Please try again.';
 }
 function saveDoc(extra){
   var keys=Object.keys(sel);
-  var data={name:(userDoc&&userDoc.name)||'',phone:(userDoc&&userDoc.phone)||'',role:(userDoc&&userDoc.role)||'Citizen',contactEmail:(userDoc&&userDoc.contactEmail)||'',email:user.email,villages:keys,villageLabels:keys.map(function(k){return sel[k];}),amount:price(keys.length),updatedAt:Date.now()};
+  var data={name:(userDoc&&userDoc.name)||'',email:user.email,villages:keys,villageLabels:keys.map(function(k){return sel[k];}),amount:price(keys.length),updatedAt:Date.now()};
   Object.keys(extra||{}).forEach(function(k){data[k]=extra[k];});
   return db.collection('users').doc(user.uid).set(data,{merge:true});
 }
 function bind(step){
   function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
-  document.querySelectorAll('#zmGate [data-pw]').forEach(function(b){b.onclick=function(){var i=document.getElementById(b.getAttribute('data-pw'));var show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show';};});
-  document.querySelectorAll('#zmRoles button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#zmRoles button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');signupRole=b.getAttribute('data-r');};});
-  document.querySelectorAll('#zmGate input').forEach(function(i){i.addEventListener('input',function(){var e=document.getElementById('zmErr');if(e)e.style.display='none';});});
   on('zmSignup',function(){
     var name=document.getElementById('zmName').value.trim();
-    var phone=normPhone(document.getElementById('zmPhone').value);
-    var contactEmail=document.getElementById('zmEmail').value.trim().toLowerCase();
+    var email=document.getElementById('zmEmail').value.trim();
     var pass=document.getElementById('zmPass').value;
-    if(name.length<3)return err('Please enter your full name.');
-    if(!/^03\d{9}$/.test(phone))return err('Please enter a valid Pakistani mobile number, for example 0325-3256763.');
-    if(contactEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail))return err('Email looks incorrect — fix it or leave it empty. Email is optional.');
-    if(pass.length<6)return err('Password must be at least 6 characters.');
-    var email=contactEmail||phone+'@zameenmap.local';
+    if(!name)return err('Please enter your full name.');
+    if(!email||!pass)return err('Please enter your email and password.');
     busy('zmSignup',true);
     auth.createUserWithEmailAndPassword(email,pass).then(function(cred){
-      user=cred.user;userDoc={name:name,phone:phone,role:signupRole,contactEmail:contactEmail};
-      return db.collection('users').doc(user.uid).set({name:name,phone:phone,role:signupRole,contactEmail:contactEmail,email:email,villages:[],villageLabels:[],amount:0,status:'pending',trialStart:Date.now(),createdAt:Date.now(),updatedAt:Date.now()});
+      user=cred.user;userDoc={name:name};
+      return db.collection('users').doc(user.uid).set({name:name,email:email,villages:[],villageLabels:[],amount:0,status:'pending',createdAt:Date.now(),updatedAt:Date.now()});
     }).then(function(){showGate('villages');}).catch(function(e){busy('zmSignup',false);err(friendly(e));});
   });
   function showAuth(which){
@@ -8292,15 +8245,15 @@ function bind(step){
   on('zmTabLogin',function(){showAuth('login');});
   on('zmReset',function(){
     var email=document.getElementById('zmEmailL').value.trim();
-    if(email.indexOf('@')<0)return err('Password reset by email needs an email address. Phone accounts: WhatsApp 0325-3256763.');
+    if(!email)return err('Enter your email address first, then tap reset.');
     auth.sendPasswordResetEmail(email).then(function(){
       var o=document.getElementById('zmOk');o.textContent='Password reset email sent. Open the email, set a new password, then sign in here.';o.style.display='block';
     }).catch(function(e){err(friendly(e));});
   });
   on('zmLogin',function(){
-    var email=authEmail(document.getElementById('zmEmailL').value);
+    var email=document.getElementById('zmEmailL').value.trim();
     var pass=document.getElementById('zmPassL').value;
-    if(!email||!pass)return err('Please enter your phone number or email, and your password.');
+    if(!email||!pass)return err('Please enter your email and password.');
     busy('zmLogin',true);
     auth.signInWithEmailAndPassword(email,pass).catch(function(e){busy('zmLogin',false);err(friendly(e));});
   });
@@ -8322,9 +8275,6 @@ function bind(step){
       var n=Object.keys(sel).length;
       document.getElementById('zmCount').textContent=n+(n===1?' village selected':' villages selected');
       document.getElementById('zmTotal').textContent='Rs '+price(n).toLocaleString('en-US')+'/month';
-      var chips=document.getElementById('zmChips');
-      if(chips){chips.innerHTML=Object.keys(sel).map(function(k){return '<span class="zm-chip">'+esc(sel[k])+'<button type="button" data-rm="'+k+'" aria-label="Remove '+esc(sel[k])+'">×</button></span>';}).join('');
-        chips.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-rm');delete sel[k];var cb=list.querySelector('input[data-k="'+k+'"]');if(cb){cb.checked=false;cb.closest('.zm-vrow').classList.remove('sel');}upd();};});}
     }
     list.addEventListener('change',function(ev){
       var cb=ev.target;if(cb.type!=='checkbox')return;
@@ -8334,12 +8284,9 @@ function bind(step){
     });
     upd();
     var s=document.getElementById('zmSearch');
-    var deb=null;
     s.addEventListener('input',function(){
-      clearTimeout(deb);deb=setTimeout(function(){
-        var q=s.value.toLowerCase();
-        list.querySelectorAll('.zm-vrow').forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(q)>=0?'flex':'none';});
-      },120);
+      var q=s.value.toLowerCase();
+      list.querySelectorAll('.zm-vrow').forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(q)>=0?'flex':'none';});
     });
   }
 }
@@ -8347,7 +8294,7 @@ function refresh(manual){
   if(!user)return;
   db.collection('users').doc(user.uid).get().then(function(snap){
     userDoc=snap.exists?snap.data():null;
-    sel={};if(userDoc&&userDoc.villages)userDoc.villages.forEach(function(k,i){if(LIVE_KEYS[k])sel[k]=(userDoc.villageLabels||[])[i]||k;});
+    if(userDoc&&userDoc.villages)userDoc.villages.forEach(function(k,i){sel[k]=(userDoc.villageLabels||[])[i]||k;});
     decide(manual);
   }).catch(function(e){if(manual)toast(friendly(e));decide(manual);});
 }
