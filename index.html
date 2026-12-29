@@ -2307,7 +2307,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.55.0';
+var APP_VERSION='7.54.5';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -8065,7 +8065,6 @@ document.addEventListener('keydown', function(e){
 #zmGate .zm-steplabels{display:flex;gap:6px;margin:6px 2px 2px}
 #zmGate .zm-steplabels span{flex:1;text-align:center;font-size:12px;font-weight:700;color:#7fa392}
 #zmGate .zm-steplabels span.on{color:#e8c85a}
-#zmGate .zm-roles{display:flex;gap:8px;margin-top:6px}#zmGate .zm-roles button{flex:1;padding:12px 4px;border-radius:12px;background:#07271c;border:1px solid #2a7055;color:#f7f1de;font-size:14.5px;font-weight:700;cursor:pointer}#zmGate .zm-roles button.on{background:linear-gradient(180deg,#f0d678,#c9a227);color:#231a02;border-color:#c9a227}#zmGate .zm-vrow.soon{opacity:.55;cursor:not-allowed}#zmGate .soonTag{margin-left:auto;font-size:11px;font-weight:800;color:#231a02;background:#e8c85a;padding:2px 8px;border-radius:12px}#zmGate .zm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#zmGate .zm-chip{background:#0e3d2f;border:1px solid #c9a227;color:#f7f1de;padding:5px 10px;border-radius:20px;font-size:13px}
 #zmGate .zm-link{display:block;width:100%;margin-top:14px;background:none;border:0;color:#e8c85a;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
 #zmGate .zm-ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.5);color:#4ade80;border-radius:12px;padding:11px 13px;font-size:14px;margin-top:12px;display:none}
 #zmGate .zm-steps{display:flex;gap:6px;margin:14px 2px 2px}
@@ -8124,15 +8123,6 @@ function villages(){
   return out;
 }
 function price(n){return n<=0?0:n===1?500:n===2?900:n===3?1200:350*n;}
-var COMING_SOON=['Chak 90/1-L','Chak 91/1-L','Chak 92/1-L','Chak 93/1-L','Chak 103/1-L','Chak 109/1-L','Chak 131/1-L','Chak 132/1-L','Chak 133/1-L','Chak 134/1-L','Chak 135/1-L','Chak 136/1-L','Chak 137/1-L','Chak 17/P','Chak 7/P','Chak 8/P','Ghunia','Hawali Lal Chand','Sehja'];
-var SIGNUP_KEYS=['94','95','96','97','98','99','100','101','102','104','105','106','107','108','110','111','112','113','114','115','116','117','118','119','120','121','122','123','124','125','126','127','128','129','130','lanji-war'];
-function signupVillages(){var all={};villages().forEach(function(v){all[v.key]=v.label;});return SIGNUP_KEYS.filter(function(k){return all[k];}).map(function(k){return {key:k,label:all[k].replace('Chak No ','Chak ')};});}
-function normPhone(v){var d=String(v||'').replace(/\D/g,'');if(d.indexOf('92')===0&&d.length>10)d='0'+d.slice(2);return d;}
-function authId(v){v=String(v||'').trim();return v.indexOf('@')>=0?v.toLowerCase():normPhone(v)+'@phone.zameenmap.app';}
-var selRole='Citizen';
-function villageRows(listId){var rows=signupVillages().map(function(v){return '<label class="zm-vrow'+(sel[v.key]?' sel':'')+'"><input type="checkbox" data-k="'+v.key+'" data-l="'+v.label+'"'+(sel[v.key]?' checked':'')+'><span>'+v.label+'</span></label>';}).join('');
- rows+=COMING_SOON.map(function(v){return '<div class="zm-vrow soon"><span>'+v+'</span><span class="soonTag">Coming soon</span></div>';}).join('');
- return rows;}
 var auth=null,db=null,user=null,userDoc=null,sel={};
 function fb(){
   if(auth)return true;
@@ -8145,26 +8135,22 @@ function gateHTML(step){
   var bars=steps.map(function(s,i){return '<i class="'+(i<=idx?'on':'')+'"></i>';}).join('');
   var body='';
   if(step==='account'){
-    body='<div class="zm-card"><h2>Create your account</h2>'
-    +'<p>Sign up and get a <b style="color:#e8c85a">3-day free trial</b>. After the trial, access opens only after admin approval of your payment.</p>'
-    +'<div class="zm-tabs"><button id="zmTabSignup" class="on">Sign Up</button><button id="zmTabLogin">Sign In</button></div>'
-    +'<div id="zmSignupForm"><label>FULL NAME</label><input type="text" id="zmName" autocomplete="name" placeholder="Your full name">'
-    +'<label>PHONE NUMBER</label><input type="tel" id="zmPhone" autocomplete="tel" inputmode="tel" placeholder="03XX-XXXXXXX">'
-    +'<label>EMAIL ADDRESS (OPTIONAL)</label><input type="email" id="zmEmail" autocomplete="email" placeholder="you@example.com (optional)">'
+    body='<div class="zm-card"><h2>Your free trial has ended</h2>'
+    +'<p>Create an account to continue using ZameenMap. New here? <b style="color:#f7f1de">Sign up</b>. Already have an account? <b style="color:#f7f1de">Sign in</b>.</p>'
+    +'<div class="zm-tabs"><button id="zmTabSignup">Sign Up</button><button id="zmTabLogin" class="on">Sign In</button></div>'
+    +'<div id="zmSignupForm" style="display:none"><label>FULL NAME</label><input type="text" id="zmName" autocomplete="name" placeholder="Your full name">'
+    +'<label>EMAIL</label><input type="email" id="zmEmail" autocomplete="email" placeholder="Email address">'
     +'<label>PASSWORD</label><input type="password" id="zmPass" autocomplete="new-password" placeholder="At least 6 characters">'
-    +'<label>YOUR ROLE</label><div class="zm-roles" id="zmRoles"><button data-r="Patwari">Patwari</button><button data-r="Numberdar">Numberdar</button><button data-r="Citizen" class="on">Citizen</button></div>'
-    +'<label>SELECT VILLAGES (ONE OR MORE)</label><input type="text" id="zmSearch" placeholder="Search village… e.g. 130">'
-    +'<div class="zm-vlist" id="zmVlist">'+villageRows()+'</div><div class="zm-chips" id="zmChips"></div>'
-    +'<div class="zm-total"><span id="zmCount">0 villages selected</span><b id="zmTotal">Rs 0/month</b></div>'
-    +'<p style="font-size:13px">Rates: 1 village Rs 500 · 2 Rs 900 · 3 Rs 1,200 · 4+ Rs 350/village — monthly. First 3 days free.</p>'
-    +'<button class="zm-btn" id="zmSignup">Create Account — Start 3-Day Free Trial</button></div>'
-    +'<div id="zmLoginForm" style="display:none"><label>PHONE NUMBER OR EMAIL</label><input type="text" id="zmEmailL" autocomplete="username" placeholder="03XX-XXXXXXX or email">'
+    +'<button class="zm-btn" id="zmSignup">Create Account</button></div>'
+    +'<div id="zmLoginForm"><label>EMAIL</label><input type="email" id="zmEmailL" autocomplete="email" placeholder="Email address">'
     +'<label>PASSWORD</label><input type="password" id="zmPassL" autocomplete="current-password" placeholder="Enter your password">'
     +'<button class="zm-btn" id="zmLogin">Sign In</button>'
-    +'<button class="zm-link" id="zmReset">Forgot password? Send reset email (email accounts)</button></div>'
+    +'<button class="zm-link" id="zmReset">Forgot password? Send reset email</button></div>'
     +'<div class="zm-err" id="zmErr"></div><div class="zm-ok" id="zmOk"></div></div>';
   }else if(step==='villages'){
-    var rows=villageRows();
+    var rows=villages().map(function(v){
+      return '<label class="zm-vrow'+(sel[v.key]?' sel':'')+'"><input type="checkbox" data-k="'+v.key+'" data-l="'+v.label+'"'+(sel[v.key]?' checked':'')+'><span>'+v.label+'</span></label>';
+    }).join('');
     body='<div class="zm-card"><h2>Select your villages</h2>'
     +'<p>1 village <b style="color:#e8c85a">Rs 500/month</b> · 2 villages <b style="color:#e8c85a">Rs 900/month</b> · 3 villages <b style="color:#e8c85a">Rs 1,200/month</b> · 4 or more: <b style="color:#e8c85a">Rs 350 per village/month</b></p>'
     +'<input type="text" id="zmSearch" placeholder="Search villages…">'
@@ -8176,7 +8162,7 @@ function gateHTML(step){
   }else if(step==='payment'){
     var keys=Object.keys(sel),labels=keys.map(function(k){return sel[k];});
     var amt=price(keys.length);
-    var msg='Hello, I am paying for ZameenMap.%0AName: '+encodeURIComponent((userDoc&&userDoc.name)||'')+'%0APhone: '+encodeURIComponent((userDoc&&userDoc.phone)||'')+'%0ARole: '+encodeURIComponent((userDoc&&userDoc.role)||'')+'%0AVillages: '+encodeURIComponent(labels.join(', '))+'%0AAmount: Rs '+amt+'%0AI am sending the JazzCash payment screenshot.';
+    var msg='Hello, I am paying for ZameenMap.%0AName: '+encodeURIComponent((userDoc&&userDoc.name)||'')+'%0AEmail: '+encodeURIComponent(user?user.email:'')+'%0AVillages: '+encodeURIComponent(labels.join(', '))+'%0AAmount: Rs '+amt+'%0AI am sending the JazzCash payment screenshot.';
     body='<div class="zm-card"><h2>Make payment</h2>'
     +'<p>Selected villages: <b style="color:#f7f1de">'+labels.join(', ')+'</b></p>'
     +'<div class="zm-total"><span>Monthly total</span><b>Rs '+amt.toLocaleString('en-US')+'</b></div>'
@@ -8187,12 +8173,6 @@ function gateHTML(step){
     +'<a class="zm-btn zm-wa" style="text-align:center;text-decoration:none;box-sizing:border-box" target="_blank" href="https://wa.me/923253256763?text='+msg+'">Send Screenshot on WhatsApp</a>'
     +'<button class="zm-btn2" id="zmPaid">I Have Paid</button>'
     +'<button class="zm-btn2" id="zmBack">← Change Villages</button></div>';
-  }else if(step==='trial'){
-    var tend=userDoc&&userDoc.trialStart?new Date(userDoc.trialStart+TRIAL_DAYS*DAY):new Date(Date.now()+TRIAL_DAYS*DAY);
-    body='<div class="zm-card" style="text-align:center"><div style="font-size:52px">✅</div>'
-    +'<h2>Account created — free trial started</h2>'
-    +'<p>Your free trial runs until <b style="color:#f7f1de">'+tend.toLocaleString('en-PK',{dateStyle:'medium',timeStyle:'short'})+'</b>. After the trial the map will lock and murabba/qila numbers will be hidden until your payment is approved.</p>'
-    +'<button class="zm-btn" id="zmOpenMap">Open Map</button></div>';
   }else if(step==='pending'){
     body='<div class="zm-card" style="text-align:center"><div style="font-size:52px">⏳</div>'
     +'<h2>Waiting for approval</h2>'
@@ -8225,17 +8205,17 @@ function busy(id,on){var b=document.getElementById(id);if(b){b.disabled=on;b.sty
 function friendly(e){
   var c=(e&&e.code)||'';
   if(c==='auth/email-already-in-use')return 'Account already exists. Please sign in.';
-  if(c==='auth/invalid-email')return 'Please enter a valid phone number or email address.';
+  if(c==='auth/invalid-email')return 'Please enter a valid email address.';
   if(c==='auth/weak-password')return 'Password must be at least 6 characters.';
-  if(c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Incorrect phone/email or password.';
-  if(c==='auth/user-not-found')return 'No account found. Please sign up first.';
+  if(c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Incorrect email or password.';
+  if(c==='auth/user-not-found')return 'No account found for this email. Please sign up first.';
   if(c==='auth/network-request-failed')return 'Check your internet connection and try again.';
   if(c==='permission-denied')return 'Server permission error. Please try again later or WhatsApp 0325-3256763.';
   return 'Something went wrong. Please try again.';
 }
 function saveDoc(extra){
   var keys=Object.keys(sel);
-  var data={name:(userDoc&&userDoc.name)||'',phone:(userDoc&&userDoc.phone)||'',email:(userDoc&&userDoc.email)||'',role:(userDoc&&userDoc.role)||'Citizen',villages:keys,villageLabels:keys.map(function(k){return sel[k];}),amount:price(keys.length),updatedAt:Date.now()};
+  var data={name:(userDoc&&userDoc.name)||'',email:user.email,villages:keys,villageLabels:keys.map(function(k){return sel[k];}),amount:price(keys.length),updatedAt:Date.now()};
   Object.keys(extra||{}).forEach(function(k){data[k]=extra[k];});
   return db.collection('users').doc(user.uid).set(data,{merge:true});
 }
@@ -8243,25 +8223,16 @@ function bind(step){
   function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
   on('zmSignup',function(){
     var name=document.getElementById('zmName').value.trim();
-    var phone=normPhone(document.getElementById('zmPhone').value);
     var email=document.getElementById('zmEmail').value.trim();
     var pass=document.getElementById('zmPass').value;
     if(!name)return err('Please enter your full name.');
-    if(phone.length<10)return err('Please enter a valid phone number.');
-    if(email&&!/^\S+@\S+\.\S+$/.test(email))return err('Email looks incorrect — fix it or leave it empty (email is optional).');
-    if(pass.length<6)return err('Password must be at least 6 characters.');
-    if(!Object.keys(sel).length)return err('Please select at least one village.');
+    if(!email||!pass)return err('Please enter your email and password.');
     busy('zmSignup',true);
-    auth.createUserWithEmailAndPassword(authId(phone),pass).then(function(cred){
-      user=cred.user;
-      var keys=Object.keys(sel);
-      userDoc={name:name,phone:phone,email:email,role:selRole,villages:keys,villageLabels:keys.map(function(k){return sel[k];}),amount:price(keys.length),status:'pending',trialStart:Date.now()};
-      return db.collection('users').doc(user.uid).set(Object.assign({},userDoc,{createdAt:Date.now(),updatedAt:Date.now()}));
-    }).then(function(){showGate('trial');}).catch(function(e){busy('zmSignup',false);err(friendly(e));});
+    auth.createUserWithEmailAndPassword(email,pass).then(function(cred){
+      user=cred.user;userDoc={name:name};
+      return db.collection('users').doc(user.uid).set({name:name,email:email,villages:[],villageLabels:[],amount:0,status:'pending',createdAt:Date.now(),updatedAt:Date.now()});
+    }).then(function(){showGate('villages');}).catch(function(e){busy('zmSignup',false);err(friendly(e));});
   });
-  var rolesEl=document.getElementById('zmRoles');
-  if(rolesEl)rolesEl.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;selRole=b.getAttribute('data-r');rolesEl.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});});
-  on('zmOpenMap',function(){hideGate();trialBar();});
   function showAuth(which){
     var a=document.getElementById('zmTabSignup'),b=document.getElementById('zmTabLogin');
     if(!a||!b)return;
@@ -8274,7 +8245,7 @@ function bind(step){
   on('zmTabLogin',function(){showAuth('login');});
   on('zmReset',function(){
     var email=document.getElementById('zmEmailL').value.trim();
-    if(!email||email.indexOf('@')<0)return err('Password reset works for email accounts. Enter your email address first.');
+    if(!email)return err('Enter your email address first, then tap reset.');
     auth.sendPasswordResetEmail(email).then(function(){
       var o=document.getElementById('zmOk');o.textContent='Password reset email sent. Open the email, set a new password, then sign in here.';o.style.display='block';
     }).catch(function(e){err(friendly(e));});
@@ -8282,9 +8253,9 @@ function bind(step){
   on('zmLogin',function(){
     var email=document.getElementById('zmEmailL').value.trim();
     var pass=document.getElementById('zmPassL').value;
-    if(!email||!pass)return err('Please enter your phone number or email and password.');
+    if(!email||!pass)return err('Please enter your email and password.');
     busy('zmLogin',true);
-    auth.signInWithEmailAndPassword(authId(email),pass).catch(function(e){busy('zmLogin',false);err(friendly(e));});
+    auth.signInWithEmailAndPassword(email,pass).catch(function(e){busy('zmLogin',false);err(friendly(e));});
   });
   on('zmLogout',function(){auth.signOut();});
   on('zmCheck',function(){refresh(true);});
@@ -8309,7 +8280,7 @@ function bind(step){
       var cb=ev.target;if(cb.type!=='checkbox')return;
       if(cb.checked)sel[cb.getAttribute('data-k')]=cb.getAttribute('data-l');
       else delete sel[cb.getAttribute('data-k')];
-      cb.closest('.zm-vrow').classList.toggle('sel',cb.checked);upd();var ch=document.getElementById('zmChips');if(ch)ch.innerHTML=Object.keys(sel).map(function(k){return '<span class="zm-chip">'+sel[k]+'</span>';}).join('');
+      cb.closest('.zm-vrow').classList.toggle('sel',cb.checked);upd();
     });
     upd();
     var s=document.getElementById('zmSearch');
@@ -8329,6 +8300,7 @@ function refresh(manual){
 }
 function decide(manual){
   if(user&&user.email===ADMIN_EMAIL){approvedVillages=null;hideGate();return;}
+  if(inTrial){hideGate();trialBar();return;}
   if(!user){showGate('account');return;}
   if(userDoc&&userDoc.status==='approved'&&userDoc.expiry&&userDoc.expiry>Date.now()){
     approvedVillages=userDoc.villages||[];
@@ -8337,19 +8309,16 @@ function decide(manual){
     toast('Package active — '+left+(left===1?' day':' days')+' left');
     return;
   }
-  if(userDoc&&userDoc.trialStart&&Date.now()<userDoc.trialStart+TRIAL_DAYS*DAY){
-    approvedVillages=null;hideGate();
-    var tb=document.getElementById('zmTrialBar');if(tb)tb.remove();
-    var left2=Math.max(1,Math.ceil((userDoc.trialStart+TRIAL_DAYS*DAY-Date.now())/DAY));
-    var d=document.createElement('div');d.id='zmTrialBar';d.innerHTML='Free trial — <b>'+left2+(left2===1?' day':' days')+'</b> left';document.body.appendChild(d);
-    return;
-  }
   if(userDoc&&userDoc.status==='approved'){showGate('expired');return;}
-  if(userDoc&&userDoc.villages&&userDoc.villages.length){showGate('payment');return;}
+  if(userDoc&&userDoc.villages&&userDoc.villages.length){showGate('pending');return;}
   showGate('villages');
 }
 function start(){
-  if(!fb()){setTimeout(start,3000);return;}
+  if(inTrial){trialBar();}
+  if(!fb()){ /* Firebase load na ho to trial mein map khula, trial ke baad gate ki koshish dobara */
+    if(!inTrial)setTimeout(start,3000);
+    return;
+  }
   auth.onAuthStateChanged(function(u){
     user=u;
     if(!u){decide();return;}
