@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A2E23">
+<meta name="theme-color" content="#F4F3EE">
 
 <title>ZameenMap — Zameen Ka Naqsha, Murabba Qila Land Map Pakistan</title>
 <meta name="description" content="ZameenMap — Pakistan ke gaon ka digital zameen ka naqsha: murabba qila grid, land records, live GPS location, satellite view, zameen ki pemaish (marla, kanal, acre), kanal marla calculator, warasat calculator aur shajra nasab tools.">
@@ -1467,6 +1467,232 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
 .usg-meta{color:var(--muted-1);font-size:12px}
 
 </style>
+
+<style id="unslop-v760">
+/* ZameenMap unslop design v7.60.0 (31 Dec 2026) — approved preview applied.
+   Direction: exact, calm, zameen se juda. Cream register surface, one green
+   accent (#166534), gold only on map labels / corners, no gradients, no glow,
+   line icons instead of emoji, sentence case, lighter weights.
+   Credit: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+   https://github.com/heydamir/unslop */
+:root{
+  --night:#F4F3EE;--surface-1:#FFFFFF;--surface-2:#F0EFE7;--surface-3:#D8D6CD;
+  --line-strong:#B9BDB2;--ink:#1C2420;--ink-soft:#3E4A42;--ink-bright:#1C2420;
+  --ink-warm:#1C2420;--ink-mist:#3E4A42;--muted-1:#5B655E;--muted-2:#6B756D;
+  --muted-3:#6B756D;--muted-green:#5B655E;
+  --em-975:#FBFAF7;--em-950:#FBFAF7;--em-925:#F0EFE7;--em-900:#FFFFFF;
+  --em-880:#FBFAF7;--em-800:#14532D;--em-780:#166534;--em-750:#14532D;
+  --em-700:#166534;--em-660:#166534;--em-650:#166534;--em-600:#166534;
+  --em-550:#166534;--em-500:#166534;--em-line:#166534;
+  --gold:#166534;--gold-bright:#166534;--gold-deep:#166534;--gold-dark:#D8D6CD;
+  --gold-soft:#166534;--gold-pale:#14532D;
+  --warn-bright:#166534;--warn-text:#92400E;--ok:#166534;--ok-soft:#166534;
+  --surface-1-rgb:255,255,255;--deep-rgb:244,243,238;--em-900-rgb:255,255,255;
+  --em-880-rgb:251,250,247;--em-960-rgb:251,250,247;--em-940-rgb:255,255,255;
+  --em-720-rgb:240,239,231;--em-680-rgb:22,101,52;--slate-rgb:240,239,231;
+  --gold-rgb:22,101,52;--gold-light-rgb:216,214,205;--gold-dark-rgb:201,162,39;
+  --sh-card:0 1px 2px rgba(28,36,32,.08);--sh-lift:0 2px 8px rgba(28,36,32,.12);
+  --sh-btn:0 1px 2px rgba(28,36,32,.10);--focus-ring:0 0 0 3px rgba(22,101,52,.25);
+}
+html,body{background:#F4F3EE;color:#1C2420}
+#map{background:#E9E7DC;background-image:none}
+.glass{background:rgba(255,255,255,.97);-webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid #D8D6CD;box-shadow:0 2px 8px rgba(28,36,32,.12)}
+/* top chrome */
+#villageChip{background:#FFFFFF;border:1px solid #D8D6CD;color:#1C2420;font-weight:650;
+  box-shadow:0 2px 8px rgba(28,36,32,.12)}
+#villageChip.shine::after{display:none}
+.floatbtn{background:#FFFFFF;border:1px solid #D8D6CD;color:#166534;
+  box-shadow:0 2px 8px rgba(28,36,32,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
+#menuBtn{color:#1C2420}
+.floatbtn svg,.mapfab .mi svg{display:block}
+#zoomCtl{background:#FFFFFF;border:1px solid #D8D6CD;box-shadow:0 2px 8px rgba(28,36,32,.12);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+#zoomCtl button{color:#1C2420;font-weight:500}
+#zoomCtl button+button{border-top:1px solid #E7E5DA}
+#north{background:#FFFFFF;border:1px solid #D8D6CD;color:#166534;box-shadow:0 2px 8px rgba(28,36,32,.12)}
+#north .cmp .n,#north .cmp .a{color:#166534}
+#north .cmp i{color:#5B655E}
+/* search + bottom tools (preview order: Pin, Undo, Measure, Villages, Add pin) */
+#find{padding:4px;border-radius:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px)}
+.combo input{background:#FBFAF7;color:#1C2420;border:1px solid #D8D6CD;border-radius:10px;font-weight:500}
+.combo input::placeholder{color:#8A948D}
+.combo input:focus{border-color:#166534;outline:none;box-shadow:var(--focus-ring)}
+.combo-list{background:#FFFFFF;border:1px solid #D8D6CD;box-shadow:0 8px 24px rgba(28,36,32,.16)}
+.combo-row{color:#1C2420;border-bottom:1px solid #EDEBE2}
+.combo-row b{color:#1C2420;font-weight:650}
+.combo-row span{color:#166534;font-weight:600}
+.combo-row:active,.combo-row.sel{background:#EAF3EC}
+.combo-empty{color:#5B655E}
+#mapFabs{background:#FFFFFF;border:1px solid #D8D6CD;box-shadow:0 2px 8px rgba(28,36,32,.12);border-radius:16px}
+.mapfab{color:#55615A;font-weight:600}
+.mapfab .mi{font-size:0;line-height:0}
+.mapfab.on{background:#EAF3EC;color:#166534}
+.mapfab:active{transform:none;background:#F0EFE7}
+/* village picker + owner/measure cards */
+.mapbox{background:#FFFFFF;border:1px solid #D8D6CD;box-shadow:0 8px 24px rgba(28,36,32,.16);color:#1C2420}
+.mapbox-h b{color:#1C2420;font-weight:650}
+.mapbox-h button{color:#5B655E}
+#mapVillageSearch{background:#FBFAF7;color:#1C2420;border:1px solid #D8D6CD;border-radius:10px}
+.mapvlist .vitem{border-bottom:1px solid #EDEBE2}
+.mapvlist .vitem span:first-child{color:#1C2420}
+.mapvlist .vitem span:last-child{color:#5B655E}
+.mapvlist .vitem.sel span:first-child{color:#166534;font-weight:650}
+#ownerCard .oc-kicker{color:#166534;text-transform:none;letter-spacing:0;font-weight:650}
+.ocrow{color:#3E4A42;border-bottom:1px solid #EDEBE2}
+.ocrow b{color:#1C2420}
+.ocx{background:#F0EFE7;border:1px solid #D8D6CD;color:#1C2420}
+#pmBar button{background:#FFFFFF;border:1px solid #D8D6CD;color:#1C2420;font-weight:600}
+#pmBar .fin{background:#166534;border-color:#166534;color:#FFFFFF}
+#pmBarInfo{color:#1C2420;font-weight:650;font-variant-numeric:tabular-nums}
+#tapCoord,#markCoord{color:#1C2420!important;font-weight:650}
+#tapCoordX,#markCoordX{background:#F0EFE7;border:1px solid #D8D6CD;color:#1C2420}
+#toast{background:#1C2420;border:0;color:#F4F3EE;font-weight:600;box-shadow:0 4px 16px rgba(28,36,32,.25)}
+#loader{background:#F4F3EE;color:#3E4A42;font-weight:600}
+#loader .spin{border-color:#D8D6CD;border-top-color:#166534}
+#cleanExit{background:#FFFFFF;border:1px solid #D8D6CD;color:#1C2420}
+.leaflet-control-attribution{background:rgba(255,255,255,.85)!important;color:#5B655E!important}
+.leaflet-control-scale-line{background:rgba(255,255,255,.85)!important;color:#3E4A42!important;border-color:#B9BDB2!important}
+/* map labels stay readable on satellite: dark chip, pale/gold text */
+.lbl-m{color:#FEF08A;background:rgba(28,36,32,.78);border-color:#C9A227;font-weight:700}
+.lbl-q{color:#BAE6FD}
+.lbl-q-sel{color:#FDE047}
+.lbl-k{color:#FBBF24}
+.pin-lbl{background:rgba(28,36,32,.88);color:#FDE68A;font-weight:650}
+/* dashboard */
+#dash{background:#FBFAF7!important;box-shadow:8px 0 28px rgba(28,36,32,.16);border-right:1px solid #D8D6CD;color:#1C2420}
+.dash-head.banner,.banner{background:#FBFAF7;border-bottom:1px solid #D8D6CD;box-shadow:none}
+.banner .brand h1,.brand h1{color:#1C2420;font-weight:700;letter-spacing:0}
+.village-lbl{color:#5B655E;text-transform:none;letter-spacing:0;font-weight:600}
+.village-btn{background:#FFFFFF!important;border:1px solid #D8D6CD!important;color:#1C2420!important;font-weight:650}
+.village-pick::after{color:#5B655E}
+.village-list{background:#FFFFFF;border:1px solid #D8D6CD;box-shadow:0 8px 24px rgba(28,36,32,.16)}
+.village-filter{background:#FBFAF7;color:#1C2420;border-bottom:1px solid #E7E5DA;font-weight:500}
+.village-item{color:#1C2420;border-bottom:1px solid #EDEBE2}
+.village-item span{color:#5B655E}
+.village-item.sel{background:#EAF3EC}
+.village-item.sel b{color:#166534}
+.xbtn{background:#FFFFFF;border:1px solid #D8D6CD;color:#1C2420}
+.hero{background:transparent;border-bottom:1px solid #E7E5DA}
+.hero label{color:#5B655E;text-transform:none;letter-spacing:0;font-weight:600}
+.searchrow input{background:#FFFFFF;color:#1C2420;border:1px solid #D8D6CD;font-weight:500}
+.searchrow input::placeholder{color:#8A948D}
+.searchrow button{background:#166534;color:#FFFFFF;font-weight:650}
+.tab{background:#FFFFFF;border:1px solid #D8D6CD;color:#3E4A42;font-weight:600;min-height:52px}
+.tab.on{background:#166534;border-color:#166534;color:#FFFFFF}
+.tab-ic,.home-view .qtool .qi,.zm-card .ic{display:none}
+.tab-tx{font-weight:600}
+.home-view h2,.tabbody h2,.tabbody h5{color:#1C2420;font-weight:650;text-transform:none;letter-spacing:0}
+.home-view p,.tabbody p,.tabbody ul{color:#3E4A42}
+.home-view .card,.tabbody .card{background:#FFFFFF;border:1px solid #E7E5DA}
+.home-view .hstat{background:#FFFFFF;border:1px solid #E7E5DA}
+.home-view .hstat b{color:#1C2420}
+.home-view .hstat span{color:#5B655E}
+.stat{background:#FFFFFF;border:1px solid #E7E5DA}
+.stat b{color:#1C2420}
+.stat small{color:#5B655E;text-transform:none;letter-spacing:0}
+.home-view .qtool{background:#FFFFFF;border:1px solid #D8D6CD;color:#1C2420;font-weight:600;min-height:52px}
+.home-view .qtool.on{background:#166534;border-color:#166534;color:#FFFFFF}
+.home-view .homeloc{background:#FFFFFF;border:1px solid #E7E5DA;color:#1C2420}
+.home-view .homeloc b{color:#166534}
+.home-view .vitem{color:#1C2420;border-bottom:1px solid #EDEBE2}
+.home-view .vitem b{color:#166534;font-weight:600}
+.home-view .vitem.sel span:first-child{color:#166534;font-weight:650}
+.hint{color:#5B655E}
+.big{background:#166534;box-shadow:none;font-weight:650}
+.big.stop{background:#B45309;box-shadow:none}
+.btnrow button,#dashQuick button{background:#FFFFFF;border:1px solid #D8D6CD;color:#1C2420;font-weight:600}
+#dash .btn,#dash button.btn,#satBtn,#ocPrint{background:#FFFFFF!important;border:1px solid #D8D6CD!important;color:#1C2420!important}
+.lrow{border-bottom:1px solid #EDEBE2}
+.lrow .ln b{color:#1C2420}
+.lrow .ln small{color:#5B655E}
+.badge{background:#F0EFE7;border-color:#D8D6CD;color:#3E4A42}
+#loc{background:#FBFAF7;border:1px solid #E7E5DA}
+#locSumTxt{color:#166534;font-weight:650}
+#pos{color:#166534;font-weight:700}
+#pos b{color:#1C2420}
+#coord{color:#5B655E;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.res{background:#FBFAF7;border:1px solid #D8D6CD}
+.resline{color:#3E4A42;border-bottom:1px solid #EDEBE2}
+.resline b{color:#1C2420}
+.resline.big b{color:#166534}
+.resline.mid b{color:#166534}
+.ndlogin{border:1px solid #D8D6CD;background:#FFFFFF;color:#1C2420;font-weight:650}
+.ndlogin.on{background:#166534;border-color:#166534;color:#FFFFFF}
+.ndcard .ndh{color:#166534;font-weight:650;letter-spacing:0}
+.ndcard .ndname{color:#1C2420;font-weight:650}
+.ndbtn{font-weight:650}
+.ndbtn.wa{background:#15803D}.ndbtn.call{background:#166534}.ndbtn.mail{background:#55615A}
+.dash-foot{color:#6B756D;border-top:1px solid #E7E5DA}
+.empty-note{border-color:#D8D6CD;color:#5B655E}
+.skip-link{background:#166534;color:#FFFFFF}
+/* land tools cards */
+.zm-card{border:1px solid #D8D6CD;background:#FFFFFF;color:#1C2420}
+.zm-card.on{border-color:#166534;background:#EAF3EC;box-shadow:none}
+.zm-step i{background:#166534;color:#FFFFFF;font-weight:650}
+.zm-in{border:1px solid #D8D6CD;background:#FFFFFF;color:#1C2420}
+.zm-out{background:#EAF3EC;border:1px solid #B9D6C0}
+.zm-msg{background:#F0EFE7}
+.zm-btns button{border:1px solid #D8D6CD;background:#FFFFFF;color:#1C2420;font-weight:600}
+.zm-btns button.main{background:#166534;color:#FFFFFF;border-color:#166534}
+.zm-x{border:1px solid #D8D6CD;color:#1C2420}
+/* PIN gate */
+#pinModal{background:rgba(28,36,32,.45)}
+.pincard{background:#FFFFFF;border:1px solid #D8D6CD;color:#1C2420;box-shadow:0 12px 32px rgba(28,36,32,.22)}
+.pincard h2{color:#1C2420;font-weight:650}
+.pincard p{color:#3E4A42}
+#pinInp{border:1px solid #D8D6CD;background:#FBFAF7;color:#1C2420}
+#pinInp:focus{border-color:#166534;outline:none;box-shadow:var(--focus-ring)}
+/* account / trial / payment gate (later stylesheet: higher specificity wins) */
+body #zmGate{background:#F4F3EE;color:#1C2420}
+body #zmGate .zm-logo{background:#166534;border:1px solid #166534;color:#FFFFFF}
+body #zmGate h1{color:#1C2420;font-weight:700}
+body #zmGate h1 .g{color:#166534}
+body #zmGate .zm-sub{color:#5B655E}
+body #zmGate .zm-card{background:#FFFFFF;border:1px solid #D8D6CD;box-shadow:0 2px 8px rgba(28,36,32,.08)}
+body #zmGate h2{color:#1C2420;font-weight:650}
+body #zmGate p{color:#3E4A42}
+body #zmGate label{color:#3E4A42;font-weight:600;letter-spacing:0}
+body #zmGate input[type=text],body #zmGate input[type=email],body #zmGate input[type=password]{
+  border:1px solid #D8D6CD;background:#FBFAF7;color:#1C2420}
+body #zmGate input:focus{border-color:#166534;box-shadow:var(--focus-ring)}
+body #zmGate .zm-btn{background:#166534;color:#FFFFFF;font-weight:650}
+body #zmGate .zm-btn2{border:1px solid #D8D6CD;color:#1C2420;font-weight:600}
+body #zmGate .zm-wa{background:#15803D;color:#FFFFFF}
+body #zmGate .zm-vlist{border:1px solid #D8D6CD}
+body #zmGate .zm-vrow{border-bottom:1px solid #EDEBE2;color:#1C2420}
+body #zmGate .zm-vrow input{accent-color:#166534}
+body #zmGate .zm-vrow.sel{background:#EAF3EC}
+body #zmGate .zm-total{background:#FBFAF7;border:1px solid #D8D6CD;color:#1C2420}
+body #zmGate .zm-total b{color:#166534}
+body #zmGate .zm-paynum{background:#FBFAF7;border:1px solid #D8D6CD;color:#1C2420;font-weight:700;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+body #zmGate .zm-tabs{background:#F0EFE7;border:1px solid #D8D6CD}
+body #zmGate .zm-tabs button{color:#5B655E;font-weight:600}
+body #zmGate .zm-tabs button.on{background:#166534;color:#FFFFFF}
+body #zmGate .zm-steplabels span{color:#6B756D;font-weight:600}
+body #zmGate .zm-steplabels span.on{color:#166534}
+body #zmGate .zm-link{color:#166534;font-weight:600}
+body #zmGate .zm-steps i{background:#D8D6CD}
+body #zmGate .zm-steps i.on{background:#166534}
+body #zmTrialBar{bottom:calc(env(safe-area-inset-bottom,0px) + 144px);background:#FFFFFF;color:#1C2420;
+  border:1px solid #D8D6CD;box-shadow:0 2px 8px rgba(28,36,32,.12);font-weight:600}
+body #zmTrialBar b{color:#166534}
+body #zmToast{background:#1C2420;color:#F4F3EE;border:0;font-weight:600;box-shadow:0 4px 16px rgba(28,36,32,.25)}
+body #zmInstallBanner{background:#FFFFFF!important;color:#1C2420!important;border:1px solid #D8D6CD!important;
+  box-shadow:0 8px 24px rgba(28,36,32,.16)!important}
+body #zmInstallGo{background:#166534!important;color:#FFFFFF!important}
+body #zmInstallX{color:#1C2420!important}
+
+.dash-head.banner .brand h1{color:#1C2420}
+.tab{white-space:normal;padding:8px 2px}
+.tab-tx{font-size:12px;line-height:1.15;text-align:center}
+.dash-foot .owner-name{color:#1C2420;font-weight:650;letter-spacing:0;text-transform:none}
+.dash-foot .owner-role{color:#5B655E;letter-spacing:0}
+.dash-foot .owner-ver{color:#6B756D;letter-spacing:0;font-variant-numeric:tabular-nums}
+.dash-head.banner .logo{background:#166534;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+@media (prefers-reduced-motion:reduce){.mapfab,.floatbtn{transition:none}}
+</style>
 </head>
 <body>
 <noscript><h1>ZameenMap — Zameen Ka Naqsha Pakistan</h1><p>ZameenMap Pakistan ke gaon ka digital zameen ka naqsha hai: murabba qila grid, land records, GPS location, satellite view, zameen ki pemaish marla, kanal aur acre mein, kanal marla calculator, warasat calculator aur shajra nasab tools. App chalane ke liye JavaScript on karein.</p></noscript>
@@ -1476,7 +1702,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
 
 <aside id="dash" class="glass" aria-label="Dashboard">
   <div class="dash-head banner">
-    <div class="brand"><span class="logo"><svg width="44" height="44" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="zb2" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#0E3B2C"/><stop offset="1" stop-color="#07271C"/></linearGradient><linearGradient id="zg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C565"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs><rect x="3" y="3" width="90" height="90" rx="21" fill="url(#zb2)" stroke="#C9A227" stroke-width="3"/><circle cx="27" cy="25" r="7.5" fill="url(#zg2)"/><g stroke="#C9A227" stroke-width="2.6" opacity=".92" fill="none"><path d="M13 45h70M13 58h70M13 70h70M13 82h70M31 45v37M49 45v37M66 45v37"/></g><rect x="31" y="58" width="18" height="12" fill="#14532d" opacity=".8"/><rect x="49" y="70" width="17" height="12" fill="#14532d" opacity=".55"/><path d="M66 12c-7.7 0-13 5.4-13 12.2C53 33 66 45 66 45s13-12 13-20.8C79 17.4 73.7 12 66 12z" fill="url(#zg2)" stroke="#07271C" stroke-width="2"/><circle cx="66" cy="24.5" r="5" fill="#0A2E23"/></svg></span><div class="brand-txt"><h1>ZameenMap</h1><div class="village-row"><span class="village-lbl">Village</span><div class="village-pick" id="villagePick"><button id="villageSearch" type="button" class="village-btn" onclick="villageListToggle()" aria-label="Select village"><span id="villageSearchLabel">Chak 130/1-L</span></button><div id="villageList" class="village-list" hidden><input id="villageFilter" class="village-filter" type="text" autocomplete="off" spellcheck="false" placeholder="Search village…" aria-label="Search village" oninput="villageListRender(this.value)" onkeydown="if(event.key==='Enter'){villagePickFirst()}else if(event.key==='Escape'){villageListHide();this.blur()}"><div id="villageListRows"></div></div></div></div></div></div>
+    <div class="brand"><span class="logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg></span><div class="brand-txt"><h1>ZameenMap</h1><div class="village-row"><span class="village-lbl">Village</span><div class="village-pick" id="villagePick"><button id="villageSearch" type="button" class="village-btn" onclick="villageListToggle()" aria-label="Select village"><span id="villageSearchLabel">Chak 130/1-L</span></button><div id="villageList" class="village-list" hidden><input id="villageFilter" class="village-filter" type="text" autocomplete="off" spellcheck="false" placeholder="Search village…" aria-label="Search village" oninput="villageListRender(this.value)" onkeydown="if(event.key==='Enter'){villagePickFirst()}else if(event.key==='Escape'){villageListHide();this.blur()}"><div id="villageListRows"></div></div></div></div></div></div>
     <button class="xbtn" onclick="toggleDash()" aria-label="Close dashboard">&#10005;</button>
   </div>
   <!-- HERO — Search always visible (24 Nov 2026 sidebar refresh; village selector moved into the header) -->
@@ -1520,7 +1746,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
       <div class="hstat"><span id="homeStatLbl3">Total qilas</span><b id="homeStatQilas">…</b></div>
       <div class="hstat"><span>Land records</span><b id="homeStatRecords">…</b></div>
     </div>
-    <p class="hint" id="homePickPrompt">👆 Select a village below to open its map — or tap a murabba on the map.</p>
+    <p class="hint" id="homePickPrompt">Select a village below to open its map — or tap a murabba on the map.</p>
     <div class="card" id="homeVillageList"></div>
     <h2>How to use</h2>
     <div class="card">
@@ -1531,11 +1757,11 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
 
   <div class="tabbody" id="tab-ov" style="display:none">
     <div class="stats" id="dashStats"></div>
-    <h2>&#128205; Live Location</h2>
+    <h2>Live Location</h2>
     <div class="p-card">
       <div class="lrow" style="border-bottom:0;padding:2px 0 8px"><div class="ln"><b>GPS Status</b><small>Live fix accuracy</small></div><span style="display:flex;align-items:center;gap:8px"><span id="dot" class="dot"></span><span id="acc" class="badge">GPS: searching...</span></span></div>
       <div id="loc">
-        <div id="locSum" onclick="toggleLocCard()"><span aria-hidden="true">&#128205;</span><span id="locSumTxt">Turn GPS on...</span><span id="locChev">&#9662;</span></div>
+        <div id="locSum" onclick="toggleLocCard()"><span aria-hidden="true"></span><span id="locSumTxt">Turn GPS on...</span><span id="locChev">&#9662;</span></div>
         <div id="locBody">
           <small>Your Live Location</small>
           <div id="pos">Turn GPS on...</div>
@@ -1545,11 +1771,11 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
       </div>
       <button class="big" id="locBtn" onclick="followMe()">&#9673; Locate Me</button>
     </div>
-    <h2>&#127968; About</h2>
+    <h2>About</h2>
     <p>Offline map of <span id="ovVillage">Chak 130/1-L</span> — <b id="ovMur">...</b> mustatil, <b id="ovQila">...</b> qilas. Each qila = <b>1 acre (160 Marla)</b>, 40 &times; 36 karam.</p>
     <div class="card"><b style="color:#facc15">Offline:</b> <span style="font-size:12.5px;color:#cbd5e1">Works without internet once the satellite is saved (Layers tab).</span></div>
     <p class="hint" style="margin-top:8px">Usage of this map is logged for the Numberdar's record (village, murabba/qila, time). No name or phone number is recorded.</p>
-    <h2>&#128506; Aks Shajra — Download</h2>
+    <h2>Aks Shajra — Download</h2>
     <div class="card">
       <p style="margin:0 0 8px">Download the field map (Aks Shajra) of the current village — <b id="shajraVillage">Chak 130/1-L</b>. Built from the map itself, vector quality, never blurry. Works fully offline.</p>
       <div class="btnrow">
@@ -1560,19 +1786,19 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
       <div id="shajraPreview" style="margin-top:8px"></div>
     </div>
     <div class="card ndcard">
-      <div class="ndh">&#128100; Contact the Numberdar</div>
+      <div class="ndh">Contact the Numberdar</div>
       <div class="ndname">Muhammad Atif</div>
       <div class="ndsub">Numberdar &mdash; Chak No. 130/1-L, Tehsil Khanpur, District Rahim Yar Khan</div>
       <div class="ndbtns">
-        <a class="ndbtn wa" href="https://wa.me/923253256763" target="_blank" rel="noopener">&#128172; WhatsApp</a>
-        <a class="ndbtn call" href="tel:+923253256763">&#128222; Call</a>
+        <a class="ndbtn wa" href="https://wa.me/923253256763" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="ndbtn call" href="tel:+923253256763">Call</a>
         <a class="ndbtn mail" href="mailto:atifaliofficial75@gmail.com">&#9993; Email</a>
       </div>
-      <div class="ndline">&#128241; 0325-3256763</div>
+      <div class="ndline">0325-3256763</div>
       <div class="ndline">&#9993; atifaliofficial75@gmail.com</div>
     </div>
     <details class="sect">
-      <summary>&#127912; Legend</summary>
+      <summary>Legend</summary>
       <div class="legend">
         <div class="li"><span class="sw" style="background:#ef4444"></span>Mustatil boundary</div>
         <div class="li"><span class="sw" style="background:#38bdf8"></span>Qila lines</div>
@@ -1584,7 +1810,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
       </div>
     </details>
     <details class="sect">
-      <summary>&#128214; How to Use</summary>
+      <summary>How to Use</summary>
       <ul>
         <li><b>Locate:</b> Overview tab &rarr; <b>Locate Me</b>.</li>
         <li><b>Measure:</b> Tools tab — tap plot corners; area &amp; distance appear live.</li>
@@ -1597,7 +1823,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
 
   <div class="tabbody" id="tab-ly" style="display:none">
     <details class="sect" open>
-      <summary>&#128506; Map Layers</summary>
+      <summary>Map Layers</summary>
       <div class="p-card" style="padding:2px 12px">
       <div class="lrow"><div class="ln"><b>Satellite</b><small>Works offline once saved</small></div><label class="sw2"><input type="checkbox" id="lySat" checked onchange="lyToggleSat(this.checked)" aria-label="Satellite"><i></i></label></div>
       <div class="lrow"><div class="ln"><b>Mustatil Grid</b><small>Red boundary lines</small></div><label class="sw2"><input type="checkbox" id="lyGrid" checked onchange="lyToggleGrid(this.checked)" aria-label="Mustatil grid"><i></i></label></div>
@@ -1639,15 +1865,15 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
       </div>
     </details>
     <details class="sect">
-      <summary>&#128190; My Saved Layers</summary>
+      <summary>My Saved Layers</summary>
       <div class="btnrow">
-        <button onclick="v6SaveLayers()">&#128190; Save Layer</button>
+        <button onclick="v6SaveLayers()">Save Layer</button>
         <button onclick="v6RemoveLayers()">Remove Layers</button>
       </div>
     </details>
     <div id="setSect">
       <details class="sect" open>
-        <summary>&#128225; Offline Satellite</summary>
+        <summary>Offline Satellite</summary>
         <div id="offStat" class="offstat">Checking offline store&hellip;</div>
         <p class="hint" id="satInfo">Download once with internet — after that the satellite works offline.</p>
         <div class="bar"><i id="satBar"></i></div>
@@ -1662,7 +1888,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
         <button class="reset go" id="vdlBtn" onclick="downloadVillages(false)">⬇ Download selected villages</button>
         <button class="reset go" onclick="downloadVillages(true)">⬇ Download ALL villages</button>
         <button class="reset" id="vdlCancelBtn" style="display:none" onclick="cancelVillageDownload()">Cancel download</button>
-        <button class="reset go" id="installBtn" onclick="installApp()">&#128241; Install App (Offline)</button>
+        <button class="reset go" id="installBtn" onclick="installApp()">Install App (Offline)</button>
         <p class="hint" id="installHint">Installs ZameenMap on your home screen — then it opens directly as an app, no browser needed.</p>
       </details>
     </div>
@@ -1693,7 +1919,7 @@ body.cleanview #find .combo-list,body.uihide #find .combo-list{display:none!impo
     <div id="pmCoordsWrap" style="display:none">
       <h2>Point Coordinates (Corners)</h2>
       <div id="pmCoords"></div>
-      <div class="btnrow"><button onclick="pmCopyCoords()">&#128203; Copy All Coordinates</button></div>
+      <div class="btnrow"><button onclick="pmCopyCoords()">Copy All Coordinates</button></div>
       <p class="hint">The latitude and longitude of every point (for example the four corners of a plot) — copy and use them anywhere.</p>
     </div>
 
@@ -2132,7 +2358,7 @@ window.__prTools={words:words,heron:heron,areaText:areaText};
         <input id="gtLat" type="text" inputmode="decimal" placeholder="Latitude (DD)" aria-label="Latitude in decimal degrees">
         <input id="gtLng" type="text" inputmode="decimal" placeholder="Longitude (DD)" aria-label="Longitude in decimal degrees">
       </div>
-      <div class="btnrow"><button onclick="v6GoToDD()">&#128205; Go to Coordinates</button></div>
+      <div class="btnrow"><button onclick="v6GoToDD()">Go to Coordinates</button></div>
       <div class="searchrow">
         <input id="gtLatD" type="number" placeholder="Lat &#176;" aria-label="Latitude degrees">
         <input id="gtLatM" type="number" placeholder="Lat &#8242;" aria-label="Latitude minutes">
@@ -2143,7 +2369,7 @@ window.__prTools={words:words,heron:heron,areaText:areaText};
         <input id="gtLngM" type="number" placeholder="Lng &#8242;" aria-label="Longitude minutes">
         <input id="gtLngS" type="number" placeholder="Lng &#8243;" aria-label="Longitude seconds">
       </div>
-      <div class="btnrow"><button onclick="v6GoToDMS()">&#128205; Go to DMS</button></div>
+      <div class="btnrow"><button onclick="v6GoToDMS()">Go to DMS</button></div>
     </details>
     <details class="sect">
       <summary>&#9878; Grid Adjust</summary>
@@ -2159,7 +2385,7 @@ window.__prTools={words:words,heron:heron,areaText:areaText};
       <summary>Quick Tools</summary>
       <div id="dashQuick">
         <button onclick="fitVillage()">Whole Village</button>
-        <button onclick="v6ResetView()">&#127968; Reset View</button>
+        <button onclick="v6ResetView()">Reset View</button>
         <button onclick="toggleFull()">Fullscreen</button>
         <button onclick="toggleCleanView()">Clean View</button>
         <button onclick="shareLink()">Copy Link</button>
@@ -2208,17 +2434,17 @@ window.__prTools={words:words,heron:heron,areaText:areaText};
   </div>
 </div>
 
-<button id="menuBtn" class="floatbtn" onclick="toggleDash()" aria-label="Menu — open panel">&#9776;</button>
-<button id="themeBtn" class="floatbtn" onclick="cycleTheme()" aria-label="Switch map style">🛰️</button>
+<button id="menuBtn" class="floatbtn" onclick="toggleDash()" aria-label="Menu — open panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button id="themeBtn" class="floatbtn" onclick="cycleTheme()" aria-label="Switch map style" title="Map style: Satellite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
 <button id="villageChip" onclick="mapVillageToggle()" aria-label="Current village — tap to change village">Chak 130/1-L</button>
-<button id="fabLocate" class="floatbtn" onclick="fabLocate()" aria-label="My location">📍</button>
+<button id="fabLocate" class="floatbtn" onclick="fabLocate()" aria-label="My location"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <div id="zoomCtl"><button onclick="map.zoomIn()" aria-label="Zoom in">+</button><button onclick="map.zoomOut()" aria-label="Zoom out">&minus;</button></div>
 <div id="mapFabs">
-  <button class="mapfab" id="fabPin" onclick="toggleMarkMode()"><span class="mi">📌</span><span>Pin</span></button>
-  <button class="mapfab" id="fabUndo" onclick="undoLastMark()"><span class="mi">↩</span><span>Undo</span></button>
-  <button class="mapfab" onclick="homeMeasure()"><span class="mi">📏</span><span>Measure</span></button>
-  <button class="mapfab" onclick="mapVillageToggle()"><span class="mi">🗺️</span><span>Villages</span></button>
-  <button class="mapfab" id="fabAddPin" onclick="togglePinAdd()"><span class="mi">➕</span><span>Add Pin</span></button>
+  <button class="mapfab" id="fabPin" onclick="toggleMarkMode()"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span>Pin</span></button>
+  <button class="mapfab" id="fabUndo" onclick="undoLastMark()"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></span><span>Undo</span></button>
+  <button class="mapfab" onclick="homeMeasure()"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4"/><path d="M14 4h6v6"/><path d="M7 17l2 2M11 13l2 2M15 9l2 2"/></svg></span><span>Measure</span></button>
+  <button class="mapfab" onclick="mapVillageToggle()"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span>Villages</span></button>
+  <button class="mapfab" id="fabAddPin" onclick="togglePinAdd()"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Add pin</span></button>
 </div>
 <div id="mapVillageBox" class="mapbox" style="display:none">
   <div class="mapbox-h"><b id="mapVillageTitle">All Villages</b><button onclick="mapVillageHide()" aria-label="Close">✕</button></div>
@@ -2240,18 +2466,18 @@ window.__prTools={words:words,heron:heron,areaText:areaText};
     <button class="ocx" onclick="hideOwnerCard()" aria-label="Close record card">&#10005;</button>
   </div>
   <div id="ocBody"></div>
-  <div class="btnrow"><button id="ocPrint">&#128424; Print</button></div>
+  <div class="btnrow"><button id="ocPrint">Print</button></div>
 </div>
 
 <div id="pinModal">
   <div class="pincard">
-    <div class="pinlock">&#128274;</div>
+    <div class="pinlock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg></div>
     <h2>Land Records</h2>
     <p>These records are for the Numberdar — enter the PIN</p>
     <input id="pinInp" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" maxlength="12" aria-label="PIN" onkeydown="if(event.key==='Enter')pinSubmit()">
     <div id="pinErr">Wrong PIN — please try again</div>
     <div class="btnrow" style="margin-top:14px">
-      <button onclick="pinSubmit()">&#128275; Unlock</button>
+      <button onclick="pinSubmit()">Unlock</button>
       <button onclick="pinCancel()">Close</button>
     </div>
   </div>
@@ -2307,7 +2533,7 @@ var M_PER_DEG_LAT = 110827, M_PER_DEG_LNG = 97879;
 /* App version — bump on EVERY deploy, together with CACHE in sw.js (the
    changed sw.js is what makes the browser notice the update; the page then
    reloads itself — the user never reinstalls). Footer shows this version. */
-var APP_VERSION='7.59.2';
+var APP_VERSION='7.60.0';
 /* ===== ZAMEEN_CONFIG — the app's named constants (§06 §10.1, §09 A3, §08 12-factor III).
    One fact, one place: every threshold, duration and zoom below reads from
    here. Values are the CURRENT behaviour, verified against the pre-rebuild
@@ -5109,7 +5335,7 @@ window.mapVillageToggle=function(){
 /* Current-village chip (v7.18): shows the active village on the map screen. */
 window.renderVillageChip=function(){
   var c=document.getElementById('villageChip'); if(!c) return;
-  var old=c.textContent; c.textContent=curVillage ? villageLabel(curVillage) : '📍 Select village'; /* v7.37 */
+  var old=c.textContent; c.textContent=curVillage ? villageLabel(curVillage) : 'Select village'; /* v7.37 */
   if(curVillage && old!==c.textContent){ c.classList.remove('shine'); void c.offsetWidth; c.classList.add('shine'); setTimeout(function(){ c.classList.remove('shine'); },1200); }
 };
 
@@ -6074,7 +6300,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="ocrow"><span>Muraba No</span><b>'+first.o.muraba+'</b></div>'+
         '<div class="ocrow"><span>Qila No</span><b>'+first.plot.q+'</b></div>'+
         '<div class="locknote">&#128274; A record exists for this qila. Owner details are in the Numberdar\'s records — enter the PIN to view.</div>';
-      var pb=$('ocPrint'); pb.style.display=''; pb.innerHTML='&#128275; Unlock with PIN';
+      var pb=$('ocPrint'); pb.style.display=''; pb.innerHTML='Unlock with PIN';
       pb.onclick=function(){ requirePin(function(){ showOwnerCard(); }); };
       c.style.display='block';
       return;
@@ -6093,7 +6319,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="ocrow"><span>Area of this Qila</span><b>'+pk+' Kanal ('+F(pk*20)+' Marla)</b></div>'+
         (r.plot.note ? '<div class="ocnote">'+r.plot.note+'</div>' : '')+
         '<div class="ocrow tot"><span>Owner Total Land</span><b>'+o.totalKanal+' Kanal ('+F(o.totalKanal*20)+' Marla)</b></div>';
-      if(withPrint) s += '<div class="btnrow"><button onclick="v3Print('+r.oi+')">&#128424; Print '+o.name+'</button></div>';
+      if(withPrint) s += '<div class="btnrow"><button onclick="v3Print('+r.oi+')">Print '+o.name+'</button></div>';
       return s;
     }
     var html='';
@@ -6113,7 +6339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $('ocBody').innerHTML = html;
     var pb2=$('ocPrint');
     if(list.length===1){
-      pb2.style.display=''; pb2.innerHTML='&#128424; Print';
+      pb2.style.display=''; pb2.innerHTML='Print';
       pb2.onclick=function(){ v3Print(list[0].oi); };
     } else {
       pb2.style.display='none';
@@ -6187,7 +6413,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       box.innerHTML = '<div class="lockcard"><div class="lk">&#128274;</div>'+
         '<p style="margin:8px 0"><b>Land Records are locked</b></p>'+
         '<p class="hint">These records are for the Numberdar — enter the PIN to see owner details.</p>'+
-        '<div class="btnrow"><button onclick="requirePin(function(){renderRecords();})">&#128275; Unlock with PIN</button></div></div>';
+        '<div class="btnrow"><button onclick="requirePin(function(){renderRecords();})">Unlock with PIN</button></div></div>';
       return;
     }
     box.innerHTML = '<div class="btnrow" style="margin-bottom:10px"><button onclick="lockRecords()">&#128274; Lock Records</button></div>' +
@@ -6202,7 +6428,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="ownrow"><span>Muraba No</span><b>'+o.muraba+'</b></div>'+
         '<div class="ownrow"><span>Qilas</span><b>'+qs+'</b></div>'+
         '<div class="ownrow"><span>Total Land</span><b>'+o.totalKanal+' Kanal ('+F(o.totalKanal*20)+' Marla)</b></div>'+
-        '<div class="btnrow"><button onclick="v3ShowOwner('+oi+')">Show on Map</button><button onclick="v3Print('+oi+')">&#128424; Print</button></div>'+
+        '<div class="btnrow"><button onclick="v3ShowOwner('+oi+')">Show on Map</button><button onclick="v3Print('+oi+')">Print</button></div>'+
         '</div>';
     }).join('');
   }
@@ -6676,7 +6902,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var b=$('ndBtn'); if(!b) return;
     var un = !!(window.pinIsUnlocked && pinIsUnlocked());
     b.className='ndlogin'+(un?' on':'');
-    b.innerHTML = un ? '&#128275; Numberdar — Records Unlocked (Tap to Lock)' : '&#128272; Numberdar Login';
+    b.innerHTML = un ? 'Numberdar — Records Unlocked (Tap to Lock)' : '&#128272; Numberdar Login';
   }
   window.numberdarLogin = function(){
     if(window.pinIsUnlocked && pinIsUnlocked()){ lockRecords(); syncNdBtn(); return; }
@@ -6770,7 +6996,7 @@ window.v6SetTheme=function(t){
   if(window.qAllBuilt){ qAllLayer.clearLayers(); qAllBuilt=false; }
   if(window.drawTarget) drawTarget(false);
   if(window.refresh) refresh();
-  var tb=document.getElementById('themeBtn'); if(tb) tb.textContent = t==='sat' ? '🛰️' : t==='streets' ? '🛣️' : '🗺️';
+  var tb=document.getElementById('themeBtn'); if(tb){ tb.title='Map style: '+(t==='sat'?'Satellite':t==='streets'?'Streets':'Plain'); tb.setAttribute('aria-label','Switch map style — now '+(t==='sat'?'Satellite':t==='streets'?'Streets':'Plain')); }
   applyThemeButtons();
 };
 
@@ -8000,7 +8226,7 @@ document.addEventListener('keydown', function(e){
     d.id='zmInstallBanner';
     d.setAttribute('role','dialog');
     d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 152px);max-width:430px;margin:0 auto;z-index:99999;background:linear-gradient(135deg,#0A2E23,#11402F);color:#F5EFE0;border:1px solid rgba(212,175,55,.55);border-radius:16px;padding:14px 40px 14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:system-ui,-apple-system,sans-serif;';
-    d.innerHTML='<div style="font-size:16px;font-weight:700;line-height:1.25">\uD83D\uDCF1 ZameenMap App Install Karein</div>'
+    d.innerHTML='<div style="font-size:16px;font-weight:700;line-height:1.25">ZameenMap App Install Karein</div>'
       +'<div id="zmInstallSub" style="font-size:13px;opacity:.88;margin:5px 0 11px;line-height:1.4">Home screen par lagayein \u2014 baghair browser seedha khulegi, offline bhi chalegi.</div>'
       +'<button id="zmInstallGo" style="background:#D4AF37;color:#0A2E23;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer">Install Karein</button>'
       +'<button id="zmInstallX" aria-label="Band karein" style="position:absolute;top:8px;right:10px;background:transparent;border:0;color:#F5EFE0;font-size:18px;line-height:1;cursor:pointer;padding:6px">\u2715</button>';
@@ -8189,7 +8415,7 @@ function gateHTML(step){
     +'<button class="zm-btn2" id="zmLogout">Log Out</button></div>';
   }
   var labels=['1. Account','2. Villages','3. Payment','4. Approval'].map(function(t,i){return '<span class="'+(i===idx?'on':'')+'">'+t+'</span>';}).join('');
-  return '<div class="zm-wrap"><div class="zm-logo">🗺️</div><h1>Zameen<span class="g">Map</span></h1>'
+  return '<div class="zm-wrap"><div class="zm-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg></div><h1>Zameen<span class="g">Map</span></h1>'
   +'<p class="zm-sub">Digital land map — murabba, qila and land records</p>'
   +'<div class="zm-steps">'+bars+'</div><div class="zm-steplabels">'+labels+'</div>'+body+'</div>';
 }
